@@ -25,7 +25,7 @@ Na assinatura, dentro do uso incluído, a conversa principal usa cache de uma ho
 ```
 
 ## Exemplo prático
-Uma conversa de 300 mil tokens retomada depois de duas horas paga o reprocessamento inteiro; retomada em 20 minutos, aproveita o cache.
+Uma conversa de 300 mil tokens retomada depois de duas horas paga o reprocessamento inteiro; retomada em 20 minutos, aproveita o cache na assinatura (prazo de uma hora); com API o prazo é de cinco minutos.
 
 ## Antes e depois
 - **Antes:** Turnos lentos e caros sem saber por quê.

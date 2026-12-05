@@ -41,7 +41,7 @@ No teste desta produção, com deny em "Bash(git log *)", o Claude respondeu "Pe
 - Segurança determinística.
 
 ## Riscos e limitações
-- Um deny não pega o mesmo programa chamado por outro caminho ou dentro de sh -c; combine com sandbox (técnica 48).
+- Um deny não pega o mesmo programa chamado por outro caminho ou dentro de sh -c; combine com o sandbox (técnica 48) com allowUnsandboxedCommands false.
 
 ## Compatibilidade
 Todas as versões atuais.

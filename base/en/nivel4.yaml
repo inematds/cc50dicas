@@ -1,10 +1,10 @@
 nivel: 4
 titulo: Scale your operation
 titulo_en: Scale your operation
-cor: "#34D399"
-ideia: When Claude proves its own work, you can run a lot more of it at the same time. Here you go from user to manager of several sessions.
+cor: '#34D399'
+ideia: When Claude proves its own work, you can run a lot more of it at the same time. Here you go from user to manager of
+  several sessions.
 tecnicas:
-
 - n: 30
   slug: uma-pasta-central
   en: One home folder
@@ -12,50 +12,53 @@ tecnicas:
   dificuldade: 2
   tipo: pratica
   status: estavel
-  resumo: >-
-    Keep skills, agents, settings, and projects in one place, versioned in git. On any machine, a pull brings everything
+  resumo: Keep skills, agents, settings, and projects in one place, versioned in git. On any machine, a pull brings everything
     in.
   problema: Every computer has a different version of your skills and rules, and you don't know which one is right.
-  como_funciona: >-
-    Claude Code reads settings at two scopes: user (~/.claude) and project (.claude in the repository). Putting what is
-    personal in a git repository and what belongs to the project in the project itself gives you a single source, with history.
+  como_funciona: 'Claude Code reads settings at two scopes: user (~/.claude) and project (.claude in the repository). Putting
+    what is personal in a git repository and what belongs to the project in the project itself gives you a single source,
+    with history.'
   passos:
-    - Create a private repository for your base (skills, agents, rules, reference documents).
-    - Link the ~/.claude folders to it (or copy with a script).
-    - Client data stays in a separate project.
-    - On another machine, clone and run the same script.
+  - Create a private repository for your base (skills, agents, rules, reference documents).
+  - Link the ~/.claude folders to it (or copy with a script).
+  - Client data stays in a separate project.
+  - On another machine, clone and run the same script.
   codigo:
-    - rotulo: Suggested structure
-      lang: text
-      texto: |-
-        minha-base/
-        ├── skills/
-        ├── agents/
-        ├── CLAUDE.md
-        ├── referencias/
-        └── projetos/
+  - rotulo: Suggested structure
+    lang: text
+    texto: 'minha-base/
+
+      ├── skills/
+
+      ├── agents/
+
+      ├── CLAUDE.md
+
+      ├── referencias/
+
+      └── projetos/'
   exemplo: On the new laptop, a git clone and a link script make Claude Code identical to the one on the desktop.
   antes: Settings that diverge between machines.
   depois: A single source with history.
   beneficios:
-    - Portability and change history.
+  - Portability and change history.
   riscos:
-    - Never version secrets (.env, tokens); use .gitignore.
-    - Client data in a separate, private project.
+  - Never version secrets (.env, tokens); use .gitignore.
+  - Client data in a separate, private project.
   compat: Any version.
   teste:
     estado: usado
     nota: Practice used on the machine where this manual was made; scopes checked in claude-directory.
   refs:
-    - {t: "Explore the .claude directory", u: "https://code.claude.com/docs/en/claude-directory"}
-    - {t: "Settings", u: "https://code.claude.com/docs/en/settings"}
+  - t: Explore the .claude directory
+    u: https://code.claude.com/docs/en/claude-directory
+  - t: Settings
+    u: https://code.claude.com/docs/en/settings
   short:
     gancho: Every computer of yours has a different Claude Code.
-    fala: >-
-      Skills in one place, rules in another, an old version on the laptop. Put everything in a single folder, in a private
-      git repository: skills, agents, CLAUDE.md, references. On any machine, one pull and it's identical. Just don't put
-      secrets in git, and keep client data in a separate project.
-
+    fala: 'Skills in one place, rules in another, an old version on the laptop. Put everything in a single folder, in a private
+      git repository: skills, agents, CLAUDE.md, references. On any machine, one pull and it''s identical. Just don''t put
+      secrets in git, and keep client data in a separate project.'
 - n: 31
   slug: cache-de-prompt
   en: Prompt cache
@@ -63,90 +66,88 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: estavel
-  resumo: >-
-    Every message resends the entire conversation; the cache is what makes that cheap. It expires after a while idle,
-    and coming back is expensive. Knowing this changes how you pause and switch models.
-  problema: You come back from a long break to a huge conversation and the first reply is slow and consumes much more.
-  como_funciona: >-
-    On a subscription, within included usage, the main conversation uses a one-hour cache; with the API or extra credits,
-    five minutes. Each request that hits the cache renews the window. After it expires, the next request reprocesses everything.
-    Switching models also causes a turn without cache. /rewind takes advantage of the cache from the earlier point.
+  resumo: Every message resends the entire conversation; the cache is what makes that cheap. It expires after a period of
+    inactivity, and coming back is expensive. Knowing this changes how you pause and switch models.
+  problema: You come back from a long break to a huge conversation, and the first response is slow and consumes much more.
+  como_funciona: On a subscription, within included usage, the main conversation uses a one-hour cache; with the API or extra
+    credits, five minutes. Each request that hits the cache renews the timer. After it expires, the next request reprocesses
+    everything. Switching models also produces a turn without cache. /rewind reuses the cache from the earlier point.
   passos:
-    - In a long conversation, avoid pauses longer than the cache window; if you're going to stop, do a handoff (technique 33).
-    - Avoid switching models in the middle of a long conversation.
-    - Separate topics with /clear instead of stretching a single session.
+  - In a long conversation, avoid pauses longer than the cache window; if you're going to stop, do a handoff (technique 33).
+  - Avoid switching models in the middle of a long conversation.
+  - Separate topics with /clear instead of stretching a single session.
   codigo:
-    - rotulo: See session usage and cost
-      lang: text
-      texto: /usage
-  exemplo: A 300k-token conversation resumed after two hours pays for the full reprocessing; resumed within 20 minutes, it takes advantage of the cache.
+  - rotulo: View session usage and cost
+    lang: text
+    texto: /usage
+  exemplo: A 300,000-token conversation resumed after two hours pays for the full reprocessing; resumed after 20 minutes,
+    it reuses the cache on a subscription (one-hour window); with the API the window is five minutes.
   antes: Slow, expensive turns with no idea why.
-  depois: Planned pauses and switches.
+  depois: Planned pauses and model switches.
   beneficios:
-    - Less plan consumption in long sessions.
+  - Less plan usage in long sessions.
   riscos:
-    - Keeping the cache alive artificially also costs; it's worth it for conversations you will really continue.
+  - Keeping the cache alive artificially also costs usage; it's worth it for conversations you will actually continue.
   compat: Windows vary by account type (table on the prompt caching page).
   teste:
     estado: documentado
-    nota: Windows checked in prompt-caching on 12/05/2026.
+    nota: Windows checked against prompt-caching on 12/05/2026.
   refs:
-    - {t: "How Claude Code uses prompt caching", u: "https://code.claude.com/docs/en/prompt-caching"}
+  - t: How Claude Code uses prompt caching
+    u: https://code.claude.com/docs/en/prompt-caching
   short:
     gancho: Why does the first reply after lunch take so long?
-    fala: >-
-      Cache. Every message resends the whole conversation, and the cache makes that cheap. On a subscription it lasts one
-      hour idle. Past that, Claude reprocesses everything from scratch. So: long conversation, don't leave it sitting; if
-      you're going to stop, do a handoff. And avoid switching models in the middle, which also loses the cache.
-
+    fala: 'Cache. Every message resends the whole conversation, and the cache keeps that cheap. On a subscription it lasts
+      one hour idle. Past that, Claude reprocesses everything from scratch. So: don''t leave a long conversation sitting;
+      if you''re stopping, do a handoff. And avoid switching models midway, since that loses the cache too.'
 - n: 32
   slug: mods
   en: Mods
-  pt: Claude Code mods
+  pt: Claude Code Mods
   dificuldade: 3
   tipo: nativo
   status: estavel
-  resumo: >-
-    Mods are plugins that change how Claude Code itself behaves and looks: panels, commands, and rules about tool calls.
-    You can ask Claude to write one.
-  problema: You wanted to see something Claude Code doesn't show, like how long until the cache expires or the progress of a goal.
-  como_funciona: >-
-    A mod is made of JavaScript or TypeScript handlers that Claude Code calls when something happens: a tool call, a
-    prompt sent, a piece of the screen being drawn. The handler observes, changes, or takes over the event. The /plugin-authoring
-    skill is the reference Claude uses to write the mod.
+  resumo: 'Mods are plugins that change how Claude Code itself behaves and looks: panels, commands, and rules about tool calls.
+    You can ask Claude to write one for you.'
+  problema: You wanted to see something Claude Code doesn't show, like how long until the cache expires or the progress of
+    a goal.
+  como_funciona: 'A mod is made of JavaScript or TypeScript handlers that Claude Code calls when something happens: a tool
+    call, a prompt being sent, a piece of the screen being drawn. The handler watches, changes, or takes over the event. The
+    /plugin-authoring skill is the reference Claude uses to write the mod.'
   passos:
-    - Describe what you want to see or control.
-    - Ask Claude to create the mod.
-    - Reload and validate; adjust.
-    - Before installing a third-party mod, review what it can do.
+  - Describe what you want to see or control.
+  - Ask Claude to create the mod.
+  - Reload and validate; adjust.
+  - Before installing a third-party mod, review what it can do.
   codigo:
-    - rotulo: Request
-      lang: text
-      texto: Create a mod that shows in a panel the time since the last message in this session and warns when it goes past 50 minutes.
-    - rotulo: Reference for writing mods
-      lang: text
-      texto: /plugin-authoring
-  exemplo: A side panel that shows how long until the cache goes cold and a warning before that.
-  antes: The tool as it came.
+  - rotulo: Request
+    lang: text
+    texto: Create a mod that shows in a panel the time since the last message in this session and warns when it passes 50
+      minutes.
+  - rotulo: Reference for writing mods
+    lang: text
+    texto: /plugin-authoring
+  exemplo: A side panel that shows how much time is left before the cache goes cold, plus a warning before that happens.
+  antes: The tool just as it came.
   depois: Claude Code tuned to your workflow.
   beneficios:
-    - Visibility and custom controls.
+  - Custom visibility and controls.
   riscos:
-    - A mod runs inside Claude Code; review third-party mods like code.
+  - A mod runs inside Claude Code; review third-party mods like code.
   compat: Current Claude Code with mod support (see the mods page).
   teste:
     estado: documentado
-    nota: Concept and /plugin-authoring skill checked on 12/05/2026; no mod was created in this project.
+    nota: Concept and the /plugin-authoring skill checked on 12/05/2026; no mod was created in this project.
   refs:
-    - {t: "Mods overview", u: "https://code.claude.com/docs/en/plugins/mods/overview"}
-    - {t: "Create a mod", u: "https://code.claude.com/docs/en/plugins/mods/create"}
+  - t: Mods overview
+    u: https://code.claude.com/docs/en/plugins/mods/overview
+  - t: Create a mod
+    u: https://code.claude.com/docs/en/plugins/mods/create
   short:
-    gancho: You can change Claude Code itself, and Claude is the one who writes the change.
-    fala: >-
-      It's called a mod. A new panel, a command, a rule about the tools. You describe it: I want a panel that shows how
+    gancho: Want one more button in Claude Code? It can write that change for you.
+    fala: 'This is called a mod. A new panel, a command, a rule about tools. You describe it: I want a panel that shows how
       long the session has been idle. And Claude writes the mod. Just remember: a third-party mod is code running in your
-      tool, so review it first.
-
+      tool, so review it first.'
 - n: 33
   slug: handoff
   en: Session handoff
@@ -154,46 +155,46 @@ tecnicas:
   dificuldade: 1
   tipo: pratica
   status: estavel
-  resumo: >-
-    Before clearing a long session, ask for a note with what was done, what was decided, and what's left. The new session
+  resumo: Before clearing a long session, ask for a note with what was done, what was decided, and what's left. The new session
     starts with the conclusions, without the failed attempts.
   problema: You clear the conversation and lose the decisions; or you don't clear it and drag along 300k tokens of attempts.
-  como_funciona: >-
-    A handoff file is a summary written by you and Claude, in a file, that survives /clear. Unlike automatic compaction,
-    you decide what stays. /rename and /resume help you return to a session by name.
+  como_funciona: A handoff file is a summary written by you and Claude, in a file, that survives /clear. Unlike automatic
+    compaction, you decide what stays. /rename and /resume help you return to a session by name.
   passos:
-    - Ask for the note in the format below, saved to a file.
-    - Run /clear.
-    - Start the new session by reading the note.
+  - Ask for the note in the format below, saved to a file.
+  - Run /clear.
+  - Start the new session by reading the note.
   codigo:
-    - rotulo: Request for the note
-      lang: text
-      texto: Write HANDOFF.md with - goal, what was done, decisions made and why, what is half-finished, exact next action, and open questions. Without the attempts that failed.
-    - rotulo: Start of the new session
-      lang: text
-      texto: Read HANDOFF.md and continue from the next action.
-  exemplo: After an afternoon of debugging, the note is 30 lines; the new session starts light and already knows what was discarded.
+  - rotulo: Request for the note
+    lang: text
+    texto: Write HANDOFF.md with - goal, what was done, decisions made and why, what is half-finished, exact next action,
+      and open questions. Without the attempts that failed.
+  - rotulo: Start of the new session
+    lang: text
+    texto: Read HANDOFF.md and continue from the next action.
+  exemplo: After an afternoon of debugging, the note is 30 lines; the new session starts light and already knows what was
+    discarded.
   antes: Lost context or bloated context.
   depois: Continuity with clean context.
   beneficios:
-    - Fast, focused new sessions.
-    - Decisions recorded.
+  - Fast, focused new sessions.
+  - Decisions recorded.
   riscos:
-    - An incomplete note loses a decision; reread it before clearing.
+  - An incomplete note loses a decision; reread it before clearing.
   compat: Any version.
   teste:
     estado: usado
     nota: Practice used on the machine where this manual was produced.
   refs:
-    - {t: "Manage sessions", u: "https://code.claude.com/docs/en/sessions"}
-    - {t: "Best practices — manage context", u: "https://code.claude.com/docs/en/best-practices"}
+  - t: Manage sessions
+    u: https://code.claude.com/docs/en/sessions
+  - t: Best practices — manage context
+    u: https://code.claude.com/docs/en/best-practices
   short:
     gancho: Clearing the conversation erases the decisions. Not clearing drags along every mistake.
-    fala: >-
-      The way out is the handoff note. Before the clear, ask: write a handoff with the goal, what was done, the decisions
-      and why, what's left, and the next action, without the attempts that failed. The new session reads the note and
-      continues light, knowing everything that matters.
-
+    fala: 'The way out is the handoff note. Before the clear, ask: write a handoff with the goal, what was done, the decisions
+      and why, what''s left, and the next action, without the attempts that failed. The new session reads the note and continues
+      light, knowing everything that matters.'
 - n: 34
   slug: sessoes-em-segundo-plano
   en: Background sessions
@@ -201,50 +202,49 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: previa
-  resumo: >-
-    /background lets the session keep working without taking up the terminal, and the agent view shows everything that
+  resumo: /background lets the session keep working without taking up the terminal, and the agent view shows everything that
     is running, what is waiting on you, and what has finished.
   problema: Five terminals open, each with a task, and you don't know which one is waiting for an answer.
-  como_funciona: >-
-    /background turns the current session into a background agent. claude agents opens the agent view (in research
-    preview). /fork copies the conversation into a new background session. Sessions can send messages to each other when
-    one discovers something the other needs.
+  como_funciona: /background turns the current session into a background agent. claude agents opens the agent view (in research
+    preview). /fork copies the conversation into a new background session. Sessions can send messages to each other when one
+    discovers something the other needs.
   passos:
-    - Start the task and, once it's on track, run /background.
-    - Follow everything with claude agents.
-    - Use /fork to try an alternative path without losing the current one.
+  - Start the task and, once it's on track, run /background.
+  - Follow everything with claude agents.
+  - Use /fork to try an alternative path without losing the current one.
   codigo:
-    - rotulo: Release the current session
-      lang: text
-      texto: /background
-    - rotulo: See all sessions
-      lang: bash
-      texto: claude agents
-    - rotulo: Copy the conversation to another session
-      lang: text
-      texto: /fork try the solution with in-memory cache
-  exemplo: One session refactors, another writes tests, a third updates the documentation; the agent view shows that only the second needs you.
+  - rotulo: Release the current session
+    lang: text
+    texto: /background
+  - rotulo: See all sessions
+    lang: bash
+    texto: claude agents
+  - rotulo: Copy the conversation to another session
+    lang: text
+    texto: /fork try the solution with in-memory cache
+  exemplo: One session refactors, another writes tests, a third updates the documentation; the agent view shows that only
+    the second needs you.
   antes: Too many terminals and divided attention.
   depois: One panel with the state of each session.
   beneficios:
-    - More work in parallel with less context switching.
+  - More work in parallel with less context switching.
   riscos:
-    - Parallel sessions can edit the same files; use worktrees (technique 44).
-    - The agent view is in preview; shortcuts and interface may change.
+  - Parallel sessions can edit the same files; use worktrees (technique 44).
+  - The agent view is in preview; shortcuts and interface may change.
   compat: Agent view in research preview; messages between sessions from 2.1.224 (macOS and Linux).
   teste:
     estado: usado
     nota: Messages between sessions and background agents are active on this machine; status checked in agent-view.
   refs:
-    - {t: "Manage multiple agents with agent view", u: "https://code.claude.com/docs/en/agent-view"}
-    - {t: "Message your other Claude Code sessions", u: "https://code.claude.com/docs/en/cross-session-messaging"}
+  - t: Manage multiple agents with agent view
+    u: https://code.claude.com/docs/en/agent-view
+  - t: Message your other Claude Code sessions
+    u: https://code.claude.com/docs/en/cross-session-messaging
   short:
     gancho: Five terminals open and you don't know which one is waiting for you.
-    fala: >-
-      Slash background releases the session to work on its own and frees the terminal. Claude agents shows everything on
-      one screen: what's running, what needs you, what's done. And slash fork copies the conversation to try another path
-      without losing the current one. It's still in preview, but it already changes the game.
-
+    fala: 'Slash background releases the session to work on its own and frees the terminal. Claude agents shows everything
+      on one screen: what''s running, what needs you, what''s done. And slash fork copies the conversation to try another
+      path without losing the current one. It''s still in preview, but it already changes the game.'
 - n: 35
   slug: goal
   en: /goal
@@ -252,47 +252,45 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: estavel
-  resumo: >-
-    Define a done condition, like "all tests pass and the build is clean," and Claude keeps working until it's met. A
-    separate model checks the condition after each turn.
-  problema: Claude stops midway and says "done" when something is still missing, and you have to tell it to continue several times.
-  como_funciona: >-
-    /goal registers the condition. After each turn, an evaluator model checks whether it was met; if not, Claude starts
-    another turn. The goal ends when it is met, when the evaluator judges it impossible, or on an error you need to
+  resumo: Define a done condition, like "all tests pass and the build is clean," and Claude keeps working until it's met.
+    A separate model checks the condition after each turn.
+  problema: Claude stops midway and says "done" when something is still missing, and you have to tell it to continue several
+    times.
+  como_funciona: /goal registers the condition. After each turn, an evaluator model checks whether it was met; if not, Claude
+    starts another turn. The goal ends when it is met, when the evaluator judges it impossible, or on an error you need to
     resolve. A Stop hook does something similar, but lives in settings and applies to all sessions.
   passos:
-    - Write a verifiable condition (command and expected result).
-    - Run /goal with it.
-    - Combine with auto mode to run without approvals.
-    - To end early, /goal clear.
+  - Write a verifiable condition (command and expected result).
+  - Run /goal with it.
+  - Combine with auto mode to run without approvals.
+  - To end early, /goal clear.
   codigo:
-    - rotulo: Verifiable goal
-      lang: text
-      texto: /goal npm test passes with no failures and npm run build finishes with no errors or warnings
-    - rotulo: Cancel
-      lang: text
-      texto: /goal clear
+  - rotulo: Verifiable goal
+    lang: text
+    texto: /goal npm test passes with no failures and npm run build finishes with no errors or warnings
+  - rotulo: Cancel
+    lang: text
+    texto: /goal clear
   exemplo: A 40-file migration keeps going on its own for an hour until the last test passes.
   antes: '"Continue" every 10 minutes.'
   depois: Continuous work until the real condition.
   beneficios:
-    - Long tasks without constant supervision.
-    - Done is decided by a separate evaluator.
+  - Long tasks without constant supervision.
+  - Done is decided by a separate evaluator.
   riscos:
-    - A vague condition ("make it good") leads to long, expensive runs; use a condition with a command.
+  - A vague condition ("make it good") leads to long, expensive runs; use a condition with a command.
   compat: Current Claude Code.
   teste:
     estado: usado
     nota: /goal is used in this machine's long runs; behavior checked on the goal page on 12/05/2026.
   refs:
-    - {t: "Keep Claude working toward a goal", u: "https://code.claude.com/docs/en/goal"}
+  - t: Keep Claude working toward a goal
+    u: https://code.claude.com/docs/en/goal
   short:
     gancho: Claude says done and half is still missing.
-    fala: >-
-      Use slash goal. You write the done condition, like: all tests pass and the build has no errors. After each turn,
+    fala: 'Use slash goal. You write the done condition, like: all tests pass and the build has no errors. After each turn,
       another model checks whether the condition was met. If not, Claude keeps going on its own. Just be careful with the
-      condition: it has to be something that can be verified.
-
+      condition: it has to be something that can be verified.'
 - n: 36
   slug: ultracode
   en: Ultracode and workflows
@@ -300,47 +298,46 @@ tecnicas:
   dificuldade: 3
   tipo: nativo
   status: estavel
-  resumo: >-
-    For large, divisible work, ask for a workflow: Claude writes a script that distributes the task among many subagents
-    in parallel. The word ultracode in the request activates this.
+  resumo: 'For large, divisible work, ask for a workflow: Claude writes a script that distributes the task among many subagents
+    in parallel. The word ultracode in the request activates this.'
   problema: Auditing 200 endpoints or migrating 300 files in a single conversation is slow and fills the context.
-  como_funciona: >-
-    A dynamic workflow is a JavaScript script that orchestrates many subagents at once; it runs in the background while
-    the session stays free. Include ultracode in the request for one task, or /effort ultracode for Claude to plan a
+  como_funciona: A dynamic workflow is a JavaScript script that orchestrates many subagents at once; it runs in the background
+    while the session stays free. Include ultracode in the request for one task, or /effort ultracode for Claude to plan a
     workflow on every substantive task. /workflows shows progress.
   passos:
-    - Choose a task that splits into independent parts.
-    - Ask with ultracode, saying how to split and how to check.
-    - Follow along in /workflows.
+  - Choose a task that splits into independent parts.
+  - Ask with ultracode, saying how to split and how to check.
+  - Follow along in /workflows.
   codigo:
-    - rotulo: Request
-      lang: text
-      texto: 'ultracode: audit every endpoint in src/routes/ looking for missing authentication checks. One agent per file, and a final agent that verifies the findings.'
-    - rotulo: See progress
-      lang: text
-      texto: /workflows
+  - rotulo: Request
+    lang: text
+    texto: 'ultracode: audit every endpoint in src/routes/ looking for missing authentication checks. One agent per file,
+      and a final agent that verifies the findings.'
+  - rotulo: See progress
+    lang: text
+    texto: /workflows
   exemplo: A 20-minute video split into 1-minute pieces, each piece with its own agent, assembled at the end.
   antes: One huge, slow conversation.
   depois: Parts in parallel, main context clean.
   beneficios:
-    - Speed on large tasks.
-    - Each agent with focused context.
+  - Speed on large tasks.
+  - Each agent with focused context.
   riscos:
-    - Many agents = heavy plan usage. Test with one part before running everything.
+  - Many agents = heavy plan usage. Test with one part before running everything.
   compat: Paid plans and API access; on Pro, enable it in /config.
   teste:
     estado: documentado
     nota: Keyword and requirements checked in workflows on 12/05/2026.
   refs:
-    - {t: "Orchestrate subagents at scale with dynamic workflows", u: "https://code.claude.com/docs/en/workflows"}
-    - {t: "Run agents in parallel", u: "https://code.claude.com/docs/en/agents"}
+  - t: Orchestrate subagents at scale with dynamic workflows
+    u: https://code.claude.com/docs/en/workflows
+  - t: Run agents in parallel
+    u: https://code.claude.com/docs/en/agents
   short:
     gancho: One word in your request makes Claude work with dozens of agents at the same time.
-    fala: >-
-      The word is ultracode. It makes Claude write a workflow that splits the task among several subagents in parallel.
-      Auditing two hundred files? One agent per file and one that verifies at the end. Fast and with clean context. But
-      test with one part first, because many agents use a lot.
-
+    fala: The word is ultracode. It makes Claude write a workflow that splits the task among several subagents in parallel.
+      Auditing two hundred files? One agent per file and one that verifies at the end. Fast and with clean context. But test
+      with one part first, because many agents use a lot.
 - n: 37
   slug: advisor
   en: /advisor
@@ -348,45 +345,44 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: experimental
-  resumo: >-
-    Work with an everyday model and let a stronger model be consulted only at the moments that matter: before choosing
-    the approach, when an error repeats, and before saying you're done.
+  resumo: 'Work with an everyday model and let a stronger model be consulted only at the moments that matter: before choosing
+    the approach, when an error repeats, and before saying you''re done.'
   problema: Using the strongest model all the time is expensive; using only the cheapest one gets the hard decisions wrong.
-  como_funciona: >-
-    /advisor turns on the advisor tool with the chosen model (fable, opus, sonnet, or a full ID). The advisor receives the
-    entire conversation, with all calls and results, and returns guidance that Claude applies before continuing.
+  como_funciona: /advisor turns on the advisor tool with the chosen model (fable, opus, sonnet, or a full ID). The advisor
+    receives the entire conversation, with all calls and results, and returns guidance that Claude applies before continuing.
   passos:
-    - Turn it on with the model that will advise.
-    - Work normally; Claude consults at the key points.
-    - Turn it off with /advisor off.
+  - Turn it on with the model that will advise.
+  - Work normally; Claude consults at the key points.
+  - Turn it off with /advisor off.
   codigo:
-    - rotulo: Turn on
-      lang: text
-      texto: /advisor opus
-    - rotulo: Turn off
-      lang: text
-      texto: /advisor off
-  exemplo: During this production, the advisor was consulted before the plan and changed the order of the work (pilot before the batch).
+  - rotulo: Turn on
+    lang: text
+    texto: /advisor opus
+  - rotulo: Turn off
+    lang: text
+    texto: /advisor off
+  exemplo: During this production, the advisor was consulted before the plan and changed the order of the work (pilot before
+    the batch).
   antes: Paying for the strong model every turn, or getting it wrong without it.
   depois: Strong judgment only when it matters.
   beneficios:
-    - Quality in decisions at lower cost.
+  - Quality in decisions at lower cost.
   riscos:
-    - Experimental; behavior, price, and availability may change.
-    - Each consultation sends the whole conversation and consumes usage.
-  compat: Experimental. Anthropic API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed); not available on Bedrock, Google's Agent Platform, or Foundry.
+  - Experimental; behavior, price, and availability may change.
+  - Each consultation sends the whole conversation and consumes usage.
+  compat: Experimental. Anthropic API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed); not
+    available on Bedrock, Google's Agent Platform, or Foundry.
   teste:
     estado: usado
     nota: The advisor tool was used in the production of this manual; requirements checked in advisor on 12/05/2026.
   refs:
-    - {t: "Escalate hard decisions with the advisor tool", u: "https://code.claude.com/docs/en/advisor"}
+  - t: Escalate hard decisions with the advisor tool
+    u: https://code.claude.com/docs/en/advisor
   short:
     gancho: You don't need to pay for the most expensive model on every message.
-    fala: >-
-      With slash advisor, you work with an everyday model, and a stronger model is consulted only at critical moments:
-      before choosing the path, when the same error comes back, and before saying done. It sees the whole conversation.
-      It's experimental, so check that it's available on your account.
-
+    fala: 'With slash advisor, you work with an everyday model, and a stronger model is consulted only at critical moments:
+      before choosing the path, when the same error comes back, and before saying done. It sees the whole conversation. It''s
+      experimental, so check that it''s available on your account.'
 - n: 38
   slug: modelo-gerente
   en: The model as manager
@@ -394,53 +390,58 @@ tecnicas:
   dificuldade: 3
   tipo: prompt
   status: estavel
-  resumo: >-
-    Put the most capable model only to orchestrate: plan, hand out tasks to subagents on cheaper models, interpret and
-    verify what they bring back. It executes nothing.
-  problema: The strongest model spends its limit reading files and running commands that a smaller model would do just as well.
-  como_funciona: >-
-    Subagents have their own context and can run on another model (the model field in the agent file). The main
-    conversation receives only the results, stays clean, and uses the strong model where it makes a difference: strategy
-    and verification.
+  resumo: 'Put the most capable model only to orchestrate: plan, hand out tasks to subagents on cheaper models, interpret
+    and verify what they bring back. It executes nothing.'
+  problema: The strongest model spends its limit reading files and running commands that a smaller model would do just as
+    well.
+  como_funciona: 'Subagents have their own context and can run on another model (the model field in the agent file). The main
+    conversation receives only the results, stays clean, and uses the strong model where it makes a difference: strategy and
+    verification.'
   passos:
-    - Open the session with the strongest model.
-    - Use the manager prompt below.
-    - Define subagents with smaller models for execution.
+  - Open the session with the strongest model.
+  - Use the manager prompt below.
+  - Define subagents with smaller models for execution.
   codigo:
-    - rotulo: Manager prompt
-      lang: text
-      texto: You are the manager of this project. Do not write code, do not research, and do not execute anything directly. Your job is to plan, split into tasks, send each task to a subagent, interpret what comes back, and verify. Show me the plan before you start.
-    - rotulo: Executor subagent (.claude/agents/executor.md)
-      lang: markdown
-      texto: |-
-        ---
-        name: executor
-        description: Executes a well-defined code task and returns the result with proof.
-        model: sonnet
-        ---
-        Execute exactly the task received and show proof that it worked.
+  - rotulo: Manager prompt
+    lang: text
+    texto: You are the manager of this project. Do not write code, do not research, and do not execute anything directly.
+      Your job is to plan, split into tasks, send each task to a subagent, interpret what comes back, and verify. Show me
+      the plan before you start.
+  - rotulo: Executor subagent (.claude/agents/executor.md)
+    lang: markdown
+    texto: '---
+
+      name: executor
+
+      description: Executes a well-defined code task and returns the result with proof.
+
+      model: sonnet
+
+      ---
+
+      Execute exactly the task received and show proof that it worked.'
   exemplo: The manager splits a feature into 4 tasks, sends them to executors, and checks each deliverable before merging.
   antes: The expensive model doing grunt work.
   depois: Intelligence in command, cheap execution.
   beneficios:
-    - Makes better use of the strong model's limit.
-    - Clean main conversation.
+  - Makes better use of the strong model's limit.
+  - Clean main conversation.
   riscos:
-    - On a small task, orchestration costs more than doing it directly.
+  - On a small task, orchestration costs more than doing it directly.
   compat: Subagents with model in all current versions.
   teste:
     estado: documentado
     nota: Subagent model field checked in sub-agents on 12/05/2026.
   refs:
-    - {t: "Create custom subagents", u: "https://code.claude.com/docs/en/sub-agents"}
-    - {t: "Prompting Claude Fable 5.2 — subagents", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2"}
+  - t: Create custom subagents
+    u: https://code.claude.com/docs/en/sub-agents
+  - t: Prompting Claude Fable 5.2 — subagents
+    u: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
   short:
     gancho: Your most expensive model is doing intern work.
-    fala: >-
-      Reading files, running commands. Change its role: you are the manager of this project, don't execute anything, plan,
-      hand out to subagents, interpret, and verify. The subagents run on a cheaper model. The intelligence stays in
-      command and your limit lasts much longer.
-
+    fala: 'Reading files, running commands. Change its role: you are the manager of this project, don''t execute anything,
+      plan, hand out to subagents, interpret, and verify. The subagents run on a cheaper model. The intelligence stays in
+      command and your limit lasts much longer.'
 - n: 39
   slug: projects
   en: Claude Code Projects
@@ -448,42 +449,41 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: beta
-  resumo: >-
-    One main conversation receives all the work of a front and opens a thread for each task, running in parallel. You
+  resumo: One main conversation receives all the work of a front and opens a thread for each task, running in parallel. You
     talk to a single place.
   problema: Managing 20 separate sessions is exhausting; you lose track of what is waiting for you.
-  como_funciona: >-
-    A project is a continuous conversation where Claude coordinates a sequence of tasks. Each task becomes a thread,
-    which is a session in the cloud (or on your computer, if you allow it) and keeps running with the laptop closed. The
-    threads start with the project's instructions; the Overview panel shows what has finished and what is waiting for a
-    reply.
+  como_funciona: A project is a continuous conversation where Claude coordinates a sequence of tasks. Each task becomes a
+    thread, which is a session in the cloud (or on your computer, if you allow it) and keeps running with the laptop closed.
+    The threads start with the project's instructions; the Overview panel shows what has finished and what is waiting for
+    a reply.
   passos:
-    - Open Projects in the sidebar of claude.ai/code or the desktop app.
-    - Give the project instructions once.
-    - Send tasks in the conversation; Claude opens the threads.
-    - Follow along in the Overview, including from your phone.
+  - Open Projects in the sidebar of claude.ai/code or the desktop app.
+  - Give the project instructions once.
+  - Send tasks in the conversation; Claude opens the threads.
+  - Follow along in the Overview, including from your phone.
   codigo:
-    - rotulo: Request in the project conversation
-      lang: text
-      texto: Three tasks - fix the login bug (#142), update the dependencies, and write tests for the payment module. Open a thread for each and let me know when there's a PR to review.
+  - rotulo: Request in the project conversation
+    lang: text
+    texto: Three tasks - fix the login bug (#142), update the dependencies, and write tests for the payment module. Open a
+      thread for each and let me know when there's a PR to review.
   exemplo: You paste three bug reports; the project opens three threads and tells you when each PR is ready.
   antes: Many sessions to watch.
   depois: One conversation that delegates and reports.
   beneficios:
-    - Less context switching.
-    - Threads keep going with the computer off.
+  - Less context switching.
+  - Threads keep going with the computer off.
   riscos:
-    - In beta, features and interface may change.
-    - Cloud threads need access to the repository.
+  - In beta, features and interface may change.
+  - Cloud threads need access to the repository.
   compat: Public beta on the Pro, Max, Ultra, Team, and Enterprise plans.
   teste:
     estado: documentado
     nota: Availability checked in claude-projects on 12/05/2026; not used in this project.
   refs:
-    - {t: "Let Claude coordinate ongoing work with Projects", u: "https://code.claude.com/docs/en/claude-projects"}
+  - t: Let Claude coordinate ongoing work with Projects
+    u: https://code.claude.com/docs/en/claude-projects
   short:
     gancho: What if you stopped managing twenty sessions and talked to just one?
-    fala: >-
-      It's Projects in Claude Code. One main conversation receives the tasks and opens a thread for each one, in parallel,
-      in the cloud. They keep running with the laptop closed, and the panel shows what finished and what is waiting for
-      you. It's in beta on paid plans.
+    fala: It's Projects in Claude Code. One main conversation receives the tasks and opens a thread for each one, in parallel,
+      in the cloud. They keep running with the laptop closed, and the panel shows what finished and what is waiting for you.
+      It's in beta on paid plans.

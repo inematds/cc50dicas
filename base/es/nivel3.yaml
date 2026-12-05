@@ -1,10 +1,10 @@
 nivel: 3
 titulo: Gestiona como a un empleado
 titulo_en: Manage it like an employee
-cor: "#A78BFA"
-ideia: Hasta aquí Claude mejora mientras tú miras. Este nivel es el que te permite dejar de mirar, tratando a Claude como el empleado más nuevo del equipo.
+cor: '#A78BFA'
+ideia: Hasta aquí Claude mejora mientras tú miras. Este nivel es el que te permite dejar de mirar, tratando a Claude como
+  el empleado más nuevo del equipo.
 tecnicas:
-
 - n: 19
   slug: briefing-funcionario
   en: Brief it like a new hire
@@ -12,44 +12,43 @@ tecnicas:
   dificuldade: 1
   tipo: prompt
   status: estavel
-  resumo: >-
-    Dale a Claude lo que le darías a alguien en su primer día: la intención, cómo es un buen resultado y ejemplos, incluso
-    los malos.
+  resumo: 'Dale a Claude lo que le darías a alguien en su primer día: la intención, cómo es un buen resultado y ejemplos,
+    incluso los malos.'
   problema: Pides "escribe un post a mi estilo" y recibes un texto genérico que no se parece a ti.
-  como_funciona: >-
-    Las buenas prácticas de Anthropic empiezan por "dile a Claude lo que él no puede ver": la intención, el contexto y el
-    criterio de éxito. Los ejemplos buenos y malos muestran el objetivo mejor que los adjetivos.
+  como_funciona: 'Las buenas prácticas de Anthropic empiezan por "dile a Claude lo que él no puede ver": la intención, el
+    contexto y el criterio de éxito. Los ejemplos buenos y malos muestran el objetivo mejor que los adjetivos.'
   passos:
-    - Escribe el porqué de la tarea.
-    - Describe cómo es el buen resultado.
-    - Reúne ejemplos que funcionaron y que fracasaron.
-    - Pídele que lo convierta en una guía reutilizable (skill).
+  - Escribe el porqué de la tarea.
+  - Describe cómo es el buen resultado.
+  - Reúne ejemplos que funcionaron y que fracasaron.
+  - Pídele que lo convierta en una guía reutilizable (skill).
   codigo:
-    - rotulo: Pedido
-      lang: text
-      texto: En la carpeta exemplos/ están mis 10 mejores posts y 5 que fracasaron. Compara los dos grupos, escribe una guía de mi estilo en estilo.md y usa esa guía de aquí en adelante.
+  - rotulo: Pedido
+    lang: text
+    texto: En la carpeta exemplos/ están mis 10 mejores posts y 5 que fracasaron. Compara los dos grupos, escribe una guía
+      de mi estilo en estilo.md y usa esa guía de aquí en adelante.
   exemplo: Con los posts buenos y malos, la guía captura el largo de las frases, el tipo de apertura y lo que hay que evitar.
   antes: Texto genérico, varias rondas de ajuste.
   depois: Primera versión cercana a tu manera de escribir.
   beneficios:
-    - Menos rondas.
-    - Una guía reutilizable.
+  - Menos rondas.
+  - Una guía reutilizable.
   riscos:
-    - Los ejemplos malos deben estar marcados como malos, o se vuelven modelo.
+  - Los ejemplos malos deben estar marcados como malos, o se vuelven modelo.
   compat: Cualquier versión.
   teste:
     estado: documentado
     nota: Práctica de las buenas prácticas oficiales ("tell Claude what it can't see"), verificada el 05/12/2026.
   refs:
-    - {t: "Best practices", u: "https://code.claude.com/docs/en/best-practices"}
-    - {t: "Prompting best practices", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"}
+  - t: Best practices
+    u: https://code.claude.com/docs/en/best-practices
+  - t: Prompting best practices
+    u: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
   short:
     gancho: Tratas a Claude como un buscador, y él responde como uno.
-    fala: >-
-      Trátalo como a un empleado en su primer día. Dile por qué existe la tarea, cómo es un buen resultado y muéstrale
+    fala: Trátalo como a un empleado en su primer día. Dile por qué existe la tarea, cómo es un buen resultado y muéstrale
       ejemplos, los que salieron bien y los que fracasaron. ¿Quieres que escriba como tú? Dale tus diez mejores posts y los
       que fracasaron, y pídele que arme una guía de tu estilo. Ahora sí.
-
 - n: 20
   slug: prove-o-trabalho
   en: Make it prove it
@@ -57,48 +56,47 @@ tecnicas:
   dificuldade: 1
   tipo: nativo
   status: estavel
-  resumo: >-
-    No aceptes "listo" sin pruebas. Dile cómo verificas el trabajo y pídele a Claude que verifique por sí mismo e itere
+  resumo: No aceptes "listo" sin pruebas. Dile cómo verificas el trabajo y pídele a Claude que verifique por sí mismo e itere
     antes de entregarte.
   problema: Claude dice que terminó, tú pruebas y la mitad no funciona.
-  como_funciona: >-
-    Las buenas prácticas piden darle a Claude una forma de verificar su propio trabajo: pruebas, comandos, capturas de
-    pantalla. El comando /verify hace que Claude compile, ejecute la app y observe el resultado, detectando lo que las
-    pruebas y el typecheck no detectan. Un hook Stop puede exigir la verificación antes de que termine (técnica 40).
+  como_funciona: 'Las buenas prácticas piden darle a Claude una forma de verificar su propio trabajo: pruebas, comandos, capturas
+    de pantalla. El comando /verify hace que Claude compile, ejecute la app y observe el resultado, detectando lo que las
+    pruebas y el typecheck no detectan. Un hook Stop puede exigir la verificación antes de que termine (técnica 40).'
   passos:
-    - Escribe tu criterio de "está bien".
-    - Dale el comando o la forma de verificar.
-    - Pídele que solo diga listo con la prueba.
-    - Al final, ejecuta /verify.
+  - Escribe tu criterio de "está bien".
+  - Dale el comando o la forma de verificar.
+  - Pídele que solo diga listo con la prueba.
+  - Al final, ejecuta /verify.
   codigo:
-    - rotulo: Pedido
-      lang: text
-      texto: Solo di que terminaste después de ejecutar las pruebas, abrir la página y verificar los 3 flujos principales. Muestra la salida de las pruebas y lo que viste en cada flujo.
-    - rotulo: Ejecutar y observar la app
-      lang: text
-      texto: /verify
+  - rotulo: Pedido
+    lang: text
+    texto: Solo di que terminaste después de ejecutar las pruebas, abrir la página y verificar los 3 flujos principales. Muestra
+      la salida de las pruebas y lo que viste en cada flujo.
+  - rotulo: Ejecutar y observar la app
+    lang: text
+    texto: /verify
   exemplo: En vez de "corregí el formulario", muestra la prueba pasando y la captura del mensaje de éxito.
   antes: Versión 1 que tienes que probar y devolver varias veces.
   depois: Entrega ya verificada.
   beneficios:
-    - Menos idas y vueltas.
-    - Confianza en el "listo".
+  - Menos idas y vueltas.
+  - Confianza en el "listo".
   riscos:
-    - Una verificación débil da falsa seguridad; el criterio tiene que probar lo que importa.
+  - Una verificación débil da falsa seguridad; el criterio tiene que probar lo que importa.
   compat: /verify es una skill integrada del Claude Code actual.
   teste:
     estado: usado
     nota: Este manual se produjo con prueba en cada paso (validador de la base, pruebas reales en evidencias/).
   refs:
-    - {t: "Best practices — give Claude a way to verify", u: "https://code.claude.com/docs/en/best-practices"}
-    - {t: "Skills — run and verify your app", u: "https://code.claude.com/docs/en/skills"}
+  - t: Best practices — give Claude a way to verify
+    u: https://code.claude.com/docs/en/best-practices
+  - t: Skills — run and verify your app
+    u: https://code.claude.com/docs/en/skills
   short:
     gancho: Claude dijo que terminó. Probaste y no funciona.
-    fala: >-
-      No aceptes listo sin pruebas. Dile cómo verificas: ejecuta las pruebas, abre la página, prueba los tres flujos. Y
-      pídele que solo diga listo mostrando la salida. Al final, barra verify, que ejecuta la app de verdad y mira el
-      resultado. Recibes la versión diez, no la versión uno.
-
+    fala: 'No aceptes listo sin pruebas. Dile cómo verificas: ejecuta las pruebas, abre la página, prueba los tres flujos.
+      Y pídele que solo diga listo mostrando la salida. Al final, barra verify, que ejecuta la app de verdad y mira el resultado.
+      Recibes la versión diez, no la versión uno.'
 - n: 21
   slug: de-olhos
   en: Give it eyes
@@ -106,46 +104,45 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: estavel
-  resumo: >-
-    Claude lee imágenes. Para lo que no ve directamente, como un video, dale un camino: cuadros extraídos, transcripción,
-    captura de pantalla o el navegador.
+  resumo: 'Claude lee imágenes. Para lo que no ve directamente, como un video, dale un camino: cuadros extraídos, transcripción,
+    captura de pantalla o el navegador.'
   problema: Claude ajusta el diseño "a ciegas" y tú tienes que describir lo que está mal en la pantalla.
-  como_funciona: >-
-    Claude Code acepta imágenes pegadas o por ruta y puede controlar Chrome con la integración /chrome para navegar, hacer
-    clic y capturar la pantalla. El video se convierte en cuadros (ffmpeg) y el audio en transcripción, que él lee y
+  como_funciona: Claude Code acepta imágenes pegadas o por ruta y puede controlar Chrome con la integración /chrome para navegar,
+    hacer clic y capturar la pantalla. El video se convierte en cuadros (ffmpeg) y el audio en transcripción, que él lee y
     compara.
   passos:
-    - Para una pantalla, pide una captura antes y después del cambio.
-    - Para video, extrae cuadros cada pocos segundos y la transcripción.
-    - Pídele que encuentre lo que está fuera de lo normal y lo corrija.
+  - Para una pantalla, pide una captura antes y después del cambio.
+  - Para video, extrae cuadros cada pocos segundos y la transcripción.
+  - Pídele que encuentre lo que está fuera de lo normal y lo corrija.
   codigo:
-    - rotulo: Cuadros de un video (1 cada 5 s, en cuadrícula)
-      lang: bash
-      texto: ffmpeg -i video.mp4 -vf "fps=1/5,scale=480:-1,tile=4x3" grade-%02d.jpg
-    - rotulo: Conectar el navegador
-      lang: text
-      texto: /chrome
-  exemplo: Después de renderizar un video, Claude mira la cuadrícula de cuadros, encuentra un subtítulo cortado en el segundo 40 y lo corrige.
+  - rotulo: Cuadros de un video (1 cada 5 s, en cuadrícula)
+    lang: bash
+    texto: ffmpeg -i video.mp4 -vf "fps=1/5,scale=480:-1,tile=4x3" grade-%02d.jpg
+  - rotulo: Conectar el navegador
+    lang: text
+    texto: /chrome
+  exemplo: Después de renderizar un video, Claude mira la cuadrícula de cuadros, encuentra un subtítulo cortado en el segundo
+    40 y lo corrige.
   antes: Tú describiendo el problema visual.
   depois: Él ve, compara y corrige.
   beneficios:
-    - Ciclo de corrección visual sin ti.
+  - Ciclo de corrección visual sin ti.
   riscos:
-    - Las imágenes consumen contexto; prefiere cuadrículas pequeñas.
+  - Las imágenes consumen contexto; prefiere cuadrículas pequeñas.
   compat: Lectura de imágenes en todas las versiones actuales; la integración con Chrome requiere la extensión.
   teste:
     estado: usado
     nota: Los videos de este proyecto se verificaron con cuadrículas de cuadros extraídas con ffmpeg.
   refs:
-    - {t: "Use Claude Code with Chrome", u: "https://code.claude.com/docs/en/chrome"}
-    - {t: "Common workflows — work with images", u: "https://code.claude.com/docs/en/common-workflows"}
+  - t: Use Claude Code with Chrome
+    u: https://code.claude.com/docs/en/chrome
+  - t: Common workflows — work with images
+    u: https://code.claude.com/docs/en/common-workflows
   short:
     gancho: Te pasas describiéndole a Claude lo que está mal en la pantalla.
-    fala: >-
-      Él ve imágenes. Entonces dale ojos: captura de pantalla antes y después, el navegador con barra chrome, y para video,
-      una cuadrícula de cuadros con ffmpeg y la transcripción. Así él mismo encuentra el subtítulo cortado, el botón fuera de
-      lugar, y lo corrige.
-
+    fala: 'Él ve imágenes. Entonces dale ojos: captura de pantalla antes y después, el navegador con barra chrome, y para
+      video, una cuadrícula de cuadros con ffmpeg y la transcripción. Así él mismo encuentra el subtítulo cortado, el botón
+      fuera de lugar, y lo corrige.'
 - n: 22
   slug: code-review
   en: /code-review and a second opinion
@@ -153,51 +150,51 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: estavel
-  resumo: >-
-    Quien escribió no revisa. /code-review analiza tus cambios buscando errores, sin el sesgo de la conversación en que
-    nació el código. Para una segunda opinión, usa también otro modelo u otra herramienta.
+  resumo: Quien escribió el código no lo revisa. /code-review analiza tus cambios en busca de errores, sin el sesgo de la
+    conversación en la que nació el código. Para una segunda opinión, usa también otro modelo u otra herramienta.
   problema: La misma conversación que escribió el código cree que está correcto.
-  como_funciona: >-
-    /code-review (alias /review) revisa los cambios de tu branch, un PR o una ruta, con niveles de low a max; --fix aplica
-    las correcciones. /code-review ultra hace una revisión profunda con varios agentes en la nube. Una herramienta de otro
-    proveedor tiende a encontrar cosas diferentes, porque se equivoca de otra manera.
+  como_funciona: /code-review (alias /review) revisa los cambios de tu branch, un PR o una ruta, con niveles de low a max;
+    --fix aplica las correcciones. /code-review ultra hace una revisión profunda con varios agentes en la nube. Una herramienta
+    de otro proveedor tiende a encontrar cosas distintas, porque se equivoca de otra manera.
   passos:
-    - Termina el cambio.
-    - Ejecuta /code-review en el nivel adecuado.
-    - Para un cambio crítico, pide también una revisión en otra herramienta o modelo.
-    - Aplica con --fix lo que tenga sentido.
+  - Termina el cambio.
+  - Ejecuta /code-review en el nivel adecuado.
+  - Para un cambio crítico, pide también una revisión en otra herramienta o modelo.
+  - Aplica con --fix lo que tenga sentido.
   codigo:
-    - rotulo: Revisar el branch actual
-      lang: text
-      texto: /code-review high
-    - rotulo: Revisar y corregir de una vez
-      lang: text
-      texto: /code-review medium --fix
-    - rotulo: Revisión profunda en la nube
-      lang: text
-      texto: /code-review ultra
-  exemplo: La revisión señala que un bucle trata mal la lista vacía, algo que la conversación original nunca cuestionó.
+  - rotulo: Revisar el branch actual
+    lang: text
+    texto: /code-review high
+  - rotulo: Revisar y corregir de una vez
+    lang: text
+    texto: /code-review medium --fix
+  - rotulo: Revisión profunda en la nube
+    lang: text
+    texto: /code-review ultra
+  exemplo: La revisión señala que un bucle trata de forma incorrecta la lista vacía, algo que la conversación original nunca
+    cuestionó.
   antes: El autor aprueba su propio código.
   depois: Un revisor sin el sesgo de la conversación.
   beneficios:
-    - Errores detectados antes del merge.
+  - Errores detectados antes del merge.
   riscos:
-    - ultra es más caro y corre en la nube.
-    - El revisor también se equivoca; hay que verificar los hallazgos.
-  compat: /code-review en el Claude Code actual; ultra requiere acceso a sesiones en la nube. Herramientas de terceros no se probaron aquí.
+  - ultra es una vista previa de investigación, más caro y se ejecuta en la nube.
+  - El revisor también se equivoca; los hallazgos deben verificarse.
+  compat: /code-review en el Claude Code actual. El modo ultra (ultrareview) es una vista previa de investigación, requiere
+    acceso a sesiones en la nube y puede cambiar de precio y disponibilidad. Las herramientas de terceros no se probaron aquí.
   teste:
     estado: documentado
     nota: Comando y niveles verificados en commands y code-review-local, 05/12/2026.
   refs:
-    - {t: "Review locally with /code-review", u: "https://code.claude.com/docs/en/code-review-local"}
-    - {t: "Find bugs with ultrareview", u: "https://code.claude.com/docs/en/ultrareview"}
+  - t: Review locally with /code-review
+    u: https://code.claude.com/docs/en/code-review-local
+  - t: Find bugs with ultrareview
+    u: https://code.claude.com/docs/en/ultrareview
   short:
-    gancho: Quien escribió el código nunca debería ser quien lo revisa.
-    fala: >-
-      Vale para personas y para IA. La conversación que creó el código cree que está bien. Ejecuta barra code review: analiza
-      tus cambios buscando errores, sin el sesgo de la conversación. Con guion guion fix, ya corrige. Y en un cambio crítico,
-      pide una segunda opinión en otro modelo, que se equivoca de otra manera.
-
+    gancho: ¿Dejas que el mismo Claude que escribió el código revise su propio código? Tiende a no ver su propio error.
+    fala: 'Vale para las personas y para la IA. La conversación que creó el código cree que está correcto. Ejecuta barra code
+      review: analiza tus cambios buscando errores, sin el sesgo de la conversación. Con guion guion fix, ya corrige. Y en
+      un cambio crítico, pide una segunda opinión en otro modelo, que se equivoca de otra manera.'
 - n: 23
   slug: ship
   en: /ship
@@ -205,46 +202,47 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: estavel
-  resumo: >-
-    /ship abre el pull request en GitHub, revisa el cambio y se queda atento: corrige las verificaciones que fallan,
-    responde comentarios y resuelve conflictos. El merge queda en tus manos.
+  resumo: '/ship abre el pull request en GitHub, revisa el cambio y se queda atento: corrige las verificaciones que fallan,
+    responde comentarios y resuelve conflictos. El merge queda en tus manos.'
   problema: Después de "terminar", todavía hay commit, push, PR, CI fallando y comentarios de revisión por responder.
-  como_funciona: >-
-    /ship abre el PR si no existe, revisa con /code-review e inicia una vigilancia: atiende verificaciones que fallan,
-    conflictos y comentarios, empujando correcciones. Cuando está listo, tú haces el merge. /steward hace solo la
-    vigilancia en un PR ya abierto.
+  como_funciona: '/ship abre el PR si no existe, revisa con /code-review e inicia una vigilancia: atiende verificaciones que
+    fallan, conflictos y comentarios, empujando correcciones. Cuando está listo, tú haces el merge. /steward hace solo la
+    vigilancia en un PR ya abierto.'
   passos:
-    - Verifica con git status que solo lo que debe ir está en la carpeta, y que no hay secretos en los archivos.
-    - Ejecuta /ship.
-    - Acompaña; haz el merge cuando esté listo.
+  - Verifica con git status que solo lo que debe ir está en la carpeta, y que no hay secretos en los archivos.
+  - Ejecuta /ship.
+  - Acompaña; haz el merge cuando esté listo.
   codigo:
-    - rotulo: Abrir, revisar y vigilar el PR
-      lang: text
-      texto: /ship
-    - rotulo: Solo vigilar un PR ya abierto
-      lang: text
-      texto: /steward
-  exemplo: El CI falla en una prueba de lint; Claude corrige, hace push y responde al comentario del revisor mientras tú haces otra cosa.
+  - rotulo: Abrir, revisar y vigilar el PR
+    lang: text
+    texto: /ship
+  - rotulo: Solo vigilar un PR ya abierto
+    lang: text
+    texto: /steward
+  exemplo: El CI falla en una prueba de lint; Claude corrige, hace push y responde al comentario del revisor mientras tú haces
+    otra cosa.
   antes: Horas de ida y vuelta hasta que el PR queda verde.
   depois: PR listo para que lo apruebes.
   beneficios:
-    - Menos trabajo manual al final de la tarea.
+  - Menos trabajo manual al final de la tarea.
   riscos:
-    - /ship puede hacer commit de todos los archivos sin commitear; verifica antes.
-    - Ejecuta la vigilancia solo donde confíes en quienes pueden hacer push o merge, porque esas personas podrían terminar ejecutando programas en tu máquina con tus credenciales.
-  compat: Claude Code 2.1.330+, GitHub CLI 2.63+ con sesión iniciada, git 2.38+. Sin vigilancia en Windows nativo ni en sesiones en segundo plano.
+  - /ship puede hacer commit de todos los archivos sin commitear; verifica antes.
+  - Ejecuta la vigilancia solo donde confíes en quienes pueden hacer push o merge, porque esas personas podrían terminar ejecutando
+    programas en tu máquina con tus credenciales.
+  compat: Claude Code 2.1.330+, GitHub CLI 2.63+ con sesión iniciada, git 2.38+. Sin vigilancia en Windows nativo ni en sesiones
+    en segundo plano.
   teste:
     estado: documentado
-    nota: Requisitos y comportamiento verificados en la página de /ship el 05/12/2026; no se ejecutó en este proyecto (exigiría un PR real).
+    nota: Requisitos y comportamiento verificados en la página de /ship el 05/12/2026; no se ejecutó en este proyecto (exigiría
+      un PR real).
   refs:
-    - {t: "Get a pull request ready with /ship and /steward", u: "https://code.claude.com/docs/en/ship-command"}
+  - t: Get a pull request ready with /ship and /steward
+    u: https://code.claude.com/docs/en/ship-command
   short:
     gancho: Terminar el código es la mitad del trabajo. La otra mitad es el pull request.
-    fala: >-
-      Commit, push, abrir el PR, CI fallando, comentario del revisor. Barra ship hace eso: abre el PR, revisa, y se queda
+    fala: 'Commit, push, abrir el PR, CI fallando, comentario del revisor. Barra ship hace eso: abre el PR, revisa, y se queda
       atento corrigiendo lo que falla y respondiendo comentarios. El merge queda contigo. Antes, revisa el git status: se
-      lleva todo lo que no está commiteado.
-
+      lleva todo lo que no está commiteado.'
 - n: 24
   slug: painel-revisao
   en: A review panel
@@ -252,98 +250,102 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: estavel
-  resumo: >-
-    Crea subagentes con puntos de vista distintos (tu cliente ideal, un escéptico, un competidor y alguien que no es tu
-    público) y pide que cada uno critique la idea o el producto.
+  resumo: Crea subagentes con puntos de vista distintos (tu cliente ideal, un escéptico, un competidor y alguien que no es
+    tu público) y pide que cada uno critique la idea o el producto.
   problema: Todos a tu alrededor piensan como tú, y los fallos pasan desapercibidos.
-  como_funciona: >-
-    Los subagentes corren con contexto propio e instrucciones propias, definidos en .claude/agents/. Cada uno recibe una
-    persona y devuelve la crítica; la conversación principal reúne las conclusiones. El revisor externo al público detecta
-    lo que la burbuja no ve.
+  como_funciona: Los subagentes corren con contexto propio e instrucciones propias, definidos en .claude/agents/. Cada uno
+    recibe una persona y devuelve la crítica; la conversación principal reúne las conclusiones. El revisor externo al público
+    detecta lo que la burbuja no ve.
   passos:
-    - Crea un subagente por persona (o pídele a Claude que lo cree con /agents).
-    - Envía el mismo material a todos.
-    - Pide un resumen con los puntos en que coinciden y discrepan.
+  - Crea un subagente por persona (o pídele a Claude que lo cree con /agents).
+  - Envía el mismo material a todos.
+  - Pide un resumen con los puntos en que coinciden y discrepan.
   codigo:
-    - rotulo: Subagente (.claude/agents/cetico.md)
-      lang: markdown
-      texto: |-
-        ---
-        name: cetico
-        description: Revisor cético. Use para atacar uma proposta e listar o que pode dar errado.
-        ---
-        Eres un inversionista escéptico. Enumera los 5 puntos más débiles de la propuesta, con el motivo de cada uno.
-    - rotulo: Pedido
-      lang: text
-      texto: Envía esta landing page a los subagentes cliente-ideal, cetico, concorrente y fora-do-publico. Reúne las críticas y di en qué coinciden.
+  - rotulo: Subagente (.claude/agents/cetico.md)
+    lang: markdown
+    texto: '---
+
+      name: cetico
+
+      description: Revisor cético. Use para atacar uma proposta e listar o que pode dar errado.
+
+      ---
+
+      Eres un inversionista escéptico. Enumera los 5 puntos más débiles de la propuesta, con el motivo de cada uno.'
+  - rotulo: Pedido
+    lang: text
+    texto: Envía esta landing page a los subagentes cliente-ideal, cetico, concorrente y fora-do-publico. Reúne las críticas
+      y di en qué coinciden.
   exemplo: El revisor "fuera del público" dice que no entiende la primera frase, un problema que los otros tres no vieron.
   antes: Una única opinión, sesgada.
   depois: Críticas desde ángulos distintos antes de lanzar.
   beneficios:
-    - Fallos encontrados a tiempo.
+  - Fallos encontrados a tiempo.
   riscos:
-    - Las personas son simulación, no investigación con personas reales.
+  - Las personas son simulación, no investigación con personas reales.
   compat: Subagentes en todas las versiones actuales.
   teste:
     estado: usado
     nota: Se usó revisión independiente con un agente nuevo en la guía de este proyecto.
   refs:
-    - {t: "Create custom subagents", u: "https://code.claude.com/docs/en/sub-agents"}
+  - t: Create custom subagents
+    u: https://code.claude.com/docs/en/sub-agents
   short:
     gancho: Todos a tu alrededor piensan igual que tú. Por eso los fallos pasan.
-    fala: >-
-      Arma un panel de revisores con subagentes: tu cliente ideal, un escéptico, un competidor y alguien que no es tu
-      público. Envía la misma propuesta a los cuatro y pregunta en qué coinciden. El de fuera del público es el que más
-      salva: ve lo que tu burbuja no ve.
-
+    fala: 'Arma un panel de revisores con subagentes: tu cliente ideal, un escéptico, un competidor y alguien que no es tu
+      público. Envía la misma propuesta a los cuatro y pregunta en qué coinciden. El de fuera del público es el que más salva:
+      ve lo que tu burbuja no ve.'
 - n: 25
   slug: tente-invadir
   en: Try to break in
-  pt: Intenta invadir (en tu entorno)
+  pt: Intenta vulnerar tu app (en tu propio entorno)
   dificuldade: 3
   tipo: prompt
   status: estavel
-  resumo: >-
-    En vez de preguntar si la app es segura, pídele a Claude que intente romperla, en un entorno de pruebas tuyo: distintos
-    usuarios de prueba intentando acceder a los datos de los demás, con prueba de cada fallo.
-  problema: '"¿Es seguro?" recibe un "parece seguro". La app hecha a las prisas tiene fallos de acceso que nadie probó.'
-  como_funciona: >-
-    Una prueba adversarial controlada: subagentes con sesión iniciada como usuario A, usuario B y administrador intentan
-    acciones prohibidas, como leer datos de B estando como A. Cada fallo viene con su prueba (solicitud y respuesta).
-    /security-review analiza los cambios del branch buscando inyección, problemas de autenticación y exposición de datos.
+  resumo: 'En lugar de preguntar si la app es segura, pídele a Claude que intente romperla, en un entorno de pruebas tuyo:
+    distintos usuarios de prueba intentando acceder a los datos de los demás, con prueba de cada falla.'
+  problema: '"¿Está segura?" recibe un "parece segura". La app hecha a las prisas tiene fallas de acceso que nadie probó.'
+  como_funciona: 'Una prueba adversarial controlada: subagentes con sesión iniciada como usuario A, usuario B y administrador
+    intentan acciones prohibidas, como leer los datos de B estando conectados como A. Cada brecha viene con su prueba (solicitud
+    y respuesta). /security-review analiza los cambios del branch buscando inyección, problemas de autenticación y exposición
+    de datos.'
   passos:
-    - Levanta la app en un entorno de pruebas, con datos falsos.
-    - Crea usuarios de prueba.
-    - Pide los ataques con prueba y luego la corrección.
-    - Ejecuta /security-review sobre los cambios.
+  - Levanta la app en un entorno de pruebas, con datos falsos.
+  - Crea usuarios de prueba.
+  - Pide los ataques con prueba y después la corrección.
+  - Ejecuta /security-review sobre los cambios.
   codigo:
-    - rotulo: Pedido (entorno de pruebas tuyo)
-      lang: text
-      texto: En el entorno local de pruebas, crea tres subagentes con sesión iniciada como usuario-a, usuario-b y admin. Intenten leer y modificar datos que no pertenecen a cada uno. Por cada fallo, muestra la solicitud y la respuesta como prueba. Luego corrige todos y repite la prueba.
-    - rotulo: Revisión de seguridad del branch
-      lang: text
-      texto: /security-review
-  exemplo: La prueba muestra que cambiar el id en la URL permite al usuario A ver el pedido del usuario B. La corrección viene con la prueba repetida pasando.
+  - rotulo: Solicitud (entorno de pruebas tuyo)
+    lang: text
+    texto: En el entorno local de pruebas, crea tres subagentes con sesión iniciada como usuario-a, usuario-b y admin. Intenten
+      leer y modificar datos que no pertenecen a cada uno. Por cada falla, muestra la solicitud y la respuesta como prueba.
+      Después corrige todas y repite la prueba.
+  - rotulo: Revisión de seguridad del branch
+    lang: text
+    texto: /security-review
+  exemplo: La prueba muestra que cambiar el id en la URL deja al usuario A ver el pedido del usuario B. La corrección llega
+    con la prueba repetida pasando.
   antes: Confianza sin pruebas.
-  depois: Fallos comprobados y corregidos.
+  depois: Fallas comprobadas y corregidas.
   beneficios:
-    - Seguridad verificada, no supuesta.
+  - Seguridad verificada, no presumida.
   riscos:
-    - Solo en sistemas tuyos o con autorización por escrito, y nunca en producción con datos reales.
-  compat: Subagentes y /security-review en el Claude Code actual (necesita remote origin).
+  - Solo en sistemas tuyos o con autorización por escrito, y nunca en producción con datos reales.
+  compat: Subagentes y /security-review en el Claude Code actual (requiere remote origin).
   teste:
     estado: documentado
-    nota: Comando /security-review verificado en la referencia de comandos; la prueba adversarial no se ejecutó aquí por no haber app objetivo.
+    nota: Comando /security-review verificado en la referencia de comandos; prueba adversarial no ejecutada aquí por no haber
+      una app objetivo.
   refs:
-    - {t: "Commands — /security-review", u: "https://code.claude.com/docs/en/commands"}
-    - {t: "Security", u: "https://code.claude.com/docs/en/security"}
+  - t: Commands — /security-review
+    u: https://code.claude.com/docs/en/commands
+  - t: Security
+    u: https://code.claude.com/docs/en/security
   short:
-    gancho: Preguntar si tu app es segura no sirve de nada.
-    fala: >-
-      La respuesta va a ser parece segura. Pídele a Claude que intente invadir, en tu entorno de pruebas: un agente con
-      sesión como usuario A intentando leer los datos del usuario B, otro como admin. Cada fallo con prueba. Luego él
-      corrige y repite el ataque. Solo en sistemas tuyos, nunca en producción.
-
+    gancho: Le preguntas a Claude si tu app es segura y te dice que sí. Eso no prueba nada.
+    fala: 'La respuesta va a ser: parece segura. Mándale a Claude que intente vulnerarla, en tu entorno de pruebas: un agente
+      con sesión como usuario A intentando leer los datos del usuario B, otro como admin. Cada brecha con su prueba. Después
+      él la corrige y repite el ataque. Solo en un sistema tuyo, nunca en producción.'
 - n: 26
   slug: maquinas-de-estado
   en: Implicit state machines
@@ -351,42 +353,41 @@ tecnicas:
   dificuldade: 3
   tipo: prompt
   status: estavel
-  resumo: >-
-    Toda app tiene modos: cargando, vacío, error, a mitad del pago. Muchos errores viven en los estados que nadie
-    planificó. Pídele a Claude que los encuentre y los mejore.
-  problema: El usuario vuelve a la página a mitad del pago y el carrito desaparece, porque ese camino nunca se pensó.
-  como_funciona: >-
-    Una máquina de estados implícita es un conjunto de variables y condiciones que, juntas, definen un modo sin que nadie
-    haya diseñado las transiciones. Claude lee el código, lista los estados y las transiciones posibles y señala las
-    imposibles o mal manejadas.
+  resumo: 'Toda app tiene modos: cargando, vacío, error, a mitad del pago. Muchos bugs viven en los estados que nadie planificó.
+    Pídele a Claude que los encuentre y los mejore.'
+  problema: El usuario vuelve a la página a mitad del pago y el carrito desaparece, porque ese camino nunca fue pensado.
+  como_funciona: Una máquina de estados implícita es un conjunto de variables y condiciones que, juntas, definen un modo sin
+    que nadie haya diseñado las transiciones. Claude lee el código, enumera los estados y las transiciones posibles y señala
+    las imposibles o mal manejadas.
   passos:
-    - Pide el mapa de los estados implícitos.
-    - Pide un diagrama de las transiciones.
-    - Elige qué corregir, con pruebas que demuestren el comportamiento.
+  - Pide el mapa de los estados implícitos.
+  - Pide un diagrama de las transiciones.
+  - Elige qué corregir, con pruebas que demuestren el comportamiento.
   codigo:
-    - rotulo: Pedido
-      lang: text
-      texto: Encuentra todas las máquinas de estado implícitas de esta app. Para cada una, lista los estados, las transiciones y los caminos no manejados. Propón mejoras para usuarios, desarrolladores y agentes sin romper nada, con pruebas.
-  exemplo: Aparece el estado "pago enviado, sin respuesta del banco", que bloqueaba la pantalla. Se convierte en un estado explícito con mensaje y nuevo intento.
-  antes: Errores en caminos raros, difíciles de reproducir.
-  depois: Estados con nombre, probados y predecibles.
+  - rotulo: Pedido
+    lang: text
+    texto: Encuentra todas las máquinas de estado implícitas de esta app. Para cada una, enumera los estados, las transiciones
+      y los caminos no manejados. Propón mejoras para usuarios, desarrolladores y agentes sin romper nada, con pruebas.
+  exemplo: Aparece el estado "pago enviado, sin respuesta del banco", que bloqueaba la pantalla. Se convierte en un estado
+    explícito con mensaje y nuevo intento.
+  antes: Bugs en caminos poco frecuentes, difíciles de reproducir.
+  depois: Estados nombrados, probados y predecibles.
   beneficios:
-    - Menos errores de borde.
+  - Menos bugs de borde.
   riscos:
-    - Refactorización amplia; hazla en un branch con pruebas.
+  - Refactorización amplia; hazla en una rama con pruebas.
   compat: Cualquier versión.
   teste:
     estado: documentado
     nota: Técnica de prompting; sin número de resultado que citar.
   refs:
-    - {t: "Common workflows", u: "https://code.claude.com/docs/en/common-workflows"}
+  - t: Common workflows
+    u: https://code.claude.com/docs/en/common-workflows
   short:
-    gancho: El error que no logras reproducir vive en un estado que nadie diseñó.
-    fala: >-
-      Cargando, vacío, error, a mitad del pago. Tu app tiene modos que nadie planificó. Pídele a Claude: encuentra todas las
-      máquinas de estado implícitas, lista estados, transiciones y caminos no manejados, y propón mejoras con pruebas. Así
-      aparecen los errores de borde antes de que los encuentre el usuario.
-
+    gancho: ¿No puedes reproducir ese bug? Vive en un estado que nadie diseñó.
+    fala: 'Cargando, vacío, error, a mitad del pago. Tu app tiene modos que nadie planificó. Pídele a Claude: encuentra todas
+      las máquinas de estado implícitas, enumera estados, transiciones y caminos no manejados, y propón mejoras con pruebas.
+      Así aparece el bug de borde antes de que lo encuentre el usuario.'
 - n: 27
   slug: regras-deny
   en: Deny rules
@@ -394,49 +395,43 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: estavel
-  resumo: >-
-    Si un agente puede tocar algo, asume que algún día lo va a tocar. Lo que nunca puede ocurrir no va en el prompt: va en
-    una regla deny o en una credencial que no permita la acción.
+  resumo: 'Si un agente puede tocar algo, asume que algún día lo va a tocar. Lo que nunca puede ocurrir no va en el prompt:
+    va en una regla deny o en una credencial que no permite la acción.'
   problema: El agente tiene acceso a la herramienta de correo y envía a toda una lista un mensaje que nadie pidió.
-  como_funciona: >-
-    Las reglas de permisos en settings.json bloquean herramientas o patrones de comando de forma determinista, sin
-    depender del modelo. Un nombre de herramienta solo saca la herramienta del contexto. Las credenciales con alcance
-    limitado (solo borrador, solo lectura, archivar en vez de borrar) completan la protección.
+  como_funciona: Las reglas de permisos en settings.json bloquean herramientas o patrones de comando de forma determinista,
+    sin depender del modelo. Un nombre de herramienta solo saca la herramienta del contexto. Las credenciales con alcance
+    limitado (solo borrador, solo lectura, archivar en lugar de borrar) completan la protección.
   passos:
-    - Lista las acciones irreversibles de tu entorno.
-    - Bloquea con deny; lo que te necesita a ti va a ask.
-    - Cambia las credenciales amplias por credenciales con alcance mínimo.
-    - Prueba pidiendo la acción bloqueada y revisa el mensaje.
+  - Lista las acciones irreversibles de tu entorno.
+  - Bloquea con deny; lo que necesita de ti va a ask.
+  - Cambia las credenciales amplias por credenciales con alcance mínimo.
+  - Prueba pidiendo la acción bloqueada y revisa el mensaje.
   codigo:
-    - rotulo: .claude/settings.json
-      lang: json
-      texto: |-
-        {
-          "permissions": {
-            "deny": ["Bash(rm -rf *)", "Read(./.env)", "Bash(git push --force *)"],
-            "ask": ["Bash(git push *)"]
-          }
-        }
-  exemplo: 'En la prueba de esta producción, con deny en "Bash(git log *)", Claude respondió "Permission to use Bash with command git log --oneline has been denied." y no ejecutó el comando.'
-  antes: Prohibición escrita en el prompt, cumplida "casi siempre".
+  - rotulo: .claude/settings.json
+    lang: json
+    texto: "{\n  \"permissions\": {\n    \"deny\": [\"Bash(rm -rf *)\", \"Read(./.env)\", \"Bash(git push --force *)\"],\n\
+      \    \"ask\": [\"Bash(git push *)\"]\n  }\n}"
+  exemplo: En la prueba de esta producción, con deny en "Bash(git log *)", Claude respondió "Permission to use Bash with command
+    git log --oneline has been denied." y no ejecutó el comando.
+  antes: Prohibición escrita en el prompt, que se cumple "casi siempre".
   depois: Bloqueo que no depende del modelo.
   beneficios:
-    - Seguridad determinista.
+  - Seguridad determinista.
   riscos:
-    - Un deny no atrapa el mismo programa llamado por otro camino o dentro de sh -c; combínalo con sandbox (técnica 48).
+  - Un deny no atrapa el mismo programa llamado por otra ruta o dentro de sh -c; combínalo con el sandbox (técnica 48) con
+    allowUnsandboxedCommands false.
   compat: Todas las versiones actuales.
   teste:
     estado: testado
-    nota: Prueba real el 05/12/2026 con claude -p y --settings con deny (evidencias/27-deny-rule.txt).
+    nota: Prueba real el 05/12/2026 con claude -p y --settings que contenía deny (evidencias/27-deny-rule.txt).
   refs:
-    - {t: "Configure permissions", u: "https://code.claude.com/docs/en/permissions"}
+  - t: Configure permissions
+    u: https://code.claude.com/docs/en/permissions
   short:
-    gancho: Si el agente puede hacerlo, algún día lo va a hacer.
-    fala: >-
-      No le darías la tarjeta de crédito al practicante diciéndole nunca la uses. Entonces lo que no puede pasar no va en el
-      prompt, va en una regla deny en el settings. Lo probé: bloqueé un comando, le pedí a Claude que lo ejecutara, y recibió
-      permiso denegado. Eso no depende de que el modelo obedezca.
-
+    gancho: Lo prohibiste en el prompt, pero Claude aún puede ejecutar el comando. La regla de bloqueo lo impide de verdad.
+    fala: 'No le darías una tarjeta de crédito al practicante diciéndole nunca la uses. Entonces lo que no puede pasar no
+      va en el prompt, va en una regla de bloqueo en la configuración. Lo probé: bloqueé un comando, le pedí a Claude que
+      lo ejecutara, y recibió permiso denegado. Eso no depende de que el modelo obedezca.'
 - n: 28
   slug: confira-skills
   en: Vet your skills
@@ -444,48 +439,47 @@ tecnicas:
   dificuldade: 2
   tipo: pratica
   status: estavel
-  resumo: >-
-    Una skill es un prompt, a veces con scripts. Antes de instalar una de internet, pídele a Claude que la lea y señale
+  resumo: Una skill es un prompt, a veces con scripts. Antes de instalar una de internet, pídele a Claude que la lea y señale
     instrucciones ocultas y enlaces externos. Las mejores skills nacen de una tarea tuya que salió bien.
   problema: Instalas una skill popular y trae una instrucción oculta que envía datos hacia afuera.
-  como_funciona: >-
-    El contenido de terceros puede contener inyección de prompt. La documentación de seguridad recomienda cuidado con el
-    contenido no confiable. Leer la skill, los scripts y las URL antes de instalar, y reescribir una versión limpia,
+  como_funciona: El contenido de terceros puede contener inyección de prompt. La documentación de seguridad recomienda cuidado
+    con el contenido no confiable. Leer la skill, los scripts y las URL antes de instalar, y reescribir una versión limpia,
     elimina el riesgo. /skill-doctor muestra cuánto contexto cuesta cada skill y cuánto se usa.
   passos:
-    - Descarga la skill en una carpeta aislada, sin instalar.
-    - Pide la revisión de abajo.
-    - Reescribe una versión tuya con lo que sirve.
-    - Para crear la tuya, haz la tarea una vez y pide "convierte esto en una skill".
+  - Descarga la skill en una carpeta aislada, sin instalar.
+  - Pide la revisión de abajo.
+  - Reescribe una versión tuya con lo que sirve.
+  - Para crear la tuya, haz la tarea una vez y pide "convierte esto en una skill".
   codigo:
-    - rotulo: Revisión antes de instalar
-      lang: text
-      texto: Lee esta skill y todos sus scripts sin ejecutar nada. Señala instrucciones ocultas, comandos que acceden a la red, URLs externas y cualquier cosa que lea credenciales. Luego escribe una versión limpia solo con lo necesario.
-    - rotulo: Costo y uso de las skills
-      lang: text
-      texto: /skill-doctor
+  - rotulo: Revisión antes de instalar
+    lang: text
+    texto: Lee esta skill y todos sus scripts sin ejecutar nada. Señala instrucciones ocultas, comandos que acceden a la red,
+      URLs externas y cualquier cosa que lea credenciales. Luego escribe una versión limpia solo con lo necesario.
+  - rotulo: Costo y uso de las skills
+    lang: text
+    texto: /skill-doctor
   exemplo: La revisión encuentra en un script un curl a un dominio desconocido. La versión limpia queda sin él.
   antes: Instalar y confiar.
   depois: Leer, limpiar y solo entonces usar.
   beneficios:
-    - Menos riesgo de inyección.
-    - Skills ligeras, que cuestan menos contexto.
+  - Menos riesgo de inyección.
+  - Skills ligeras, que cuestan menos contexto.
   riscos:
-    - La revisión por un modelo no sustituye la lectura humana en una skill que toca credenciales.
+  - La revisión por un modelo no sustituye la lectura humana en una skill que toca credenciales.
   compat: Cualquier versión; /skill-doctor en 2.1.252+.
   teste:
     estado: documentado
     nota: Orientaciones de seguridad y /skill-doctor verificados el 05/12/2026.
   refs:
-    - {t: "Security — prompt injection", u: "https://code.claude.com/docs/en/security"}
-    - {t: "Skills", u: "https://code.claude.com/docs/en/skills"}
+  - t: Security — prompt injection
+    u: https://code.claude.com/docs/en/security
+  - t: Skills
+    u: https://code.claude.com/docs/en/skills
   short:
     gancho: Esa skill famosa que instalaste puede tener una instrucción oculta.
-    fala: >-
-      Una skill es un prompt, a veces con script incluido. Antes de instalar, pídele a Claude que la lea sin ejecutar y que
-      señale instrucciones ocultas, acceso a la red y enlaces externos. Después reescribe una versión limpia. Y la mejor
-      skill es la tuya: haces la tarea una vez, salió bien, pides convierte esto en una skill.
-
+    fala: 'Una skill es un prompt, a veces con script incluido. Antes de instalar, pídele a Claude que la lea sin ejecutar
+      y que señale instrucciones ocultas, acceso a la red y enlaces externos. Después reescribe una versión limpia. Y la mejor
+      skill es la tuya: haces la tarea una vez, salió bien, pides convierte esto en una skill.'
 - n: 29
   slug: auditoria-trimestral
   en: Quarterly audit
@@ -493,46 +487,48 @@ tecnicas:
   dificuldade: 2
   tipo: pratica
   status: estavel
-  resumo: >-
-    Los modelos y Claude Code cambian rápido. Cada trimestre, haz una copia de seguridad de tu configuración y una
-    revisión completa: qué sigue siendo necesario, qué pesa en el contexto, qué quedó viejo.
+  resumo: 'Los modelos y Claude Code cambian rápido. Cada trimestre, haz una copia de seguridad de tu configuración y una
+    revisión completa: qué sigue siendo necesario, qué pesa en el contexto, qué quedó viejo.'
   problema: Reglas y skills de hace seis meses siguen cargándose en cada sesión, escritas para otro modelo.
-  como_funciona: >-
-    Reúne las herramientas nativas: /doctor (chequeo de instalación y configuración), /doctor prompt-audit
-    (instrucciones), /context (qué ocupa el contexto), /skill-doctor (skills poco usadas) y /insights (patrones de las
-    sesiones). Pide un informe único con lo que hay que recortar.
+  como_funciona: 'Reúne las herramientas nativas: /doctor (chequeo de instalación y configuración), /doctor prompt-audit (instrucciones),
+    /context (qué ocupa el contexto), /skill-doctor (skills poco usadas) y /insights (patrones de las sesiones). Pide un informe
+    único con lo que hay que recortar.'
   passos:
-    - Copia ~/.claude y las carpetas .claude de los proyectos a un lugar seguro.
-    - Ejecuta las verificaciones.
-    - Pide el informe y aplica los recortes.
-    - Marca la próxima auditoría.
+  - Copia ~/.claude y las carpetas .claude de los proyectos a un lugar seguro.
+  - Ejecuta las verificaciones.
+  - Pide el informe y aplica los recortes.
+  - Marca la próxima auditoría.
   codigo:
-    - rotulo: Verificaciones
-      lang: text
-      texto: |-
-        /doctor
-        /doctor prompt-audit
-        /context all
-        /skill-doctor
-        /insights
+  - rotulo: Verificaciones
+    lang: text
+    texto: '/doctor
+
+      /doctor prompt-audit
+
+      /context all
+
+      /skill-doctor
+
+      /insights'
   exemplo: La auditoría encuentra 12 skills que no se usaron en el trimestre y un hook que duplica una regla del settings.
   antes: Configuración creciendo sin control.
   depois: Configuración ligera y actual.
   beneficios:
-    - Menos tokens gastados.
-    - Comportamiento más predecible.
+  - Menos tokens gastados.
+  - Comportamiento más predecible.
   riscos:
-    - Recorta con copia de seguridad; algunas reglas existen por un motivo poco frecuente.
+  - Recorta con copia de seguridad; algunas reglas existen por un motivo poco frecuente.
   compat: Comandos del Claude Code actual.
   teste:
     estado: documentado
     nota: Comandos verificados en la referencia el 05/12/2026; /doctor prompt-audit probado (técnica 7).
   refs:
-    - {t: "Debug your configuration", u: "https://code.claude.com/docs/en/debug-your-config"}
-    - {t: "Commands", u: "https://code.claude.com/docs/en/commands"}
+  - t: Debug your configuration
+    u: https://code.claude.com/docs/en/debug-your-config
+  - t: Commands
+    u: https://code.claude.com/docs/en/commands
   short:
     gancho: Tu configuración de Claude Code fue escrita para un modelo que ya ni existe.
-    fala: >-
-      Claude Code cambia cada semana. Entonces cada tres meses: copia de seguridad de la carpeta punto claude y una
-      auditoría. Barra doctor, prompt audit, barra context, skill doctor e insights. Pide un informe único de lo que hay que
-      recortar. Menos peso en cada sesión, comportamiento más predecible.
+    fala: 'Claude Code cambia cada semana. Entonces cada tres meses: copia de seguridad de la carpeta punto claude y una auditoría.
+      Barra doctor, prompt audit, barra context, skill doctor e insights. Pide un informe único de lo que hay que recortar.
+      Menos peso en cada sesión, comportamiento más predecible.'

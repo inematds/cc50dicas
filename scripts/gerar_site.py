@@ -437,7 +437,7 @@ def gerar_index(lang, niveis, dest):
 <figure><img src="{banner}" alt="{e(ui['title'])}" width="1400" height="788"></figure></div></header>
 <div class="resumo" id="resumo"><div class="wrap"><span class="chip">{e(ui['resumo_t'])}</span><p>{e(ui['resumo'].format(v=VERSAO_CC))}</p>
 <figure><img src="{grade}" alt="{e(ui['niveis_t'])}" loading="lazy"></figure></div></div>
-<section id="video"><div class="wrap"><h2>{e(ui['video_t'])}</h2><p class="sub">{e(ui['video_s'])}</p>{video}</div></section>
+{f'<section id="video"><div class="wrap"><h2>{e(ui["video_t"])}</h2><p class="sub">{e(ui["video_s"])}</p>{video}</div></section>' if v else '<!-- VIDEO: seção do vídeo principal entra quando VIDEO_PRINCIPAL tiver o id -->'}
 <section id="niveis"><div class="wrap"><h2>{e(ui['niveis_t'])}</h2><p class="sub">{e(ui['niveis_s'])}</p><div class="grid g5">{cards_nv}</div></div></section>
 <section id="indice"><div class="wrap"><h2>{e(ui['indice_t'])}</h2><p class="sub">{e(ui['indice_s'])}</p>
 <div class="busca"><input id="q" type="search" placeholder="{e(ui['busca'])}" aria-label="{e(ui['busca'])}">{botoes}</div>

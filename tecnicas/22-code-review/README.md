@@ -48,11 +48,11 @@ A revisão aponta que um laço trata a lista vazia de forma errada, coisa que a 
 - Bugs pegos antes do merge.
 
 ## Riscos e limitações
-- ultra é mais caro e roda na nuvem.
+- ultra é prévia de pesquisa, mais caro e roda na nuvem.
 - Revisor também erra; achados precisam ser conferidos.
 
 ## Compatibilidade
-/code-review no Claude Code atual; ultra exige acesso a sessões na nuvem. Ferramentas de terceiros não foram testadas aqui.
+/code-review no Claude Code atual. O modo ultra (ultrareview) é prévia de pesquisa, exige acesso a sessões na nuvem e pode mudar de preço e disponibilidade. Ferramentas de terceiros não foram testadas aqui.
 
 ## Resultado do teste
 **documentado** — Comando e níveis conferidos em commands e code-review-local, 05/12/2026.

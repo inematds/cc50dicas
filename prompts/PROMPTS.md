@@ -722,7 +722,7 @@ done
 **No settings.json**
 
 ```json
-{ "sandbox": { "enabled": true } }
+{ "sandbox": { "enabled": true, "allowUnsandboxedCommands": false, "filesystem": { "denyRead": ["~/.ssh", "~/.aws"] } } }
 ```
 
 ### 49 · Testes de regressão

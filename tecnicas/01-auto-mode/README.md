@@ -46,7 +46,7 @@ Peça "rode a suíte de testes, corrija o que falhar e me mostre o resumo". No m
 - Por padrão ele pode dar push no repositório em que você trabalha. Para exigir confirmação em push, use uma regra permissions.ask.
 
 ## Compatibilidade
-Claude Code 2.1.228+ (2.1.233+ no Windows nativo). Precisa de modelo suportado; a organização pode desligar.
+Modo auto: Claude Code 2.1.228+ (2.1.233+ no Windows nativo); como modo inicial em todos os planos, 2.1.283+. /auto-mode-setup: 2.1.228+ em Pro, Max, Ultra e Team; 2.1.283+ em Enterprise ou com chave de API do Console. Precisa de modelo suportado; a organização pode desligar.
 
 ## Resultado do teste
 **usado** — Esta produção inteira rodou com modos de permissão do Claude Code 2.1.337; /auto-mode-setup consta na referência de comandos.

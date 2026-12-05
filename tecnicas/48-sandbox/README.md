@@ -5,17 +5,17 @@ Nível 5 — Engenharia e automação · avançado · recurso nativo · estável
 Página: https://inematds.github.io/cc50dicas/guia/t/48-sandbox.html
 
 ## Resumo rápido
-O sandbox limita quais arquivos e quais endereços de rede os comandos do Claude alcançam. Mesmo que algo passe pelas outras proteções, fica preso na fronteira.
+O sandbox limita onde os comandos do Claude podem escrever e quais endereços de rede alcançam. A leitura continua liberada em quase toda a máquina, inclusive credenciais, até você bloquear com denyRead; e, por padrão, um comando que falha no sandbox pode tentar de novo fora dele.
 
 ## Qual problema resolve
-Um comando inesperado lê arquivos fora do projeto ou manda dados para um site desconhecido.
+Um comando inesperado escreve fora do projeto, lê suas credenciais ou manda dados para um site desconhecido.
 
 ## Como funciona
 O sandbox do Bash usa o Seatbelt no macOS e o bubblewrap no Linux, com base no pacote aberto sandbox-runtime da Anthropic. Vem desligado; /sandbox liga e configura. Para isolar tudo, rode o Claude Code dentro de contêiner, dev container ou máquina virtual.
 
 ## Como usar
 1. Rode /sandbox e siga a configuração.
-2. Libere só as pastas e domínios necessários.
+2. Libere só as pastas e domínios necessários e bloqueie a leitura das credenciais (denyRead).
 3. Para tarefas de risco (código de terceiros), use um contêiner.
 
 **Ligar e configurar**
@@ -27,7 +27,7 @@ O sandbox do Bash usa o Seatbelt no macOS e o bubblewrap no Linux, com base no p
 **No settings.json**
 
 ```json
-{ "sandbox": { "enabled": true } }
+{ "sandbox": { "enabled": true, "allowUnsandboxedCommands": false, "filesystem": { "denyRead": ["~/.ssh", "~/.aws"] } } }
 ```
 
 ## Exemplo prático
@@ -35,7 +35,7 @@ Com o sandbox, um script que tenta acessar um domínio fora da lista é barrado 
 
 ## Antes e depois
 - **Antes:** Comandos com o mesmo acesso que você.
-- **Depois:** Comandos presos a uma fronteira definida.
+- **Depois:** Escrita e rede presas a uma fronteira definida; leitura de segredos só bloqueada se você configurar.
 
 ## Benefícios
 - Camada de defesa que não depende do modelo.
@@ -43,9 +43,10 @@ Com o sandbox, um script que tenta acessar um domínio fora da lista é barrado 
 
 ## Riscos e limitações
 - Pode quebrar ferramentas que precisam de acesso amplo; ajuste a fronteira.
+- Ligar só o enabled não protege segredos contra leitura nem impede a nova tentativa fora do sandbox; use denyRead (ou permissions.blockReadsOutsideWorkingDirectories) e allowUnsandboxedCommands false.
 
 ## Compatibilidade
-macOS e Linux/WSL2 (Linux precisa de bubblewrap).
+macOS e Linux/WSL2 (Linux precisa de bubblewrap e socat).
 
 ## Resultado do teste
 **documentado** — Mecanismo conferido em sandboxing e sandbox-environments em 05/12/2026; não ligado nesta máquina.

@@ -79,7 +79,7 @@ tecnicas:
     - rotulo: Ver uso e custo da sessão
       lang: text
       texto: /usage
-  exemplo: Uma conversa de 300 mil tokens retomada depois de duas horas paga o reprocessamento inteiro; retomada em 20 minutos, aproveita o cache.
+  exemplo: Uma conversa de 300 mil tokens retomada depois de duas horas paga o reprocessamento inteiro; retomada em 20 minutos, aproveita o cache na assinatura (prazo de uma hora); com API o prazo é de cinco minutos.
   antes: Turnos lentos e caros sem saber por quê.
   depois: Pausas e trocas planejadas.
   beneficios:
@@ -141,7 +141,7 @@ tecnicas:
     - {t: "Mods overview", u: "https://code.claude.com/docs/en/plugins/mods/overview"}
     - {t: "Create a mod", u: "https://code.claude.com/docs/en/plugins/mods/create"}
   short:
-    gancho: Dá para mudar o próprio Claude Code, e é ele que escreve a mudança.
+    gancho: Você queria um botão a mais no Claude Code? Ele mesmo escreve essa mudança para você.
     fala: >-
       Isso se chama mod. Um painel novo, um comando, uma regra sobre as ferramentas. Você descreve: quero um painel que mostre
       há quanto tempo a sessão está parada. E o Claude escreve o mod. Só lembra: mod de terceiro é código rodando na sua

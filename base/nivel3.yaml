@@ -180,9 +180,9 @@ tecnicas:
   beneficios:
     - Bugs pegos antes do merge.
   riscos:
-    - ultra é mais caro e roda na nuvem.
+    - ultra é prévia de pesquisa, mais caro e roda na nuvem.
     - Revisor também erra; achados precisam ser conferidos.
-  compat: /code-review no Claude Code atual; ultra exige acesso a sessões na nuvem. Ferramentas de terceiros não foram testadas aqui.
+  compat: /code-review no Claude Code atual. O modo ultra (ultrareview) é prévia de pesquisa, exige acesso a sessões na nuvem e pode mudar de preço e disponibilidade. Ferramentas de terceiros não foram testadas aqui.
   teste:
     estado: documentado
     nota: Comando e níveis conferidos em commands e code-review-local, 05/12/2026.
@@ -190,7 +190,7 @@ tecnicas:
     - {t: "Review locally with /code-review", u: "https://code.claude.com/docs/en/code-review-local"}
     - {t: "Find bugs with ultrareview", u: "https://code.claude.com/docs/en/ultrareview"}
   short:
-    gancho: Quem escreveu o código nunca deveria ser quem revisa.
+    gancho: Você deixa o mesmo Claude que escreveu o código revisar o próprio código? Ele tende a não ver o próprio erro.
     fala: >-
       Vale para gente e para IA. A conversa que criou o código acha que ele está certo. Roda barra code review: ele analisa
       suas mudanças procurando bug, sem o viés da conversa. Com traço traço fix, já corrige. E em mudança crítica, pede uma
@@ -334,7 +334,7 @@ tecnicas:
     - {t: "Commands — /security-review", u: "https://code.claude.com/docs/en/commands"}
     - {t: "Security", u: "https://code.claude.com/docs/en/security"}
   short:
-    gancho: Perguntar se o seu app é seguro não serve para nada.
+    gancho: Você pergunta se o seu app é seguro e o Claude diz que sim. Isso não prova nada.
     fala: >-
       A resposta vai ser parece seguro. Manda o Claude tentar invadir, no seu ambiente de teste: um agente logado como
       usuário A tentando ler os dados do usuário B, outro como admin. Cada furo com prova. Depois ele corrige e repete o
@@ -377,7 +377,7 @@ tecnicas:
   refs:
     - {t: "Common workflows", u: "https://code.claude.com/docs/en/common-workflows"}
   short:
-    gancho: O bug que você não consegue reproduzir mora num estado que ninguém desenhou.
+    gancho: Você não consegue reproduzir aquele bug? Ele mora num estado que ninguém desenhou.
     fala: >-
       Carregando, vazio, erro, meio do pagamento. Seu app tem modos que ninguém planejou. Pede para o Claude: encontre todas
       as máquinas de estado implícitas, liste estados, transições e caminhos não tratados, e proponha melhorias com testes.
@@ -419,7 +419,7 @@ tecnicas:
   beneficios:
     - Segurança determinística.
   riscos:
-    - Um deny não pega o mesmo programa chamado por outro caminho ou dentro de sh -c; combine com sandbox (técnica 48).
+    - Um deny não pega o mesmo programa chamado por outro caminho ou dentro de sh -c; combine com o sandbox (técnica 48) com allowUnsandboxedCommands false.
   compat: Todas as versões atuais.
   teste:
     estado: testado
@@ -427,10 +427,10 @@ tecnicas:
   refs:
     - {t: "Configure permissions", u: "https://code.claude.com/docs/en/permissions"}
   short:
-    gancho: Se o agente pode fazer, um dia ele vai fazer.
+    gancho: Você proibiu no prompt, mas o Claude ainda consegue rodar o comando. A regra de bloqueio impede de verdade.
     fala: >-
       Você não daria um cartão de crédito para o estagiário dizendo nunca use. Então o que não pode acontecer não vai no
-      prompt, vai numa regra deny no settings. Testei: bloqueei um comando, pedi para o Claude rodar, e ele recebeu permissão
+      prompt, vai numa regra de bloqueio nas configurações. Testei: bloqueei um comando, pedi para o Claude rodar, e ele recebeu permissão
       negada. Isso não depende de o modelo obedecer.
 
 - n: 28

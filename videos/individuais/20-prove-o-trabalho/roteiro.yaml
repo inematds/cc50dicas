@@ -1,0 +1,257 @@
+# Gerado por scripts/gerar_roteiros.py a partir da base. Não edite aqui.
+titulo: 20 Faça ele provar o trabalho
+saida: cc50dicas-20-prove-o-trabalho.mp4
+estilo: versus
+max_seg: 90
+legenda: true
+cor_legenda: '#FACC15'
+legenda_margem: 430
+musica: true
+voz:
+  ref: nei
+correcoes:
+  enema: inema
+  cloud: Claude
+  claud: Claude
+  antropik: Anthropic
+  antropic: Anthropic
+  entropic: Anthropic
+  clóvis: Claude
+  cláudio: Claude
+  nino: deny
+  dinai: deny
+cenas:
+- fala: O Claude disse que terminou. Você testou e não funciona.
+  html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>
+
+    @import url(''https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=block'');
+
+    .cc{position:absolute;inset:0;background:#0c0c10;color:#e9e9ee;font-family:Inter,sans-serif}
+
+    .cc .glow{position:absolute;right:-300px;top:-300px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent 70%);opacity:.22}
+
+    .cc .topo{position:absolute;left:70px;right:70px;top:110px;display:flex;justify-content:space-between;align-items:center;font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:var(--c)}
+
+    .cc .topo .m{color:#9a9aa6;letter-spacing:2px;font-size:30px}
+
+    .cc .nn{font-family:Sora;font-weight:800;color:#0c0c10;background:var(--c);border-radius:22px;display:inline-block;padding:6px 30px;font-size:120px;line-height:1.1}
+
+    .cc h1{font-family:Sora;font-weight:800;letter-spacing:-2px;line-height:1.05}
+
+    .cc .y{color:#FACC15}.cc .k{color:var(--c)}
+
+    .cc .rod{position:absolute;left:70px;right:70px;bottom:70px;display:flex;justify-content:space-between;font-family:Sora;font-weight:800;font-size:30px;color:#9a9aa6}
+
+    .cc .rod b{color:#FACC15}
+
+    .cc .term{position:absolute;left:60px;right:60px;background:#0a0a0e;border:3px solid #272730;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px -30px #000}
+
+    .cc .term .bar{height:70px;background:#16161e;display:flex;align-items:center;gap:16px;padding:0 30px}
+
+    .cc .term .bar i{width:22px;height:22px;border-radius:50%;background:#3a3a46;display:block}
+
+    .cc .term .bar span{margin-left:18px;color:#9a9aa6;font-size:28px;font-family:''JetBrains Mono'',monospace}
+
+    .cc .term pre{margin:0;padding:34px 36px;font-family:''JetBrains Mono'',monospace;font-size:40px;line-height:1.45;color:#e9e9ee;white-space:pre-wrap;word-break:break-word}
+
+    .cc .term pre .p{color:var(--c)}
+
+    .cc .selo{position:absolute;left:70px;font-family:Sora;font-weight:800;font-size:36px;padding:14px 26px;border-radius:16px;border:4px solid;display:inline-block}
+
+    .cc .chip{display:inline-block;font-family:Sora;font-weight:800;font-size:30px;letter-spacing:2px;border:3px solid #272730;border-radius:999px;padding:8px 24px;color:#9a9aa6;margin:0 12px 12px 0}
+
+    .cc .box{position:absolute;left:60px;right:60px;border-radius:30px;padding:40px 44px;background:#16161e;border:3px solid #272730}
+
+    .cc .box .r{font-family:Sora;font-weight:800;font-size:32px;letter-spacing:4px;margin-bottom:16px}
+
+    .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
+
+    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">20</span><h1 style="margin-top:70px;font-size:118px">O Claude disse que <span class="y">terminou.</span> Você testou e não <span class="y">funciona.</span></h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Faça ele provar o trabalho</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+- fala: 'Não aceita pronto sem prova. Diz como você confere: roda os testes, abre a página, testa os três fluxos.'
+  html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>
+
+    @import url(''https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=block'');
+
+    .cc{position:absolute;inset:0;background:#0c0c10;color:#e9e9ee;font-family:Inter,sans-serif}
+
+    .cc .glow{position:absolute;right:-300px;top:-300px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent 70%);opacity:.22}
+
+    .cc .topo{position:absolute;left:70px;right:70px;top:110px;display:flex;justify-content:space-between;align-items:center;font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:var(--c)}
+
+    .cc .topo .m{color:#9a9aa6;letter-spacing:2px;font-size:30px}
+
+    .cc .nn{font-family:Sora;font-weight:800;color:#0c0c10;background:var(--c);border-radius:22px;display:inline-block;padding:6px 30px;font-size:120px;line-height:1.1}
+
+    .cc h1{font-family:Sora;font-weight:800;letter-spacing:-2px;line-height:1.05}
+
+    .cc .y{color:#FACC15}.cc .k{color:var(--c)}
+
+    .cc .rod{position:absolute;left:70px;right:70px;bottom:70px;display:flex;justify-content:space-between;font-family:Sora;font-weight:800;font-size:30px;color:#9a9aa6}
+
+    .cc .rod b{color:#FACC15}
+
+    .cc .term{position:absolute;left:60px;right:60px;background:#0a0a0e;border:3px solid #272730;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px -30px #000}
+
+    .cc .term .bar{height:70px;background:#16161e;display:flex;align-items:center;gap:16px;padding:0 30px}
+
+    .cc .term .bar i{width:22px;height:22px;border-radius:50%;background:#3a3a46;display:block}
+
+    .cc .term .bar span{margin-left:18px;color:#9a9aa6;font-size:28px;font-family:''JetBrains Mono'',monospace}
+
+    .cc .term pre{margin:0;padding:34px 36px;font-family:''JetBrains Mono'',monospace;font-size:40px;line-height:1.45;color:#e9e9ee;white-space:pre-wrap;word-break:break-word}
+
+    .cc .term pre .p{color:var(--c)}
+
+    .cc .selo{position:absolute;left:70px;font-family:Sora;font-weight:800;font-size:36px;padding:14px 26px;border-radius:16px;border:4px solid;display:inline-block}
+
+    .cc .chip{display:inline-block;font-family:Sora;font-weight:800;font-size:30px;letter-spacing:2px;border:3px solid #272730;border-radius:999px;padding:8px 24px;color:#9a9aa6;margin:0 12px 12px 0}
+
+    .cc .box{position:absolute;left:60px;right:60px;border-radius:30px;padding:40px 44px;background:#16161e;border:3px solid #272730}
+
+    .cc .box .r{font-family:Sora;font-weight:800;font-size:32px;letter-spacing:4px;margin-bottom:16px}
+
+    .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
+
+    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:300px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Faça ele provar o trabalho</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">Make it prove it</div><span class="chip">RECURSO NATIVO</span><div style="margin-top:70px;border-left:8px solid #f87171;padding-left:34px"><div style="font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:#f87171">O PROBLEMA</div><p style="font-size:44px;line-height:1.3;font-weight:600;margin-top:14px">O Claude diz que terminou, você testa e metade não funciona.</p></div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+- fala: E manda ele só dizer pronto mostrando a saída. No final, barra verify, que roda o app de verdade e olha o resultado.
+  html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>
+
+    @import url(''https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=block'');
+
+    .cc{position:absolute;inset:0;background:#0c0c10;color:#e9e9ee;font-family:Inter,sans-serif}
+
+    .cc .glow{position:absolute;right:-300px;top:-300px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent 70%);opacity:.22}
+
+    .cc .topo{position:absolute;left:70px;right:70px;top:110px;display:flex;justify-content:space-between;align-items:center;font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:var(--c)}
+
+    .cc .topo .m{color:#9a9aa6;letter-spacing:2px;font-size:30px}
+
+    .cc .nn{font-family:Sora;font-weight:800;color:#0c0c10;background:var(--c);border-radius:22px;display:inline-block;padding:6px 30px;font-size:120px;line-height:1.1}
+
+    .cc h1{font-family:Sora;font-weight:800;letter-spacing:-2px;line-height:1.05}
+
+    .cc .y{color:#FACC15}.cc .k{color:var(--c)}
+
+    .cc .rod{position:absolute;left:70px;right:70px;bottom:70px;display:flex;justify-content:space-between;font-family:Sora;font-weight:800;font-size:30px;color:#9a9aa6}
+
+    .cc .rod b{color:#FACC15}
+
+    .cc .term{position:absolute;left:60px;right:60px;background:#0a0a0e;border:3px solid #272730;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px -30px #000}
+
+    .cc .term .bar{height:70px;background:#16161e;display:flex;align-items:center;gap:16px;padding:0 30px}
+
+    .cc .term .bar i{width:22px;height:22px;border-radius:50%;background:#3a3a46;display:block}
+
+    .cc .term .bar span{margin-left:18px;color:#9a9aa6;font-size:28px;font-family:''JetBrains Mono'',monospace}
+
+    .cc .term pre{margin:0;padding:34px 36px;font-family:''JetBrains Mono'',monospace;font-size:40px;line-height:1.45;color:#e9e9ee;white-space:pre-wrap;word-break:break-word}
+
+    .cc .term pre .p{color:var(--c)}
+
+    .cc .selo{position:absolute;left:70px;font-family:Sora;font-weight:800;font-size:36px;padding:14px 26px;border-radius:16px;border:4px solid;display:inline-block}
+
+    .cc .chip{display:inline-block;font-family:Sora;font-weight:800;font-size:30px;letter-spacing:2px;border:3px solid #272730;border-radius:999px;padding:8px 24px;color:#9a9aa6;margin:0 12px 12px 0}
+
+    .cc .box{position:absolute;left:60px;right:60px;border-radius:30px;padding:40px 44px;background:#16161e;border:3px solid #272730}
+
+    .cc .box .r{font-family:Sora;font-weight:800;font-size:32px;letter-spacing:4px;margin-bottom:16px}
+
+    .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
+
+    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;top:250px;font-family:Sora;font-weight:800;font-size:40px;letter-spacing:4px;color:#9a9aa6">PEDIDO</div><div style="position:absolute;left:60px;right:60px;top:330px;display:flex;flex-direction:column;gap:40px"><div class="term" style="position:static"><div class="bar"><i></i><i></i><i></i><span>claude code</span></div><pre><span style="white-space:nowrap">Só</span> <span style="white-space:nowrap">diga</span> <span style="white-space:nowrap">que</span> <span style="white-space:nowrap">terminou</span> <span style="white-space:nowrap">depois</span> <span style="white-space:nowrap">de</span> <span style="white-space:nowrap">rodar</span> <span style="white-space:nowrap">os</span> <span style="white-space:nowrap">testes,</span> <span style="white-space:nowrap">abrir</span> <span style="white-space:nowrap">a</span> <span style="white-space:nowrap">página</span>
+    <span style="white-space:nowrap">e</span> <span style="white-space:nowrap">conferir</span> <span style="white-space:nowrap">os</span> <span style="white-space:nowrap">3</span> <span style="white-space:nowrap">fluxos</span> <span style="white-space:nowrap">principais.</span> <span style="white-space:nowrap">Mostre</span> <span style="white-space:nowrap">a</span> <span style="white-space:nowrap">saída</span> <span style="white-space:nowrap">dos</span> <span style="white-space:nowrap">testes</span> <span style="white-space:nowrap">e</span> <span style="white-space:nowrap">o</span> <span style="white-space:nowrap">que</span> <span style="white-space:nowrap">você</span> <span style="white-space:nowrap">viu</span> <span style="white-space:nowrap">em</span> <span style="white-space:nowrap">cada</span> <span style="white-space:nowrap">fluxo.</span>
+
+
+    <span class="p">›</span> <span style="white-space:nowrap">/verify</span></pre></div><div class="selo" style="position:static;color:#9a9aa6;border-color:#3a3a46;align-self:flex-start">CONFERIDO NA DOCUMENTAÇÃO DA ANTHROPIC</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+- fala: Você recebe a versão dez, não a versão um.
+  html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>
+
+    @import url(''https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=block'');
+
+    .cc{position:absolute;inset:0;background:#0c0c10;color:#e9e9ee;font-family:Inter,sans-serif}
+
+    .cc .glow{position:absolute;right:-300px;top:-300px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent 70%);opacity:.22}
+
+    .cc .topo{position:absolute;left:70px;right:70px;top:110px;display:flex;justify-content:space-between;align-items:center;font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:var(--c)}
+
+    .cc .topo .m{color:#9a9aa6;letter-spacing:2px;font-size:30px}
+
+    .cc .nn{font-family:Sora;font-weight:800;color:#0c0c10;background:var(--c);border-radius:22px;display:inline-block;padding:6px 30px;font-size:120px;line-height:1.1}
+
+    .cc h1{font-family:Sora;font-weight:800;letter-spacing:-2px;line-height:1.05}
+
+    .cc .y{color:#FACC15}.cc .k{color:var(--c)}
+
+    .cc .rod{position:absolute;left:70px;right:70px;bottom:70px;display:flex;justify-content:space-between;font-family:Sora;font-weight:800;font-size:30px;color:#9a9aa6}
+
+    .cc .rod b{color:#FACC15}
+
+    .cc .term{position:absolute;left:60px;right:60px;background:#0a0a0e;border:3px solid #272730;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px -30px #000}
+
+    .cc .term .bar{height:70px;background:#16161e;display:flex;align-items:center;gap:16px;padding:0 30px}
+
+    .cc .term .bar i{width:22px;height:22px;border-radius:50%;background:#3a3a46;display:block}
+
+    .cc .term .bar span{margin-left:18px;color:#9a9aa6;font-size:28px;font-family:''JetBrains Mono'',monospace}
+
+    .cc .term pre{margin:0;padding:34px 36px;font-family:''JetBrains Mono'',monospace;font-size:40px;line-height:1.45;color:#e9e9ee;white-space:pre-wrap;word-break:break-word}
+
+    .cc .term pre .p{color:var(--c)}
+
+    .cc .selo{position:absolute;left:70px;font-family:Sora;font-weight:800;font-size:36px;padding:14px 26px;border-radius:16px;border:4px solid;display:inline-block}
+
+    .cc .chip{display:inline-block;font-family:Sora;font-weight:800;font-size:30px;letter-spacing:2px;border:3px solid #272730;border-radius:999px;padding:8px 24px;color:#9a9aa6;margin:0 12px 12px 0}
+
+    .cc .box{position:absolute;left:60px;right:60px;border-radius:30px;padding:40px 44px;background:#16161e;border:3px solid #272730}
+
+    .cc .box .r{font-family:Sora;font-weight:800;font-size:32px;letter-spacing:4px;margin-bottom:16px}
+
+    .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
+
+    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div class="box" style="top:330px"><div class="r" style="color:#f87171">ANTES</div><p>Versão 1 que você precisa testar e devolver várias vezes.</p></div><div class="box" style="top:840px;border-color:#A78BFA"><div class="r" style="color:#A78BFA">DEPOIS</div><p>Entrega já conferida.</p></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+- fala: Você já usa isso? O manual completo é grátis no inema ponto club, direto na internet.
+  html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>
+
+    @import url(''https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=block'');
+
+    .cc{position:absolute;inset:0;background:#0c0c10;color:#e9e9ee;font-family:Inter,sans-serif}
+
+    .cc .glow{position:absolute;right:-300px;top:-300px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent 70%);opacity:.22}
+
+    .cc .topo{position:absolute;left:70px;right:70px;top:110px;display:flex;justify-content:space-between;align-items:center;font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:var(--c)}
+
+    .cc .topo .m{color:#9a9aa6;letter-spacing:2px;font-size:30px}
+
+    .cc .nn{font-family:Sora;font-weight:800;color:#0c0c10;background:var(--c);border-radius:22px;display:inline-block;padding:6px 30px;font-size:120px;line-height:1.1}
+
+    .cc h1{font-family:Sora;font-weight:800;letter-spacing:-2px;line-height:1.05}
+
+    .cc .y{color:#FACC15}.cc .k{color:var(--c)}
+
+    .cc .rod{position:absolute;left:70px;right:70px;bottom:70px;display:flex;justify-content:space-between;font-family:Sora;font-weight:800;font-size:30px;color:#9a9aa6}
+
+    .cc .rod b{color:#FACC15}
+
+    .cc .term{position:absolute;left:60px;right:60px;background:#0a0a0e;border:3px solid #272730;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px -30px #000}
+
+    .cc .term .bar{height:70px;background:#16161e;display:flex;align-items:center;gap:16px;padding:0 30px}
+
+    .cc .term .bar i{width:22px;height:22px;border-radius:50%;background:#3a3a46;display:block}
+
+    .cc .term .bar span{margin-left:18px;color:#9a9aa6;font-size:28px;font-family:''JetBrains Mono'',monospace}
+
+    .cc .term pre{margin:0;padding:34px 36px;font-family:''JetBrains Mono'',monospace;font-size:40px;line-height:1.45;color:#e9e9ee;white-space:pre-wrap;word-break:break-word}
+
+    .cc .term pre .p{color:var(--c)}
+
+    .cc .selo{position:absolute;left:70px;font-family:Sora;font-weight:800;font-size:36px;padding:14px 26px;border-radius:16px;border:4px solid;display:inline-block}
+
+    .cc .chip{display:inline-block;font-family:Sora;font-weight:800;font-size:30px;letter-spacing:2px;border:3px solid #272730;border-radius:999px;padding:8px 24px;color:#9a9aa6;margin:0 12px 12px 0}
+
+    .cc .box{position:absolute;left:60px;right:60px;border-radius:30px;padding:40px 44px;background:#16161e;border:3px solid #272730}
+
+    .cc .box .r{font-family:Sora;font-weight:800;font-size:32px;letter-spacing:4px;margin-bottom:16px}
+
+    .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
+
+    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:460px"><h1 style="font-size:150px">VOCÊ JÁ<br>USA <span class="k">ISSO?</span></h1><div style="margin-top:80px;font-family:Sora;font-weight:800;font-size:56px;color:#9a9aa6">MANUAL COMPLETO, GRÁTIS</div><div style="font-family:Sora;font-weight:800;font-size:110px;color:#FACC15;margin-top:10px">INEMA.CLUB</div></div></section>'
