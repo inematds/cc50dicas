@@ -7,3 +7,4 @@
 - portal publicado (portal df14808 + f4746c6 EN/ES, inemabuscas 538bf6a, inemapro 4dac8cf)
 - Telegram INEMA.CCODE: https://t.me/c/3012468959/7651
 - piloto #27 (35,1 s) e promo (24,5 s) refeitos; revisor 2 rodando
+- 2026-12-05 06:07 lote dos shorts: 40 ok + 9 reprovados na conferência da voz (Claude ouvido como cloud); cardshorts 855e661 aplica correcoes na conferência; refazendo os 9, depois promo e shorts 1-2 (--forcar). Revisão 3 reprovada (8), correções em 765e672.

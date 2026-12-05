@@ -39,7 +39,7 @@ def main():
     ]
     r = {"titulo": "Promo cc50dicas", "saida": "cc50dicas-promo.mp4", "estilo": "versus", "max_seg": 29, "legenda": True,
          "cor_legenda": "#FACC15", "legenda_margem": 430, "legenda_do_roteiro": True, "musica": True, "voz": {"ref": "nei"},
-         "correcoes": {"enema": "inema", "cloud": "Claude", "claud": "Claude", "antropik": "Anthropic", "antropic": "Anthropic", "entropic": "Anthropic", "anthropique": "Anthropic", "antrópico": "Anthropic"}, "cenas": cenas}
+         "correcoes": {"enema": "inema", "cloud": "Claude", "claud": "Claude", "antropik": "Anthropic", "antropic": "Anthropic", "entropic": "Anthropic", "anthropique": "Anthropic", "antrópico": "Anthropic", "cloudmd": "CLAUDE.md"}, "cenas": cenas}
     pasta = RAIZ / "videos" / "promo"
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "roteiro.yaml").write_text("# Gerado por scripts/gerar_promo.py. Não edite aqui.\n" +
