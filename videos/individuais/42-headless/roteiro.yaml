@@ -23,6 +23,10 @@ correcoes:
   cláudio: Claude
   nino: deny
   dinai: deny
+  cloudmd: CLAUDE.md
+  claudemd: CLAUDE.md
+  comit: commit
+  chip: ship
 cenas:
 - fala: O Claude Code pode trabalhar enquanto você dorme, sem ninguém apertar enter.
   html: '<section class="card cc" style="--c:#FB7185"><div class="glow"></div><style>

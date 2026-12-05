@@ -23,6 +23,10 @@ correcoes:
   cláudio: Claude
   nino: deny
   dinai: deny
+  cloudmd: CLAUDE.md
+  claudemd: CLAUDE.md
+  comit: commit
+  chip: ship
 cenas:
 - fala: Se o Claude vive pesquisando no Google para você, ele está trabalhando com dado ruim.
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>

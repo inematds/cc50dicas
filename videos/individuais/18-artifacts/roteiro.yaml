@@ -23,6 +23,10 @@ correcoes:
   cláudio: Claude
   nino: deny
   dinai: deny
+  cloudmd: CLAUDE.md
+  claudemd: CLAUDE.md
+  comit: commit
+  chip: ship
 cenas:
 - fala: Pare de mandar relatório em anexo que fica velho no dia seguinte.
   html: '<section class="card cc" style="--c:#38BDF8"><div class="glow"></div><style>

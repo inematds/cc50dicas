@@ -23,6 +23,10 @@ correcoes:
   cláudio: Claude
   nino: deny
   dinai: deny
+  cloudmd: CLAUDE.md
+  claudemd: CLAUDE.md
+  comit: commit
+  chip: ship
 cenas:
 - fala: Seu CLAUDE.md está mentindo para o Claude, e ele está obedecendo.
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>

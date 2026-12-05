@@ -485,8 +485,8 @@ tecnicas:
   - Each round consumes usage.
   compat: Engineering practice; uses claude -p and structured output.
   teste:
-    estado: testado
-    nota: The example case uses the same mechanism as the real structured output test (evidencias/43-structured-output.json).
+    estado: documentado
+    nota: The regression suite itself was not run here. The example case uses the same mechanism as the real structured output test (evidencias/43-structured-output.json).
   refs:
   - t: Run Claude Code programmatically
     u: https://code.claude.com/docs/en/headless
@@ -530,7 +530,7 @@ tecnicas:
   - Too many approval requests turn into automatic clicking; keep ask only for what matters.
   compat: All current versions.
   teste:
-    estado: testado
+    estado: documentado
     nota: The deny layer was tested (technique 27) and so was the blocking hook (technique 40); allow and ask checked in permissions.
   refs:
   - t: Configure permissions

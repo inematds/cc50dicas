@@ -285,6 +285,7 @@ def nav(L, prefixo, lang, ancora_niveis):
   <div class="links">
     <a class="sec" href="{ancora_niveis}#niveis">{e(ui['niveis_t'])}</a>
     <a class="sec" href="{ancora_niveis}#indice">{e(ui['indice_t'])}</a>
+    <a class="sec" href="{raiz_guia}../pdf/cc50dicas-{lang}.pdf">PDF</a>
     <span class="lang">{''.join(f'<a{" class=on" if k == lang else ""} href="{L[k]}">{v[0]}</a>' for k, v in langs.items())}</span>
     <button class="tgl" id="themeToggle" aria-label="tema" title="tema">🌙</button>
     <a class="btn" href="{REPO}" target="_blank" rel="noopener">GitHub</a>

@@ -26,7 +26,7 @@ tecnicas:
   codigo:
   - rotulo: Suggested structure
     lang: text
-    texto: 'minha-base/
+    texto: 'my-base/
 
       ├── skills/
 

@@ -1,6 +1,6 @@
 # 49 · Testes de regressão (Regression testing)
 
-Nível 5 — Engenharia e automação · avançado · prática de engenharia · estável · teste: testado
+Nível 5 — Engenharia e automação · avançado · prática de engenharia · estável · teste: documentado
 
 Página: https://inematds.github.io/cc50dicas/guia/t/49-testes-de-regressao.html
 
@@ -46,7 +46,7 @@ Ao trocar de modelo, 18 de 20 casos passam; os 2 que falham mostram exatamente o
 Prática de engenharia; usa claude -p e saída estruturada.
 
 ## Resultado do teste
-**testado** — O caso do exemplo usa o mesmo mecanismo do teste real de saída estruturada (evidencias/43-structured-output.json).
+**documentado** — A suíte de regressão em si não foi rodada aqui. O caso do exemplo usa o mesmo mecanismo do teste real de saída estruturada (evidencias/43-structured-output.json).
 
 ## Referências
 - [Run Claude Code programmatically](https://code.claude.com/docs/en/headless)

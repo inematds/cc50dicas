@@ -23,6 +23,10 @@ correcoes:
   cláudio: Claude
   nino: deny
   dinai: deny
+  cloudmd: CLAUDE.md
+  claudemd: CLAUDE.md
+  comit: commit
+  chip: ship
 cenas:
 - fala: Cada computador seu tem um Claude Code diferente.
   html: '<section class="card cc" style="--c:#34D399"><div class="glow"></div><style>

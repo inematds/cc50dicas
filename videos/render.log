@@ -62,3 +62,951 @@ voz 1/5 (tentativa 1): Corrigiu o Claude duas vezes e ele continua errando? Pare
 voz 2/5 (tentativa 1): Cada tentativa errada fica na conversa e o modelo relê isso 
   ouvido (100%): Cada tentativa errada fica na conversa, e o modelo relê isso a cada mensagem. A própria Anthropic recomenda.
 voz 3/5 (tentativa 1): depois de duas correções que não funcionaram, barra clear e 
+  ouvido (100%): Depois de duas correções que não funcionaram, barra clear e um pedido novo com o que você aprendeu.
+voz 4/5 (tentativa 1): Ou aperta Esc duas vezes, que abre o rewind, e volta para an
+  ouvido (94%): Ou aperta EC duas vezes, que abre o rewind e volta para antes do erro. Código e conversa.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/03-clear-rewind/previa.png
+narração 33.4s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/03-clear-rewind/cc50dicas-03-clear-rewind.mp4 (34.7s)
+legenda: Corrigiu o Claude | duas vezes e | ele continua errando? | Pare de corrigir. | Cada tentativa errada | fica na conversa | e o modelo | relê isso a | cada mensagem. | A própria Anthropic | recomenda: depois de | duas correções que | não funcionaram, barra | clear e um | pedido novo com | o que você | aprendeu. | Ou aperta Esc | duas vezes, que | abre o rewind, | e volta para | antes do erro, | código e conversa. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 03-clear-rewind 34.700000s
+== 04:40 04-auto-compact
+voz 1/5 (tentativa 1): Muita gente ainda acha que o Claude Code só compacta perto d
+  ouvido (95%): Muita gente ainda acha que o Cloud Code só compacta perto de um milhão de tokens. Não é mais assim.
+voz 2/5 (tentativa 1): Nos modelos atuais o padrão auto compacta perto de quatrocen
+  ouvido (91%): Nos modelos atuais, o padrão alto compacta é perto de 400 mil, justamente para sessões longas gastarem menos.
+voz 3/5 (tentativa 1): Quer controlar? Barra autocompact e o tamanho. E antes de mu
+  ouvido (100%): Quer controlar? Barra autocompact e o tamanho. E antes de mudar de assunto, barra compact dizendo o que manter.
+voz 4/5 (tentativa 1): as decisões e as pendências. Sessão longa fica mais leve e m
+  ouvido (100%): as decisões e as pendências. Sessão longa fica mais leve e mais certeira.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/04-auto-compact/previa.png
+narração 34.3s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 4 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/04-auto-compact/cc50dicas-04-auto-compact.mp4 (35.6s)
+legenda: Muita gente ainda | acha que o | Claude Code só | compacta perto de | um milhão de | tokens. | Não é mais | assim. | Nos modelos atuais | o padrão auto | compacta perto de | quatrocentos mil, justamente | para sessões longas | gastarem menos. | Quem é controlar? | Barra autocompact e | o tamanho. | E antes de | mudar de assunto, | barra compact dizendo | o que manter: | as decisões e | as pendências. | Sessão longa fica | mais leve e | mais certeira. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 04-auto-compact 35.633333s
+== 04:42 05-regras-com-motivo
+voz 1/5 (tentativa 1): Escrever NUNCA em caixa alta no seu CLAUDE.md está atrapalha
+  ouvido (67%): Escrever nunca encaixa alta no seu cloud. Está atrapalhando o cloud.
+voz 1/5 (tentativa 2): Escrever NUNCA em caixa alta no seu CLAUDE.md está atrapalha
+  ouvido (72%): Escrever nunca encaixa alta no seu cloud. MD está atrapalhando o cloud.
+voz 1/5 (tentativa 3): Escrever NUNCA em caixa alta no seu CLAUDE.md está atrapalha
+  ouvido (80%): Escrever nunca em caixa alta no seu CloudMD está atrapalhando o Cloud.
+cena 1: a voz não saiu fiel ao texto em 3 tentativas. Reescreva a fala (números por extenso, siglas soletradas).
+FALHOU 05-regras-com-motivo
+== 04:42 06-codigo-vence
+voz 1/5 (tentativa 1): Seu CLAUDE.md está mentindo para o Claude, e ele está obedec
+  ouvido (78%): Seu CloudMD está mentindo para o Cloud e ele está obedecendo.
+voz 1/5 (tentativa 2): Seu CLAUDE.md está mentindo para o Claude, e ele está obedec
+  ouvido (78%): Seu CloudMD está mentindo para o Cloud e ele está obedecendo.
+voz 1/5 (tentativa 3): Seu CLAUDE.md está mentindo para o Claude, e ele está obedec
+  ouvido (78%): Seu Claudio está mentindo para o Claudio. E ele está obedecendo.
+cena 1: a voz não saiu fiel ao texto em 3 tentativas. Reescreva a fala (números por extenso, siglas soletradas).
+FALHOU 06-codigo-vence
+== 04:43 07-prompt-audit
+voz 1/5 (tentativa 1): Plantei quatro erros num CLAUDE.md e um comando do Claude Co
+  ouvido (87%): Plantei quatro erros num cloud. MD e um comando do Cloud Code achou os quatro.
+voz 2/5 (tentativa 1): O comando é barra doctor prompt audit. Ele lê suas instruçõe
+  ouvido (94%): O comando é barra Dr. Prompt Audit. Ele lê suas instruções, skills e agentes e aponta -o.
+voz 3/5 (tentativa 1): que foi escrito para modelo antigo, o que cita arquivo que n
+  ouvido (100%): que foi escrito para modelo antigo, o que cita arquivo que não existe e o que se contradiz.
+voz 4/5 (tentativa 1): E entrega o diff da correção, sem mudar nada até você mandar
+  ouvido (94%): E entrega o DFI da correção, sem mudar nada até você mandar. Roda uma vez por mês.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/07-prompt-audit/previa.png
+narração 31.9s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 2 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/07-prompt-audit/cc50dicas-07-prompt-audit.mp4 (33.2s)
+legenda: Plantei quatro erros | num Claude. | MD e um | comando do Claude | Code achou os | quatro. | O comando é | barra doctor prompt | audit. | Ele lê suas | instruções, skills e | agentes e aponta | o que foi | escrito para modelo | antigo, o que | cita arquivo que | não existe e | o que se | contradiz. | E entrega o | diff da correção, | sem mudar nada | até você mandar. | Roda uma vez | por mês. | Você já usa | isso? | Por isso, O | manual completo é | grátis no Inema.club, | direto na internet.
+ok 07-prompt-audit 33.233333s
+== 04:45 08-claude-md-enxuto
+voz 1/5 (tentativa 1): Seu CLAUDE.md gigante está deixando o Claude mais burro.
+  ouvido (80%): Seu Cloud MD gigante está deixando o Cloud mais burro.
+voz 1/5 (tentativa 2): Seu CLAUDE.md gigante está deixando o Claude mais burro.
+  ouvido (74%): Seu CloudMD gigante está deixando o Cloud mais burro.
+voz 1/5 (tentativa 3): Seu CLAUDE.md gigante está deixando o Claude mais burro.
+  ouvido (80%): Seu Cloud MD gigante está deixando o Cloud mais burro.
+cena 1: a voz não saiu fiel ao texto em 3 tentativas. Reescreva a fala (números por extenso, siglas soletradas).
+FALHOU 08-claude-md-enxuto
+== 04:46 09-dados-melhores
+voz 1/5 (tentativa 1): Se o Claude vive pesquisando no Google para você, ele está t
+  ouvido (93%): Se o Cloud vive pesquisando no Google para você, ele está trabalhando com dado ruim.
+voz 2/5 (tentativa 1): Busca web é lenta e volta rasa. O jeito certo é conectar a f
+  ouvido (95%): Busca web é lenta e volta rasa. O jeito certo é conectar a fonte de dados de verdade por MQP.
+voz 3/5 (tentativa 1): seu banco, seu CRM, sua planilha. Um comando, claude mcp add
+  ouvido (79%): seu banco, seu CRIM, sua planilha, um comando, Cloud MIP Add e o Cloud Consulta Direto cruza e enriquece.
+voz 3/5 (tentativa 2): seu banco, seu CRM, sua planilha. Um comando, claude mcp add
+  ouvido (74%): seu banco, seu CRIEM, sua planilha, um comando, cloud .meqp .ad e o cloud consulta direto cruza e enriquece.
+voz 3/5 (tentativa 3): seu banco, seu CRM, sua planilha. Um comando, claude mcp add
+  ouvido (74%): seu banco, seu CRINHA, sua planilha. Um comando cloud .mecp .ad e o Cloud Consulta Direto cruza e enriquece.
+cena 3: a voz não saiu fiel ao texto em 3 tentativas. Reescreva a fala (números por extenso, siglas soletradas).
+FALHOU 09-dados-melhores
+== 04:47 10-guarde-sessoes
+voz 1/5 (tentativa 1): O Claude Code apaga suas conversas depois de trinta dias, e 
+  ouvido (95%): O Cloud Code apaga suas conversas depois de 30 dias, e ali está o mapa do que você vive repetindo.
+voz 2/5 (tentativa 1): Muda o cleanupPeriodDays no settings para, sei lá, cento e o
+  ouvido (85%): Muda o client no período 10, nos settings para, sei lá, 180. Uma vez por mês, roda a barra Insights.
+voz 3/5 (tentativa 1): ou pede para o Claude ler suas sessões e listar o que você e
+  ouvido (94%): Ou pede para o Claudio ler suas sessões e listar o que você explicou mais de uma vez.
+voz 4/5 (tentativa 1): Cada repetição vira uma regra ou uma skill. Você para de ens
+  ouvido (100%): Cada repetição vira uma regra ou uma skill. Você para de ensinar a mesma coisa toda semana.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/10-guarde-sessoes/previa.png
+narração 33.4s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 2 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/10-guarde-sessoes/cc50dicas-10-guarde-sessoes.mp4 (34.8s)
+legenda: O Claude Code | apaga suas conversas | depois de trinta | dias, e ali | está o mapa | do que você | vive repetindo. | Muda o cleanupPeriodDays | no período 10, | nos settings para, | sei lá, 180. | Uma vez por | mês roda a | barra insights, ou | pede para o | Claude ler suas | sessões e listar | o que você | explicou mais de | uma vez. | Cada repetição vira | uma regra ou | uma skill. | Você para de | ensinar a mesma | coisa toda semana. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 10-guarde-sessoes 34.766667s
+== 04:49 11-pergunte-como-funciona
+voz 1/5 (tentativa 1): O melhor professor de Claude Code é o próprio Claude Code.
+  ouvido (82%): O melhor professor de Cloud Code é o próprio Cloud Code.
+voz 1/5 (tentativa 2): O melhor professor de Claude Code é o próprio Claude Code.
+  ouvido (82%): O melhor professor de Cloud Code é o próprio Cloud Code.
+voz 1/5 (tentativa 3): O melhor professor de Claude Code é o próprio Claude Code.
+  ouvido (82%): O melhor professor de Cloud Code é o próprio Cloud Code.
+cena 1: a voz não saiu fiel ao texto em 3 tentativas. Reescreva a fala (números por extenso, siglas soletradas).
+FALHOU 11-pergunte-como-funciona
+== 04:50 12-pergunte-ate-ter-certeza
+voz 1/5 (tentativa 1): O Claude construiu rápido exatamente o que você não queria.
+  ouvido (90%): O cloud construiu rápido exatamente o que você não queria.
+voz 2/5 (tentativa 1): A culpa é dos buracos do pedido. Termina seus pedidos maiore
+  ouvido (100%): A culpa é dos buracos do pedido. Termina seus pedidos maiores. Assim, me faça perguntas até ter 90 e...
+voz 3/5 (tentativa 1): cinco por cento de certeza do que eu quero, depois escreva a
+  ouvido (94%): 5 % de certeza do que eu quero. Depois escreva a especificação num arquivo e espere meu ok.
+voz 4/5 (tentativa 1): Ele acha o que você ainda não tinha decidido, antes de gasta
+  ouvido (100%): Ele acha o que você ainda não tinha decidido, antes de gastar uma linha de código.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/12-pergunte-ate-ter-certeza/previa.png
+narração 29.8s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/12-pergunte-ate-ter-certeza/cc50dicas-12-pergunte-ate-ter-certeza.mp4 (31.0s)
+legenda: O Claude construiu | rápido exatamente o | que você não | queria. | A culpa é | dos buracos do | pedido. | Termina seus pedidos | maiores assim: me | faça perguntas até | ter noventa e | 5 % de | certeza do que | eu quero, depois | escreva a especificação | num arquivo e | espere meu ok. | Ele acha o | que você ainda | não tinha decidido, | antes de gastar | uma linha de | código. | Você já usa | isso? | O manual completo | é grátis no | inema.club. | direto na internet.
+ok 12-pergunte-ate-ter-certeza 31.033333s
+== 04:51 13-tres-planos
+voz 1/5 (tentativa 1): O primeiro plano do Claude parece ótimo só porque é o único 
+  ouvido (93%): O primeiro plano do cloud parece ótimo, só porque é o único que você viu.
+voz 2/5 (tentativa 1): Entra no modo plano e pede três planos de ângulos diferentes
+  ouvido (100%): Entra no modo plano e pede três planos de ângulos diferentes, o mais simples, o mais robusto e o que muda menos código.
+voz 3/5 (tentativa 1): Depois pergunta qual tem mais chance de dar certo e por quê.
+  ouvido (100%): Depois pergunta qual tem mais chance de dar certo e por quê.
+voz 4/5 (tentativa 1): Os riscos aparecem antes do código, e você escolhe em vez de
+  ouvido (100%): Os riscos aparecem antes do código e você escolhe em vez de aceitar.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/13-tres-planos/previa.png
+narração 29.1s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/13-tres-planos/cc50dicas-13-tres-planos.mp4 (30.4s)
+legenda: O primeiro plano | do Claude parece | ótimo só porque | é o único | que você viu. | Entra no modo | plano e pede | três planos de | ângulos diferentes: o | mais simples, o | mais robusto e | o que muda | menos código. | Depois pergunta qual | tem mais chance | de dar certo | e por quê. | Os riscos aparecem | antes do código, | e você escolhe | em vez de | aceitar. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 13-tres-planos 30.400000s
+== 04:53 14-seja-ambicioso
+voz 1/5 (tentativa 1): Duas palavras fazem o Claude parar de entregar o mínimo.
+  ouvido (90%): Duas palavras fazem o Claudio parar de entregar o mínimo.
+voz 2/5 (tentativa 1): Seja ambicioso. A própria Anthropic diz que o Claude lê seu 
+  ouvido (95%): Seja ambicioso. A própria Anthropic diz que o Cloud lê seu pedido de forma conservadora e entrega o menor resultado que funciona.
+voz 3/5 (tentativa 1): Então pede a página e escreve: seja ambicioso, com estado va
+  ouvido (100%): Então, pede a página e escreve. Seja ambicioso. Com estado vazio, erro, validação e salvamento de ponta a ponta.
+voz 4/5 (tentativa 1): Ele entrega a versão que você tinha na cabeça.
+  ouvido (100%): Ele entrega a versão que você tinha na cabeça.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/14-seja-ambicioso/previa.png
+narração 30.6s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/14-seja-ambicioso/cc50dicas-14-seja-ambicioso.mp4 (31.9s)
+legenda: Duas palavras fazem | o Claude parar | de entregar o | mínimo. | Seja ambicioso. | A própria Anthropic | diz que o | Claude lê seu | pedido de forma | conservadora e entrega | o menor resultado | que funciona. | Então pede a | página e escreve: | seja ambicioso, com | estado vazio, erro, | validação e salvamento | de ponta a | ponta. | Ele entrega a | versão que você | tinha na cabeça. | Você já usa | isso? | O manual completo | é grátis no | Inema.club. | direto na internet.
+ok 14-seja-ambicioso 31.866667s
+== 04:55 15-voce-e-o-dono
+voz 1/5 (tentativa 1): Uma frase fez o Claude limpar código duplicado em setenta e 
+  ouvido (86%): Uma frase fez o Cloud limpar código duplicado em 75 % das vezes, contra menos de 10 % sem ela.
+voz 2/5 (tentativa 1): O número é do guia oficial da Anthropic. A frase: você é o d
+  ouvido (100%): O número é do guia oficial da Anthropic. A frase, você é o dono e mantenedor de longo prazo desta base de código. E o desenho dela é decisão sua.
+voz 3/5 (tentativa 1): Ele passa a juntar duplicação em vez de remendar. Mas cuidad
+  ouvido (100%): ele passa a juntar duplicação em vez de remendar. Mas cuidado, ele também mexe no que você não pediu.
+voz 4/5 (tentativa 1): Em correção pequena, deixa de fora.
+  ouvido (100%): Em correção pequena, deixa de fora.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/15-voce-e-o-dono/previa.png
+narração 35.8s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/15-voce-e-o-dono/cc50dicas-15-voce-e-o-dono.mp4 (37.1s)
+legenda: Uma frase fez | o Claude limpar | código duplicado em | 75 % das | vezes, contra menos | de 10 % | sem ela. | O número é | do guia oficial | da Anthropic. | A frase: você | é o dono | e mantenedor de | longo prazo desta | base de código, | e o desenho | dela é decisão | sua. | Ele passa a | juntar duplicação em | vez de remendar. | Mas cuidado: ele | também mexe no | que você não | pediu. | Em correção pequena, | deixa de fora. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 15-voce-e-o-dono 37.066667s
+== 04:57 16-por-que-nao-achou
+voz 1/5 (tentativa 1): O Claude errou de novo uma coisa que você já tinha mostrado.
+  ouvido (92%): O Cloud errou de novo uma coisa que você já tinha mostrado.
+voz 2/5 (tentativa 1): Na hora do erro, pergunta: por que você não encontrou isso s
+  ouvido (100%): Na hora do erro, pergunta, por que você não encontrou isso sem eu dizer onde olhar?
+voz 3/5 (tentativa 1): Ele refaz o caminho e mostra onde se perdeu. Aí pede a menor
+  ouvido (92%): Ele refaz o caminho e mostra onde se perdeu. Aí pede a menor regra que teria evitado e grava no cloud. MD numa sessão de aprendizados.
+voz 4/5 (tentativa 1): O erro acontece uma vez e vira regra.
+  ouvido (100%): O erro acontece uma vez e vira regra.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/16-por-que-nao-achou/previa.png
+narração 29.1s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/16-por-que-nao-achou/cc50dicas-16-por-que-nao-achou.mp4 (30.4s)
+legenda: O Claude errou | de novo uma | coisa que você | já tinha mostrado. | Na hora do | erro, pergunta: por | que você não | encontrou isso sem | eu dizer onde | olhar? | Ele refaz o | caminho e mostra | onde se perdeu. | Aí pede a | menor regra que | teria evitado e | grava no Claude. | MD numa seção | de aprendizados. | O erro acontece | uma vez e | vira regra. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 16-por-que-nao-achou 30.400000s
+== 04:58 17-va-voce-fazer
+04:58:54 GPU em uso por: 1065752 claude-negocio-whisper desde 2026-12-05 04:58:54 — cc50dicas-17-va-voce-fazer na fila
+voz 1/5 (tentativa 1): Você virou o estagiário do Claude Code.
+  ouvido (86%): Você virou o estagiário do Cloud Code.
+voz 2/5 (tentativa 1): Ele te passa uma lista: instala isso, cria aquilo, roda o sc
+  ouvido (100%): Ele te passa uma lista, instala isso, cria aquilo, roda o script, responde só.
+voz 3/5 (tentativa 1): não, faça você. Na maioria das vezes ele consegue e ainda co
+  ouvido (100%): Não, faça você. Na maioria das vezes ele consegue e ainda confere o resultado.
+voz 4/5 (tentativa 1): E quando for uma coisa que só você pode fazer, tipo um login
+  ouvido (100%): E quando for uma coisa que só você pode fazer, tipo um login, você roda com exclamação na frente dentro da própria sessão.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (90%): Você já usa isso? O manual completo é grátis no Inema. Clube direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/17-va-voce-fazer/previa.png
+narração 30.4s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/17-va-voce-fazer/cc50dicas-17-va-voce-fazer.mp4 (31.7s)
+legenda: Você virou o | estagiário do Claude | Code. | Ele te passa | uma lista: instala | isso, cria aquilo, | roda o script. | Responde só: não, | faça você. | Na maioria das | vezes ele consegue | e ainda confere | o resultado. | E quando for | uma coisa que | só você pode | fazer, tipo um | login, você roda | com exclamação na | frente, dentro da | própria sessão. | Você já usa | isso? | O manual completo | é grátis no | inema Clube direto | na internet.
+ok 17-va-voce-fazer 31.666667s
+== 05:02 18-artifacts
+voz 1/5 (tentativa 1): Pare de mandar relatório em anexo que fica velho no dia segu
+  ouvido (100%): Pare de mandar relatório em anexo que fica velho no dia seguinte.
+voz 2/5 (tentativa 1): Pede para o Claude Code publicar como artefato. Vira uma pág
+  ouvido (77%): Pede para o Cloud e pode publicar como artefato. Vira uma página viva no Cloud. Ai.
+voz 2/5 (tentativa 2): Pede para o Claude Code publicar como artefato. Vira uma pág
+  ouvido (77%): Pede para o cloud. Pode publicar como artefato. Vira uma página viva no cloud. Oh, ai!
+voz 2/5 (tentativa 3): Pede para o Claude Code publicar como artefato. Vira uma pág
+  ouvido (80%): Pede para o cloud. Pode publicar como artefato. Vira uma página viva no cloud. Ai!
+cena 2: a voz não saiu fiel ao texto em 3 tentativas. Reescreva a fala (números por extenso, siglas soletradas).
+FALHOU 18-artifacts
+== 05:03 19-briefing-funcionario
+voz 1/5 (tentativa 1): Você trata o Claude como uma ferramenta de busca, e ele resp
+  ouvido (93%): Você trata o Cloud como uma ferramenta de busca e ele responde como uma.
+voz 2/5 (tentativa 1): Trata como funcionário no primeiro dia. Diz por que a tarefa
+  ouvido (100%): Trata como funcionário no primeiro dia. Diz por que a tarefa existe, como é um bom resultado e mostra exemplos. Os que deram certo e os que fracassaram.
+voz 3/5 (tentativa 1): Quer que escreva como você? Dá seus dez melhores posts e os 
+  ouvido (100%): Quer que escreva como você? Dá seus 10 melhores posts e os que floparam e pede para ele montar um guia do seu estilo.
+voz 4/5 (tentativa 1): Aí sim.
+  ouvido (100%): Aí sim!
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/19-briefing-funcionario/previa.png
+narração 30.8s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/19-briefing-funcionario/cc50dicas-19-briefing-funcionario.mp4 (32.1s)
+legenda: Você trata o | Claude como uma | ferramenta de busca, | e ele responde | como uma. | Trata como funcionário | no primeiro dia. | Diz por que | a tarefa existe, | como é um | bom resultado e | mostra exemplos, os | que deram certo | e os que | fracassaram. | Quer que escreva | como você? | Dá seus dez | melhores posts e | os que floparam, | e pede para | ele montar um | guia do seu | estilo. | Aí sim. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 19-briefing-funcionario 32.066667s
+== 05:05 20-prove-o-trabalho
+voz 1/5 (tentativa 1): O Claude disse que terminou. Você testou e não funciona.
+  ouvido (90%): O Claudio disse que terminou. Você testou e não funciona.
+voz 2/5 (tentativa 1): Não aceita pronto sem prova. Diz como você confere: roda os 
+  ouvido (100%): Não aceita pronto sem prova. Diz como você confere. Roda os testes, abre a página, testa os três fluxos.
+voz 3/5 (tentativa 1): E manda ele só dizer pronto mostrando a saída. No final, bar
+  ouvido (96%): e manda ele só dizer pronto mostrando a saída. No final, barra verife que roda o app de verdade e olha o resultado.
+voz 4/5 (tentativa 1): Você recebe a versão dez, não a versão um.
+  ouvido (100%): Você recebe a versão 10, não a versão 1.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/20-prove-o-trabalho/previa.png
+narração 31.0s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 3 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/20-prove-o-trabalho/cc50dicas-20-prove-o-trabalho.mp4 (32.3s)
+legenda: O Claude disse | que terminou. | Você testou e | não funciona. | Não aceita pronto | sem prova. | Diz como você | confere: roda os | testes, abre a | página, testa os | três fluxos. | E manda ele | só dizer pronto | mostrando a saída. | No final, barra | verify, que roda | o app de | verdade e olha | o resultado. | Você recebe a | versão dez, não | a versão um. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 20-prove-o-trabalho 32.300000s
+== 05:07 21-de-olhos
+voz 1/5 (tentativa 1): Você fica descrevendo para o Claude o que está errado na tel
+  ouvido (92%): Você fica descrevendo para o Cloud o que está errado na tela.
+voz 2/5 (tentativa 1): Ele enxerga imagem. Então dá olhos para ele: captura de tela
+  ouvido (97%): ele enxerga a imagem então dá olhos para ele captura de tela antes e depois o navegador
+voz 3/5 (tentativa 1): com barra chrome, e para vídeo, uma grade de quadros com o f
+  ouvido (88%): com barra Chrome e para vídeo, uma grade de quadros com off -impact e a transcrição.
+voz 4/5 (tentativa 1): Aí ele mesmo acha a legenda cortada, o botão fora do lugar, 
+  ouvido (100%): Aí ele mesmo acha a legenda cortada, o botão fora do lugar e corrige.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/21-de-olhos/previa.png
+narração 28.2s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/21-de-olhos/cc50dicas-21-de-olhos.mp4 (29.5s)
+legenda: Você fica descrevendo | para o Claude | o que está | errado na tela. | Ele enxerga a | imagem. | Então dá olhos | para ele: captura | de tela antes | e depois, o | navegador com barra | chrome, e para | vídeo, uma grade | de quadros com | o off -impact | e a transcrição. | Aí ele mesmo | acha a legenda | cortada, o botão | fora do lugar, | e corrige. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 21-de-olhos 29.533333s
+== 05:08 22-code-review
+voz 1/5 (tentativa 1): Você deixa o mesmo Claude que escreveu o código revisar o pr
+  ouvido (95%): Você deixa o mesmo Cloud que escreveu o código revisar o próprio código? Ele tende a não ver o próprio erro.
+voz 2/5 (tentativa 1): Vale para gente e para IA. A conversa que criou o código ach
+  ouvido (94%): vale para a gente e para a IA. A conversa que criou o código acha que ele está certo.
+voz 3/5 (tentativa 1): Roda barra code review: ele analisa suas mudanças procurando
+  ouvido (100%): Roda barra Code Review. Ele analisa suas mudanças procurando bug, sem o viés da conversa.
+voz 4/5 (tentativa 1): Com traço traço fix, já corrige. E em mudança crítica, pede 
+  ouvido (95%): Com traço, traço fixo, já corrige. E em mudança crítica, pede uma segunda opinião em outro modelo, que erra de outro jeito.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/22-code-review/previa.png
+narração 36.4s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/22-code-review/cc50dicas-22-code-review.mp4 (37.7s)
+legenda: Você deixa o | mesmo Claude que | escreveu o código | revisar o próprio | código? | Ele tende a | não ver o | próprio erro. | Vale para a | gente e para | a IA. | A conversa que | criou o código | acha que ele | está certo. | Roda barra CodeReview. | ele analisa suas | mudanças procurando bug, | sem o viés | da conversa. | Com traço traço | fix, já corrige. | E em mudança | crítica, pede uma | segunda opinião em | outro modelo, que | erra de outro | jeito. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 22-code-review 37.700000s
+== 05:10 23-ship
+voz 1/5 (tentativa 1): Terminar o código é metade do trabalho. A outra metade é o p
+  ouvido (100%): Terminar o código é metade do trabalho. A outra metade é o pull request.
+voz 2/5 (tentativa 1): Commit, push, abrir o PR, CI quebrando, comentário de reviso
+  ouvido (83%): Commit, Push, abrir o pierce quebrando, comentário de revisor. O barra chip faz isso.
+voz 2/5 (tentativa 2): Commit, push, abrir o PR, CI quebrando, comentário de reviso
+  ouvido (80%): commit, push, abrir o PRI, se quebrando, comentário de revisor. O barra chip faz isso?
+voz 2/5 (tentativa 3): Commit, push, abrir o PR, CI quebrando, comentário de reviso
+  ouvido (73%): Comit, push, abrir o pre -se, quebrando, comentário de revisor. O barra chip faz isso.
+cena 2: a voz não saiu fiel ao texto em 3 tentativas. Reescreva a fala (números por extenso, siglas soletradas).
+FALHOU 23-ship
+== 05:12 24-painel-revisao
+voz 1/5 (tentativa 1): Todo mundo à sua volta pensa igual a você. Por isso os furos
+  ouvido (100%): Todo mundo à sua volta pensa igual a você, por isso os furos passam.
+voz 2/5 (tentativa 1): Monta um painel de revisores com subagentes: seu cliente ide
+  ouvido (100%): Monta um painel de revisores com subagentes, seu cliente ideal, um cético, um concorrente e alguém que não é seu público.
+voz 3/5 (tentativa 1): Manda a mesma proposta para os quatro e pede onde eles conco
+  ouvido (100%): Manda a mesma proposta para os quatro e pede onde eles concordam. O de fora do público é o que mais salva.
+voz 4/5 (tentativa 1): ele vê o que a sua bolha não vê.
+  ouvido (100%): ele vê o que a sua bolha não vê.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/24-painel-revisao/previa.png
+narração 30.1s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/24-painel-revisao/cc50dicas-24-painel-revisao.mp4 (31.4s)
+legenda: Todo mundo à | sua volta pensa | igual a você. | Por isso os | furos passam. | Monta um painel | de revisores com | subagentes: seu cliente | ideal, um cético, | um concorrente e | alguém que não | é seu público. | Manda a mesma | proposta para os | quatro e pede | onde eles concordam. | O de fora | do público é | o que mais | salva: ele vê | o que a | sua bolha não | vê. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 24-painel-revisao 31.366667s
+== 05:14 25-tente-invadir
+voz 1/5 (tentativa 1): Você pergunta se o seu app é seguro e o Claude diz que sim. 
+  ouvido (94%): Você pergunta se o seu app é seguro e o Cloud diz que sim. Isso não prova nada.
+voz 2/5 (tentativa 1): A resposta vai ser parece seguro. Manda o Claude tentar inva
+  ouvido (94%): A resposta vai ser parece seguro. Manda o Cloud tentar invadir no seu ambiente de teste.
+voz 3/5 (tentativa 1): um agente logado como usuário A tentando ler os dados do usu
+  ouvido (90%): um agente logado como usuário, atentando ler os dados do usuário B, outro como admin.
+voz 4/5 (tentativa 1): Cada furo com prova. Depois ele corrige e repete o ataque. S
+  ouvido (91%): Cada furo comprova. Depois, ele corrige e repete o ataque. Só em sistema seu, nunca em produção.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/25-tente-invadir/previa.png
+narração 32.2s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/25-tente-invadir/cc50dicas-25-tente-invadir.mp4 (33.5s)
+legenda: Você pergunta se | o seu app | é seguro e | o Claude diz | que sim. | Isso não prova | nada. | A resposta vai | ser parece seguro. | Manda o Claude | tentar invadir, no | seu ambiente de | teste: um agente | logado como usuário | atentando ler os | dados do usuário | B, outro como | admin. | Cada furo comprova. | Depois ele corrige | e repete o | ataque. | Só em sistema | seu, nunca em | produção. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 25-tente-invadir 33.466667s
+== 05:16 26-maquinas-de-estado
+voz 1/5 (tentativa 1): Você não consegue reproduzir aquele bug? Ele mora num estado
+  ouvido (100%): Você não consegue reproduzir aquele bug? Ele mora num estado que ninguém desenhou.
+voz 2/5 (tentativa 1): Carregando, vazio, erro, meio do pagamento. Seu app tem modo
+  ouvido (100%): carregando vazio erro meio do pagamento seu app tem modos que ninguém planejou
+voz 3/5 (tentativa 1): Pede para o Claude: encontre todas as máquinas de estado imp
+  ouvido (96%): Pede para o Cloud, encontre todas as máquinas de estado implícitas, liste estados, transições e caminhos não tratados e proponha melhorias com testes.
+voz 4/5 (tentativa 1): É assim que bug de borda aparece antes do usuário achar.
+  ouvido (100%): É assim que bug de borda aparece antes do usuário achar.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (90%): Você já usa isso? O manual completo é grátis no enema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/26-maquinas-de-estado/previa.png
+narração 33.4s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/26-maquinas-de-estado/cc50dicas-26-maquinas-de-estado.mp4 (34.7s)
+legenda: Você não consegue | reproduzir aquele bug? | Ele mora num | estado que ninguém | desenhou. | Carregando, vazio, erro, | meio do pagamento. | Seu app tem | modos que ninguém | planejou. | Pede para o | Claude: encontre todas | as máquinas de | estado implícitas, liste | estados, transições e | caminhos não tratados, | e proponha melhorias | com testes. | É assim que | bug de borda | aparece antes do | usuário achar. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 26-maquinas-de-estado 34.666667s
+== 05:18 28-confira-skills
+voz 1/5 (tentativa 1): Aquela skill famosa que você instalou pode ter uma instrução
+  ouvido (100%): Aquela skill famosa que você instalou pode ter uma instrução escondida.
+voz 2/5 (tentativa 1): Skill é prompt, às vezes com script junto. Antes de instalar
+  ouvido (100%): Skill é prompt, às vezes com script junto. Antes de instalar, pede para o.
+voz 3/5 (tentativa 1): Claude ler sem executar e apontar instrução escondida, acess
+  ouvido (93%): Cloud ler sem executar e apontar instrução escondida. Acesso à rede e link externo.
+voz 4/5 (tentativa 1): Depois reescreve uma versão limpa. E a melhor skill é a sua:
+  ouvido (98%): Depois reescreve uma versão limpa. E a melhor skill é a sua. Faz a tarefa uma vez. Deu certo. Pede e transforma isso numa skill.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/28-confira-skills/previa.png
+narração 33.6s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/28-confira-skills/cc50dicas-28-confira-skills.mp4 (35.0s)
+legenda: Aquela skill famosa | que você instalou | pode ter uma | instrução escondida. | Skill é prompt, | às vezes com | script junto. | Antes de instalar, | pede para o | Claude ler sem | executar e apontar | instrução escondida, acesso | à rede e | link externo. | Depois reescreve uma | versão limpa. | E a melhor | skill é a | sua: faz a | tarefa uma vez, | deu certo, pede | e transforma isso | numa skill. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 28-confira-skills 34.966667s
+== 05:20 29-auditoria-trimestral
+voz 1/5 (tentativa 1): A sua configuração do Claude Code foi escrita para um modelo
+  ouvido (93%): A sua configuração do Cloud Code foi escrita para um modelo que nem existe mais.
+voz 2/5 (tentativa 1): O Claude Code muda toda semana. Então a cada três meses: bac
+  ouvido (89%): O Cloud Code muda toda semana. Então, a cada três meses, backup da pasta, ponto cloud e uma auditoria.
+voz 3/5 (tentativa 1): Barra doctor, prompt audit, barra context, skill doctor e in
+  ouvido (100%): barra doctor, prompt audit, barra context, skill doctor e insights. Pede um relatório único do que cortar.
+voz 4/5 (tentativa 1): Menos peso em toda sessão, comportamento mais previsível.
+  ouvido (100%): Menos peso em toda sessão. Comportamento mais previsível.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/29-auditoria-trimestral/previa.png
+narração 32.3s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/29-auditoria-trimestral/cc50dicas-29-auditoria-trimestral.mp4 (33.6s)
+legenda: A sua configuração | do Claude Code | foi escrita para | um modelo que | nem existe mais. | O Claude Code | muda toda semana. | Então a cada | três meses: backup | da pasta ponto | claude e uma | auditoria. | Barra doctor, prompt | audit, barra context, | skill doctor e | insights. | Pede um relatório | único do que | cortar. | Menos peso em | toda sessão, comportamento | mais previsível. | Você já usa | isso? | Por isso, O | manual completo é | grátis no inema.club, | direto na internet.
+ok 29-auditoria-trimestral 33.566667s
+== 05:22 30-uma-pasta-central
+voz 1/5 (tentativa 1): Cada computador seu tem um Claude Code diferente.
+  ouvido (88%): Cada computador seu tem um Cloud Code diferente.
+voz 2/5 (tentativa 1): Skills num lugar, regras em outro, versão velha no notebook.
+  ouvido (100%): Skills num lugar, regras em outro, versão velha no notebook. Junta tudo numa pasta só, num repositório Git privado.
+voz 3/5 (tentativa 1): skills, agentes, CLAUDE.md, referências. Em qualquer máquina
+  ouvido (75%): Skills, Agentes, CloudMD, Referências. Em qualquer máquina, um pool está igual.
+voz 3/5 (tentativa 2): skills, agentes, CLAUDE.md, referências. Em qualquer máquina
+  ouvido (75%): Skills, Agentes, CloudMD, Referências. Em qualquer máquina, um pool está igual.
+voz 3/5 (tentativa 3): skills, agentes, CLAUDE.md, referências. Em qualquer máquina
+  ouvido (85%): Skills, Agentes, Cloud, MD, Referências. Em qualquer máquina, um pool e está igual.
+cena 3: a voz não saiu fiel ao texto em 3 tentativas. Reescreva a fala (números por extenso, siglas soletradas).
+FALHOU 30-uma-pasta-central
+== 05:23 31-cache-de-prompt
+voz 1/5 (tentativa 1): Por que a primeira resposta depois do almoço demora tanto?
+  ouvido (84%): Porque a primeira resposta depois do almoço demora tanto?
+voz 1/5 (tentativa 2): Por que a primeira resposta depois do almoço demora tanto?
+  ouvido (100%): Por que a primeira resposta depois do almoço demora tanto?
+voz 2/5 (tentativa 1): Cache. Cada mensagem reenvia a conversa inteira, e o cache d
+  ouvido (90%): Cash. Cada mensagem reenvia a conversa inteira e o cash deixa isso barato. Na assinatura, ele dura uma hora parado.
+voz 3/5 (tentativa 1): Passou disso, o Claude reprocessa tudo do zero. Então: conve
+  ouvido (87%): Passou disso, o cloud reprocessa tudo do zero. Então conversa longa, não deixa parada. Vai parar, faz um and off.
+voz 4/5 (tentativa 1): E evita trocar de modelo no meio, que também perde o cache.
+  ouvido (100%): e evita trocar de modelo no meio, que também perde o cache.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/31-cache-de-prompt/previa.png
+narração 30.4s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/31-cache-de-prompt/cc50dicas-31-cache-de-prompt.mp4 (31.8s)
+legenda: Por que a | primeira resposta depois | do almoço demora | tanto? | Cache. | Cada mensagem reenvia | a conversa inteira, | e o cache | deixa isso barato. | Na assinatura ele | dura uma hora | parado. | Passou disso, o | Claude reprocessa tudo | do zero. | Então: conversa longa, | não deixa parada; | vai parar, faz | um and off. | E evita trocar | de modelo no | meio, que também | perde o cache. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 31-cache-de-prompt 31.766667s
+== 05:26 32-mods
+voz 1/5 (tentativa 1): Você queria um botão a mais no Claude Code? Ele mesmo escrev
+  ouvido (94%): Você queria um botão a mais no Cloud Code? Ele mesmo escreve essa mudança para você.
+voz 2/5 (tentativa 1): Isso se chama mod. Um painel novo, um comando, uma regra sob
+  ouvido (100%): Isso se chama mod. Um painel novo, um comando, uma regra sobre as ferramentas.
+voz 3/5 (tentativa 1): Você descreve: quero um painel que mostre há quanto tempo a 
+  ouvido (93%): Você descreve, quer um painel que mostre há quanto tempo a sessão está parada.
+voz 4/5 (tentativa 1): E o Claude escreve o mod. Só lembra: mod de terceiro é códig
+  ouvido (92%): E o Cloud escreve o mod. Só lembra, mod terceiro é código rodando na sua ferramenta, então revisa antes.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/32-mods/previa.png
+narração 29.5s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/32-mods/cc50dicas-32-mods.mp4 (30.8s)
+legenda: Você queria um | botão a mais | no Claude Code? | Ele mesmo escreve | essa mudança para | você. | Isso se chama | mod. | Um painel novo, | um comando, uma | regra sobre as | ferramentas. | Você descreve: quero | um painel que | mostre há quanto | tempo a sessão | está parada. | E o Claude | escreve o mod. | Só lembra: mod | terceiro é código | rodando na sua | ferramenta, então revisa | antes. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 32-mods 30.800000s
+== 05:28 33-handoff
+voz 1/5 (tentativa 1): Limpar a conversa apaga as decisões. Não limpar arrasta todo
+  ouvido (100%): Limpar a conversa apaga as decisões. Não limpar arrasta todos os erros.
+voz 2/5 (tentativa 1): A saída é o bilhete de passagem. Antes do clear, pede: escre
+  ouvido (87%): A saída é o bilhete de passagem. Antes do cliar, pede, escreve um and off com o objetivo, o que...
+voz 3/5 (tentativa 1): foi feito, as decisões e por quê, o que falta e a próxima aç
+  ouvido (92%): Foi feito as decisões e porquê, o que falta e a próxima ação, sem as tentativas que falharam.
+voz 4/5 (tentativa 1): A sessão nova lê o bilhete e continua leve, sabendo tudo que
+  ouvido (85%): A sessão nova Leia o Bilhete continua leve, sabendo tudo o que importa.
+voz 4/5 (tentativa 2): A sessão nova lê o bilhete e continua leve, sabendo tudo que
+  ouvido (96%): A sessão nova lê o bilhete e continua leve, sabendo tudo o que importa.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/33-handoff/previa.png
+narração 29.6s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/33-handoff/cc50dicas-33-handoff.mp4 (30.9s)
+legenda: Limpar a conversa | apaga as decisões. | Não limpar arrasta | todos os erros. | A saída é | o bilhete de | passagem. | Antes do clear, | pede: escreve um | and off com | o objetivo, o | que foi feito, | as decisões e | por quê, o | que falta e | a próxima ação, | sem as tentativas | que falharam. | A sessão nova | lê o bilhete | e continua leve, | sabendo tudo o | que importa. | Você já usa | isso? | Por isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 33-handoff 30.933333s
+== 05:30 34-sessoes-em-segundo-plano
+voz 1/5 (tentativa 1): Cinco terminais abertos e você não sabe qual está esperando 
+  ouvido (100%): 5 terminais abertos e você não sabe qual está esperando por você.
+voz 2/5 (tentativa 1): Barra background solta a sessão para trabalhar sozinha e lib
+  ouvido (89%): Barra Background solta a sessão para trabalhar sozinha e libera o terminal. Claudia Gens mostra tudo numa tela.
+voz 3/5 (tentativa 1): o que está rodando, o que precisa de você, o que terminou. E
+  ouvido (96%): o que está rodando, o que precisa de você, o que terminou, e barra fork, copie a conversa para testar outro caminho sem perder o atual.
+voz 4/5 (tentativa 1): Ainda está em prévia, mas já muda o jogo.
+  ouvido (100%): Ainda está em prévia, mas já muda o jogo.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (90%): Você já usa isso? O manual completo é grátis no Inema .gob, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/34-sessoes-em-segundo-plano/previa.png
+narração 33.1s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/34-sessoes-em-segundo-plano/cc50dicas-34-sessoes-em-segundo-plano.mp4 (34.4s)
+legenda: Cinco terminais abertos | e você não | sabe qual está | esperando por você. | Barra background solta | a sessão para | trabalhar sozinha e | libera o terminal. | Claude agents mostra | tudo numa tela: | o que está | rodando, o que | precisa de você, | o que terminou. | E barra fork | copia a conversa | para testar outro | caminho sem perder | o atual. | Ainda está em | prévia, mas já | muda o jogo. | Você já usa | isso? | O manual completo | é grátis no | Inema.gob, direto na | internet.
+ok 34-sessoes-em-segundo-plano 34.433333s
+== 05:32 35-goal
+voz 1/5 (tentativa 1): O Claude diz pronto e ainda falta metade.
+  ouvido (88%): O Claudio diz pronto e ainda falta metade.
+voz 2/5 (tentativa 1): Usa o barra goal. Você escreve a condição de pronto, tipo: t
+  ouvido (95%): Usa o barra go. Você escreve a condição de pronto, tipo, todos os testes passam e o build não tem erro.
+voz 3/5 (tentativa 1): Depois de cada turno, um outro modelo confere se a condição 
+  ouvido (95%): Depois de cada turno, um outro modelo confere se a condição foi cumprida. Se não foi, o Claudio continua sozinho.
+voz 4/5 (tentativa 1): Só capricha na condição: tem que ser coisa que dá para verif
+  ouvido (100%): Só capricha na condição, tem que ser coisa que dá para verificar.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/35-goal/previa.png
+narração 29.1s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/35-goal/cc50dicas-35-goal.mp4 (30.4s)
+legenda: O Claude diz | pronto e ainda | falta metade. | Usa o barra | goal. | Você escreve a | condição de pronto, | tipo: todos os | testes passam e | o build não | tem erro. | Depois de cada | turno, um outro | modelo confere se | a condição foi | cumprida. | Se não foi, | o Claude continua | sozinho. | Só capricha na | condição: tem que | ser coisa que | dá para verificar. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 35-goal 30.350000s
+== 05:34 36-ultracode
+voz 1/5 (tentativa 1): Uma palavra no seu pedido faz o Claude trabalhar com dezenas
+  ouvido (94%): Uma palavra no seu pedido faz o Cloud trabalhar com dezenas de agentes ao mesmo tempo.
+voz 2/5 (tentativa 1): A palavra é ultracode. Ela faz o Claude escrever um workflow
+  ouvido (88%): A palavra é o Tracode. Ela faz o Cloud escrever um workflow que divide a tarefa entre vários subagentes em paralelo.
+voz 3/5 (tentativa 1): Auditar duzentos arquivos? Um agente por arquivo e um que co
+  ouvido (100%): Auditar 200 arquivos? Um agente por arquivo e um que confere no final, rápido e com contexto limpo.
+voz 4/5 (tentativa 1): Mas testa com uma parte antes, porque muitos agentes gastam 
+  ouvido (100%): Mas testa com uma parte antes, porque muitos agentes gastam muito.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/36-ultracode/previa.png
+narração 31.7s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/36-ultracode/cc50dicas-36-ultracode.mp4 (33.0s)
+legenda: Uma palavra no | seu pedido faz | o Claude trabalhar | com dezenas de | agentes ao mesmo | tempo. | A palavra é | o Tracode. | Ela faz o | Claude escrever um | workflow que divide | a tarefa entre | vários subagentes em | paralelo. | Auditar duzentos arquivos? | Um agente por | arquivo e um | que confere no | final. | Rápido e com | contexto limpo. | Mas testa com | uma parte antes, | porque muitos agentes | gastam muito. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 36-ultracode 33.000000s
+== 05:36 37-advisor
+voz 1/5 (tentativa 1): Você não precisa pagar o modelo mais caro em toda mensagem.
+  ouvido (100%): Você não precisa pagar o modelo mais caro em toda mensagem.
+voz 2/5 (tentativa 1): Com o barra advisor, você trabalha com um modelo do dia a di
+  ouvido (96%): Com o barra -advisor, você trabalha com um modelo do dia a dia. E o modelo mais forte é consultado só nos momentos críticos.
+voz 3/5 (tentativa 1): antes de escolher o caminho, quando o mesmo erro volta e ant
+  ouvido (100%): antes de escolher o caminho, quando o mesmo erro volta e antes de dizer pronto.
+voz 4/5 (tentativa 1): Ele vê a conversa inteira. É experimental, então confere se 
+  ouvido (100%): Ele vê a conversa inteira. É experimental, então confere se está disponível na sua conta.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/37-advisor/previa.png
+narração 30.9s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 3 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/37-advisor/cc50dicas-37-advisor.mp4 (32.3s)
+legenda: Você não precisa | pagar o modelo | mais caro em | toda mensagem. | Com o barra | advisor, você trabalha | com um modelo | do dia a | dia, e um | modelo mais forte | é consultado só | nos momentos críticos: | antes de escolher | o caminho, quando | o mesmo erro | volta e antes | de dizer pronto. | Ele vê a | conversa inteira. | É experimental, então | confere se está | disponível na sua | conta. | Você já usa | isso? | Por isso, O | manual completo é | grátis no inema.club, | direto na internet.
+ok 37-advisor 32.266667s
+== 05:38 38-modelo-gerente
+voz 1/5 (tentativa 1): Seu modelo mais caro está fazendo trabalho de estagiário.
+  ouvido (100%): Seu modelo mais caro está fazendo trabalho de estagiário.
+voz 2/5 (tentativa 1): Lendo arquivo, rodando comando. Muda o papel dele: você é o 
+  ouvido (92%): lendo o arquivo, rodando o comando. Muda o papel dele, você é o gerente.
+voz 3/5 (tentativa 1): deste projeto, não execute nada, planeje, distribua para sub
+  ouvido (100%): deste projeto, não execute nada. Planeje, distribua para subagentes, interprete e verifique.
+voz 4/5 (tentativa 1): Os subagentes rodam num modelo mais barato. A inteligência f
+  ouvido (100%): Os subagentes rodam num modelo mais barato. A inteligência fica no comando e o seu limite dura muito mais.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/38-modelo-gerente/previa.png
+narração 29.0s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/38-modelo-gerente/cc50dicas-38-modelo-gerente.mp4 (30.3s)
+legenda: Seu modelo mais | caro está fazendo | trabalho de estagiário. | Lendo o arquivo, | rodando o comando. | Muda o papel | dele: você é | o gerente deste | projeto, não execute | nada, planeje, distribua | para subagentes, interprete | e verifique. | Os subagentes rodam | num modelo mais | barato. | A inteligência fica | no comando e | o seu limite | dura muito mais. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet. | E aí
+ok 38-modelo-gerente 30.266667s
+== 05:40 39-projects
+voz 1/5 (tentativa 1): E se você parasse de gerenciar vinte sessões e falasse com u
+  ouvido (100%): E se você parasse de gerenciar 20 sessões e falasse com uma só?
+voz 2/5 (tentativa 1): É o Projects do Claude Code. Uma conversa principal recebe a
+  ouvido (96%): É o Projects do Cloud Code. Uma conversa principal recebe as tarefas e abre uma thread para cada uma em paralelo. Na nuvem.
+voz 3/5 (tentativa 1): Elas seguem com o notebook fechado, e o painel mostra o que 
+  ouvido (100%): Elas seguem com o notebook fechado e o painel mostra o que terminou e o que espera você.
+voz 4/5 (tentativa 1): Está em beta nos planos pagos.
+  ouvido (100%): Está em beta nos planos pagos.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/39-projects/previa.png
+narração 29.8s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/39-projects/cc50dicas-39-projects.mp4 (31.0s)
+legenda: E se você | parasse de gerenciar | vinte sessões e | falasse com uma | só? | É o Projects | do Claude Code. | Uma conversa principal | recebe as tarefas | e abre uma | thread para cada | uma, em paralelo, | na nuvem. | Elas seguem com | o notebook fechado, | e o painel | mostra o que | terminou e o | que espera você. | Está em beta | nos planos pagos. | Você já usa | isso? | Por isso, O | manual completo é | grátis no Inema.club, | direto na internet.
+ok 39-projects 31.033333s
+== 05:42 40-hooks
+voz 1/5 (tentativa 1): Escrever sempre no CLAUDE.md não garante nada. Hook garante.
+  ouvido (74%): Escrever sempre no cloud. Não garante nada. Rook garante.
+voz 1/5 (tentativa 2): Escrever sempre no CLAUDE.md não garante nada. Hook garante.
+  ouvido (80%): escrever sempre no cloud. MD não garante nada. Rook garante.
+voz 1/5 (tentativa 3): Escrever sempre no CLAUDE.md não garante nada. Hook garante.
+  ouvido (90%): Escrever sempre no cloud. MD não garante nada. Hook garante.
+voz 2/5 (tentativa 1): Hook é um comando seu que o Claude Code roda sozinho, antes 
+  ouvido (88%): Rook é um comando seu que o Cloud Code roda sozinho, antes ou depois de cada ação.
+voz 3/5 (tentativa 1): Testei um que bloqueia gravar arquivo ponto env: o Claude te
+  ouvido (89%): Testei um que bloqueia gravar arquivo .env. O cloud tentou. Recebeu bloqueio e o arquivo não foi criado.
+voz 4/5 (tentativa 1): Regra que precisa valer sempre não fica no texto, fica num h
+  ouvido (100%): Regra que precisa valer sempre não fica no texto, fica num hook.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/40-hooks/previa.png
+narração 29.1s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/40-hooks/cc50dicas-40-hooks.mp4 (30.5s)
+legenda: Escrever sempre no | Claude. | MD não garante | nada. | Hook garante. | Hook é um | comando seu que | o Claude Code | roda sozinho, antes | ou depois de | cada ação. | Testei um que | bloqueia gravar arquivo.env. | o Claude tentou, | recebeu o bloqueio | e o arquivo | não foi criado. | Regra que precisa | valer sempre não | fica no texto, | fica num hook. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 40-hooks 30.466667s
+== 05:44 41-mcp
+voz 1/5 (tentativa 1): Você ainda copia e cola dados de outros sistemas para dentro
+  ouvido (92%): Você ainda copia e cola dados de outros sistemas para dentro do cloud?
+voz 2/5 (tentativa 1): O MCP liga o Claude Code direto nas suas ferramentas: banco,
+  ouvido (79%): O MQP liga o Cloud Code direto nas suas ferramentas. Banco, Nochon, Navegador, Monitoramento.
+voz 2/5 (tentativa 2): O MCP liga o Claude Code direto nas suas ferramentas: banco,
+  ouvido (86%): O MEP liga o Cloud Code direto nas suas ferramentas. Banco, Notion, Navegador, Monitoramento.
+voz 3/5 (tentativa 1): Um comando, claude mcp add, e as ferramentas aparecem para e
+  ouvido (87%): um comando cloud .mcped e as ferramentas aparecem para ele. Aí você pergunta e ele consulta direto na fonte.
+voz 4/5 (tentativa 1): Só usa servidor confiável e com acesso mínimo.
+  ouvido (100%): Só usa servidor confiável e com acesso mínimo.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/41-mcp/previa.png
+narração 29.4s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/41-mcp/cc50dicas-41-mcp.mp4 (30.7s)
+legenda: Você ainda copia | e cola dados | de outros sistemas | para dentro do | Claude? | O MCP liga | o Claude Code | direto nas suas | ferramentas: banco, Notion, | navegador, monitoramento. | Um comando, Claude.mcped, | e as ferramentas | aparecem para ele. | Aí você pergunta | e ele consulta | direto na fonte. | Só usa servidor | confiável e com | acesso mínimo. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 41-mcp 30.700000s
+== 05:48 42-headless
+voz 1/5 (tentativa 1): O Claude Code pode trabalhar enquanto você dorme, sem ningué
+  ouvido (80%): O Cloud Code pode trabalhar enquanto você dorme, sem ninguém apertar em T.
+voz 1/5 (tentativa 2): O Claude Code pode trabalhar enquanto você dorme, sem ningué
+  ouvido (80%): O Cloud Code pode trabalhar enquanto você dorme, sem ninguém apertar em ter.
+voz 1/5 (tentativa 3): O Claude Code pode trabalhar enquanto você dorme, sem ningué
+  ouvido (80%): O Cloud Code pode trabalhar enquanto você dorme, sem ninguém apertar em ter.
+cena 1: a voz não saiu fiel ao texto em 3 tentativas. Reescreva a fala (números por extenso, siglas soletradas).
+FALHOU 42-headless
+== 05:49 43-saida-estruturada
+voz 1/5 (tentativa 1): Seu script quebrou porque o Claude respondeu claro, aqui est
+  ouvido (92%): Seu script quebrou porque o Cloud respondeu claro. Aqui está. Antes dos dados.
+voz 2/5 (tentativa 1): Usa saída estruturada. Claude traço p com output format json
+  ouvido (67%): Use a saída estruturada. Cloud traça o pé com output format JSON e um JSON schema.
+voz 2/5 (tentativa 2): Usa saída estruturada. Claude traço p com output format json
+  ouvido (89%): Usa saída estruturada. Cloud -P com output format, JSON e um JSON schema.
+voz 3/5 (tentativa 1): A resposta volta num campo com exatamente os campos que você
+  ouvido (100%): A resposta volta num campo com exatamente os campos que você definiu, mais o custo da execução.
+voz 4/5 (tentativa 1): Testei: voltou linguagem Python e um arquivo, direitinho. Se
+  ouvido (100%): Testei. Voltou linguagem Python e um arquivo, direitinho. Seu programa lê sem adivinhar.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/43-saida-estruturada/previa.png
+narração 30.0s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 3 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/43-saida-estruturada/cc50dicas-43-saida-estruturada.mp4 (31.3s)
+legenda: Seu script quebrou | porque o Claude | respondeu claro, aqui | está, antes dos | dados. | Usa saída estruturada. | Claude traço p | com output format | json e um | json schema. | A resposta volta | num campo com | exatamente os campos | que você definiu, | mais o custo | da execução. | Testei: voltou linguagem | Python e um | arquivo, direitinho. | Seu programa lê | sem adivinhar. | Você já usa | isso? | O manual completo | é grátis no | Inema.club. | direto na internet.
+ok 43-saida-estruturada 31.300000s
+== 05:51 44-worktrees
+voz 1/5 (tentativa 1): Duas sessões do Claude no mesmo projeto, e uma apagou o trab
+  ouvido (93%): Duas sessões do Cloud no mesmo projeto. E uma apagou o trabalho da outra.
+voz 2/5 (tentativa 1): Resolve com worktree. Claude traço traço worktree e um nome:
+  ouvido (88%): Resolve com o worktree. Cloud traço. Traço o worktree e o nome. Ele cria uma cópia do repositório num branch próprio e trabalha lá dentro.
+voz 3/5 (tentativa 1): Testei: o arquivo foi criado só na cópia, o projeto principa
+  ouvido (100%): Testei. O arquivo foi criado só na cópia, o projeto principal ficou intacto.
+voz 4/5 (tentativa 1): Cada agente na sua pista, e você faz o merge quando quiser.
+  ouvido (100%): Cada agente na sua pista. E você faz o merge quando quiser.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/44-worktrees/previa.png
+narração 32.2s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/44-worktrees/cc50dicas-44-worktrees.mp4 (33.5s)
+legenda: Duas sessões do | Claude no mesmo | projeto, e uma | apagou o trabalho | da outra. | Resolve com o | worktree. | Claude traço traço | o worktree e | um nome: ele | cria uma cópia | do repositório num | branch próprio e | trabalha lá dentro. | Testei: o arquivo | foi criado só | na cópia, o | projeto principal ficou | intacto. | Cada agente na | sua pista, e | você faz o | merge quando quiser. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 44-worktrees 33.466667s
+== 05:53 45-contexto-sob-demanda
+voz 1/5 (tentativa 1): Você cola o manual inteiro no CLAUDE.md e paga por ele em to
+  ouvido (93%): Você cola o manual inteiro no Cloud MD e paga por ele em toda pergunta.
+voz 2/5 (tentativa 1): Contexto sob demanda. Conhecimento que você usa às vezes vir
+  ouvido (96%): Contexto sob demanda. Conhecimento que você usa às vezes vira skill. O Cloud vê só o nome e a descrição. E lê o resto quando a tarefa precisa.
+voz 3/5 (tentativa 1): Regra de uma pasta só vale para aquela pasta. E subagente lê
+  ouvido (100%): Regra de uma pasta só vale para aquela pasta. E subagente lê muito e devolve só o resumo.
+voz 4/5 (tentativa 1): Confere o ganho com barra context.
+  ouvido (100%): Confere o ganho com barra Context.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/45-contexto-sob-demanda/previa.png
+narração 31.1s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/45-contexto-sob-demanda/cc50dicas-45-contexto-sob-demanda.mp4 (32.4s)
+legenda: Você cola o | manual inteiro no | Claude MD e | paga por ele | em toda pergunta. | Contexto sob demanda. | Conhecimento que você | usa às vezes | vira skill: o | Claude vê só | o nome e | a descrição, e | lê o resto | quando a tarefa | precisa. | Regra de uma | pasta só vale | para aquela pasta. | E subagente lê | muito e devolve | só o resumo. | Confere o ganho | com barra context. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 45-contexto-sob-demanda 32.433333s
+== 05:55 46-observabilidade
+voz 1/5 (tentativa 1): A conta veio alta e ninguém sabe qual rotina gastou.
+  ouvido (100%): A conta veio alta e ninguém sabe qual rotina gastou.
+voz 2/5 (tentativa 1): Sem medir, você só chuta. No dia a dia, barra usage mostra c
+  ouvido (100%): Sem medir, você só chuta. No dia a dia, Barra Usage mostra custo e limites.
+voz 3/5 (tentativa 1): Nas rotinas automáticas, a saída JSON do claude traço p traz
+  ouvido (85%): Nas rotinas automáticas, a saída JSON do Cloud traça o P, traz o custo de cada execução.
+voz 3/5 (tentativa 2): Nas rotinas automáticas, a saída JSON do claude traço p traz
+  ouvido (80%): Nas rotinas automáticas, a saída JSON do Cloud traça o custo de cada execução.
+voz 3/5 (tentativa 3): Nas rotinas automáticas, a saída JSON do claude traço p traz
+  ouvido (94%): Nas rotinas automáticas, a saída JSON do Cloud, traço P, traz o custo de cada execução.
+voz 4/5 (tentativa 1): E para um time, o Claude Code exporta métricas por OpenTelem
+  ouvido (95%): E para um time, o Cloud Code exporta métricas por OpenTelemetry. Aí dá para criar alerta antes da surpresa.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (90%): Você já usa isso? O manual completo é grátis no enema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/46-observabilidade/previa.png
+narração 30.9s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/46-observabilidade/cc50dicas-46-observabilidade.mp4 (32.2s)
+legenda: A conta veio | alta e ninguém | sabe qual rotina | gastou. | Sem medir, você | só chuta. | No dia a | dia, barra usage | mostra custo e | limites. | Nas rotinas automáticas, | a saída JSON | do claude traço | p traz o | custo de cada | execução. | E para um | time, o Claude | Code exporta métricas | por OpenTelemetry. | Aí dá para | criar alerta antes | da surpresa. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 46-observabilidade 32.233333s
+== 05:57 47-retentativa-inteligente
+voz 1/5 (tentativa 1): Sua automação tentou cinquenta vezes um erro que nunca ia da
+  ouvido (100%): Sua automação tentou 50 vezes um erro que nunca ia dar certo.
+voz 2/5 (tentativa 1): Retentativa boa separa três tipos de falha. Temporária, como
+  ouvido (100%): Retentativa boa separa três tipos de falha. Temporária, como rede, tenta de novo com espera crescente.
+voz 3/5 (tentativa 1): Permanente, como senha errada: para e avisa. Repetitiva, o m
+  ouvido (100%): Permanente, como senha errada, para e avisa. Repetitiva, o mesmo erro de novo.
+voz 4/5 (tentativa 1): para depois de dois ou três. E cuidado com ação que envia ou
+  ouvido (86%): para depois de dois ou três. E cuidado com a ação que envia ao público, que repetida vira duplicada.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/47-retentativa-inteligente/previa.png
+narração 32.1s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 3 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/47-retentativa-inteligente/cc50dicas-47-retentativa-inteligente.mp4 (33.4s)
+legenda: Sua automação tentou | cinquenta vezes um | erro que nunca | ia dar certo. | Retentativa boa separa | três tipos de | falha. | Temporária, como rede: | tenta de novo | com espera crescente. | Permanente, como senha | errada: para e | avisa. | Repetitiva, o mesmo | erro de novo: | para depois de | dois ou três. | E cuidado com | a ação que | envia ou publica, | que repetida vira | duplicada. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 47-retentativa-inteligente 33.366667s
+== 05:59 48-sandbox
+voz 1/5 (tentativa 1): Os comandos que o Claude roda têm o mesmo acesso que você. T
+  ouvido (93%): Os comandos que o Cloud roda têm o mesmo acesso que você. Tudo mesmo.
+voz 2/5 (tentativa 1): O sandbox muda isso. Barra sandbox liga uma fronteira: só as
+  ouvido (89%): O Sunbox muda isso. Barra Sunbox, liga uma fronteira, só as pastas e os sites que você liberar.
+voz 3/5 (tentativa 1): Se algo escapar das outras proteções, fica preso lá dentro. 
+  ouvido (91%): Se algo escapar das outras proteções, fica preso lá dentro. E para código de terceiro, roda o Cloud Code dentro de um container.
+voz 4/5 (tentativa 1): Mais autonomia com menos risco.
+  ouvido (100%): Mais autonomia com menos risco.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/48-sandbox/previa.png
+narração 31.3s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/48-sandbox/cc50dicas-48-sandbox.mp4 (32.6s)
+legenda: Os comandos que | o Claude roda | têm o mesmo | acesso que você. | Tudo mesmo. | O sandbox muda | isso. | Barra sandbox liga | uma fronteira: só | as pastas e | os sites que | você liberar. | Se algo escapar | das outras proteções, | fica preso lá | dentro. | E para código | de terceiro, roda | o Claude Code | dentro de um | contêiner. | Mais autonomia com | menos risco. | Você já usa | isso? | Por isso, O | manual completo é | grátis no inema.club, | direto na internet.
+ok 48-sandbox 32.633333s
+== 06:01 49-testes-de-regressao
+voz 1/5 (tentativa 1): Você atualizou uma skill e ela parou de fazer o que fazia. E
+  ouvido (100%): Você atualizou uma skill e ela parou de fazer o que fazia e só percebeu semanas depois.
+voz 2/5 (tentativa 1): Teste de regressão para IA. Guarda de cinco a vinte tarefas 
+  ouvido (97%): Teste de regressão para a IA. Guarda de 5 a 20 tarefas reais com resposta verificável.
+voz 3/5 (tentativa 1): Toda vez que mudar modelo, prompt ou skill, um script roda t
+  ouvido (89%): Toda vez que mudar modelo, prompt ou skill. Um script roda tudo com o cloud, traço, pre e saída em JSON e compara.
+voz 4/5 (tentativa 1): Caiu a taxa de acerto? A mudança não entra.
+  ouvido (100%): Caiu a taxa de acerto? A mudança não entra.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/49-testes-de-regressao/previa.png
+narração 30.7s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 3 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/49-testes-de-regressao/cc50dicas-49-testes-de-regressao.mp4 (32.0s)
+legenda: Você atualizou uma | skill e ela | parou de fazer | o que fazia. | E só percebeu | semanas depois. | Teste de regressão | para a IA. | Guarda de cinco | a vinte tarefas | reais com resposta | verificável. | Toda vez que | mudar modelo, prompt | ou skill, um | script roda tudo | com o claude | traço p e | saída em JSON | e compara. | Caiu a taxa | de acerto? | A mudança não | entra. | Você já usa | isso? | O manual completo | é grátis no | www.inema.club, direto na | internet.
+ok 49-testes-de-regressao 32.000000s
+== 06:02 50-humano-no-circuito
+voz 1/5 (tentativa 1): Aprovar tudo te transforma em gargalo. Liberar tudo te trans
+  ouvido (100%): Aprovar tudo te transforma em gargalo. Liberar tudo te transforma em bombeiro.
+voz 2/5 (tentativa 1): O meio-termo é autonomia supervisionada. Separa as ações em 
+  ouvido (100%): O meio termo é autonomia supervisionada. Separa as ações em três grupos.
+voz 3/5 (tentativa 1): o que o agente faz sozinho, o que precisa da sua aprovação e
+  ouvido (100%): O que o agente faz sozinho, o que precisa da sua aprovação e o que nunca pode.
+voz 4/5 (tentativa 1): No settings: allow, ask e deny. E escreve quando ele deve pa
+  ouvido (88%): nos settings allow, ask e deny e escreve quando ele deve parar de chamar, gasto, apagar dado, decisão de negócio.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/50-humano-no-circuito/previa.png
+narração 32.4s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/50-humano-no-circuito/cc50dicas-50-humano-no-circuito.mp4 (33.7s)
+legenda: Aprovar tudo te | transforma em gargalo. | Liberar tudo te | transforma em bombeiro. | O meio termo | é autonomia supervisionada. | Separa as ações | em três grupos: | o que o | agente faz sozinho, | o que precisa | da sua aprovação | e o que | nunca pode. | No settings: allow, | ask e deny. | E escreve quando | ele deve parar | de chamar: gasto, | apagar dado, decisão | de negócio. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 50-humano-no-circuito 33.666667s
+fim: 40 ok, 9 falhas
+== 06:07 05-regras-com-motivo
+06:07:09 GPU em uso por: 1509945 claude-negocio-whisper desde 2026-12-05 06:06:22 1588441 advviral-whisper desde 2026-12-05 06:06:34 — cc50dicas-05-regras-com-motivo na fila
+06:12:09 GPU em uso por: 1609556 claude-negocio-whisper desde 2026-12-05 06:11:31 — cc50dicas-05-regras-com-motivo na fila
+06:17:09 GPU em uso por: 1623981 claude-negocio-whisper desde 2026-12-05 06:15:49 — cc50dicas-05-regras-com-motivo na fila
+voz 1/5 (tentativa 1): Escrever NUNCA em caixa alta no seu CLAUDE.md está atrapalha
+  ouvido (88%): Escrever nunca encaixa alta no seu cloud. MD está atrapalhando o cloud.
+voz 2/5 (tentativa 1): A Anthropic avisa: os modelos novos tratam nunca como absolu
+  ouvido (93%): A Antropica avisa, os modelos novos tratam nunca como absoluto e exageram com ênfase.
+voz 3/5 (tentativa 1): Então em vez de nunca apague arquivos, escreve: peça aprovaç
+  ouvido (90%): Então, em vez de nunca apagar arquivos, escreve, peça aprovação antes de apagar o motivo.
+voz 4/5 (tentativa 1): E o que não pode acontecer de jeito nenhum não fica no texto
+  ouvido (96%): E o que não pode acontecer de jeito, nenhum não fica no texto, vira regra de permissão ou UQ, que o modelo não tem como desobedecer.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/05-regras-com-motivo/previa.png
+narração 35.0s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 3 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/05-regras-com-motivo/cc50dicas-05-regras-com-motivo.mp4 (36.2s)
+legenda: Escrever NUNCA encaixa | alta no seu | Claude. | IMD está atrapalhando | o Claude. | A Anthropic avisa: | os modelos novos | tratam nunca como | absoluto e exageram | com ênfase. | Então em vez | de nunca apague | arquivos, escreve: peça | aprovação antes de | apagar, o motivo. | E o que | não pode acontecer | de jeito nenhum | não fica no | texto: vira regra | de permissão ou | hook, que o | modelo não tem | como desobedecer. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 05-regras-com-motivo 36.233333s
+== 06:23 06-codigo-vence
+voz 1/5 (tentativa 1): Seu CLAUDE.md está mentindo para o Claude, e ele está obedec
+  ouvido (92%): Seu Claudio Mede está mentindo para o Claudio e ele está obedecendo.
+voz 2/5 (tentativa 1): O projeto mudou e a instrução ficou velha. Quando as duas br
+  ouvido (100%): O projeto mudou e a instrução ficou velha. Quando as duas brigam, o Claudio pode escolher qualquer uma.
+voz 3/5 (tentativa 1): Resolve com uma linha no seu CLAUDE.md global: quando a inst
+  ouvido (96%): Resolve com uma linha no seu Cloud AMD Global, quando a instrução e o código discordarem. Siga o código e me avise da diferença.
+voz 4/5 (tentativa 1): Ele escreve no padrão certo e você fica sabendo o que atuali
+  ouvido (100%): Ele escreve no padrão certo e você fica sabendo o que atualizar.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/06-codigo-vence/previa.png
+narração 34.8s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/06-codigo-vence/cc50dicas-06-codigo-vence.mp4 (36.1s)
+legenda: Seu Claude MD | está mentindo para | o Claude, e | ele está obedecendo. | O projeto mudou | e a instrução | ficou velha. | Quando as duas | brigam, o Claude | pode escolher qualquer | uma. | Resolve com uma | linha no seu | Claude MD global: | quando a instrução | e o código | discordarem, siga o | código e me | avise da diferença. | Ele escreve no | padrão certo e | você fica sabendo | o que atualizar. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 06-codigo-vence 36.100000s
+== 06:25 08-claude-md-enxuto
+voz 1/5 (tentativa 1): Seu CLAUDE.md gigante está deixando o Claude mais burro.
+  ouvido (90%): Seu Cloud AMD gigante está deixando o Cloud mais burro.
+voz 2/5 (tentativa 1): Ele entra em toda sessão, e cada linha disputa atenção. O Cl
+  ouvido (86%): Ele entra em toda a sessão e cada linha disputa a atenção. O Claudio já leu seu código.
+voz 3/5 (tentativa 1): não precisa descrever pastas nem stack. Guarda só o que ele 
+  ouvido (100%): Não precisa descrever pastas nem stack. Guarda só o que ele não descobre sozinho.
+voz 4/5 (tentativa 1): como testar, onde o código engana, decisões que não estão no
+  ouvido (100%): Como testar, onde o código engana, decisões que não estão no repositório e o que você já corrigiu duas vezes. Abaixo de 200 linhas.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no enema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/08-claude-md-enxuto/previa.png
+narração 33.0s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/08-claude-md-enxuto/cc50dicas-08-claude-md-enxuto.mp4 (34.2s)
+legenda: Seu Claude MD | gigante está deixando | o Claude mais | burro. | Ele entra em | toda sessão, e | cada linha disputa | atenção. | O Claude já | leu seu código: | não precisa descrever | pastas nem stack. | Guarda só o | que ele não | descobre sozinho: como | testar, onde o | código engana, decisões | que não estão | no repositório e | o que você | já corrigiu duas | vezes. | Abaixo de duzentas | linhas. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 08-claude-md-enxuto 34.233333s
+== 06:26 09-dados-melhores
+voz 3/5 (tentativa 1): seu banco, seu CRM, sua planilha. Um comando, claude mcp add
+  ouvido (86%): seu banco, seu ERAM, sua planilha, um comando, Cloud MEPAD e o Cloud Consulta Direto cruza e enriquece.
+voz 4/5 (tentativa 1): Só lembra: acesso mínimo, de preferência somente leitura.
+  ouvido (100%): Só lembra, acesso mínimo, de preferência somente leitura.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/09-dados-melhores/previa.png
+narração 31.5s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 2 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/09-dados-melhores/cc50dicas-09-dados-melhores.mp4 (32.8s)
+legenda: Se o Claude | vive pesquisando no | Google para você, | ele está trabalhando | com dado ruim. | Busca web lenta | e volta rasa. | O jeito certo | é conectar a | fonte de dados | de verdade por | MCP: seu banco, | seu CRM, sua | planilha. | Um comando, claude | MEPAD, e o | Claude consulta direto, | cruza e enriquece. | Só lembra: acesso | mínimo, de preferência | somente leitura. | Você já usa | isso? | Por isso, O | manual completo é | grátis no inema.club, | direto na internet.
+ok 09-dados-melhores 32.833333s
+== 06:28 11-pergunte-como-funciona
+voz 1/5 (tentativa 1): O melhor professor de Claude Code é o próprio Claude Code.
+  ouvido (100%): O melhor professor de Cloud Code é o próprio Cloud Code.
+voz 2/5 (tentativa 1): Ele tem um ajudante embutido que consulta a documentação ofi
+  ouvido (95%): Ele tem um ajudante embutido que consulta a documentação oficial. Então, quando você não entender hooks, MEP ou skills, pergunta.
+voz 3/5 (tentativa 1): como funciona, me explica em cinco linhas e configura no meu
+  ouvido (100%): Como funciona? Me explica em 5 linhas e configura no meu projeto.
+voz 4/5 (tentativa 1): Você aprende fazendo, com a fonte oficial, e não com tutoria
+  ouvido (100%): você aprende fazendo com a fonte oficial e não com tutorial velho
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no enema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/11-pergunte-como-funciona/previa.png
+narração 30.1s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/11-pergunte-como-funciona/cc50dicas-11-pergunte-como-funciona.mp4 (31.4s)
+legenda: O melhor professor | de Claude Code | é o próprio | Claude Code. | Ele tem um | ajudante embutido que | consulta a documentação | oficial. | Então quando você | não entender hooks, | MCP ou skills, | pergunta: como funciona, | me explica em | cinco linhas e | configura no meu | projeto. | Você aprende fazendo, | com a fonte | oficial, e não | com tutorial velho. | Você já usa | isso? | Por isso, O | manual completo é | grátis no Inema.club, | direto na internet.
+ok 11-pergunte-como-funciona 31.366667s
+== 06:29 18-artifacts
+voz 2/5 (tentativa 1): Pede para o Claude Code publicar como artefato. Vira uma pág
+  ouvido (87%): Pede para o cloud. Pode publicar como artefato. Vira uma página viva no cloud. Why?
+voz 3/5 (tentativa 1): painel, apresentação, planilha. Você manda o link uma vez, e
+  ouvido (97%): Painel, Apresentação, Planilha. Você manda o link uma vez e toda a atualização muda à mesma página.
+voz 4/5 (tentativa 1): Começa privado, e você decide quem vê.
+  ouvido (100%): Começa privado e você decide quem vê.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no enema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/18-artifacts/previa.png
+narração 27.6s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/18-artifacts/cc50dicas-18-artifacts.mp4 (28.9s)
+legenda: Pare de mandar | relatório em anexo | que fica velho | no dia seguinte. | Pede para o | Claude Code publicar | como artefato. | Vira uma página | viva no Claude. | Why? | O painel, apresentação, | planilha. | Você manda o | link uma vez, | e toda atualização | muda a mesma | página. | Começa privado, e | você decide quem | vê. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 18-artifacts 28.866667s
+== 06:31 23-ship
+voz 2/5 (tentativa 1): Commit, push, abrir o PR, CI quebrando, comentário de reviso
+  ouvido (69%): Comet, push, abrir o pre -see quebrando, comentário de revisor, o Bahaxi faz isso.
+voz 2/5 (tentativa 2): Commit, push, abrir o PR, CI quebrando, comentário de reviso
+  ouvido (76%): Comit, push, abrir o PC e quebrando, comentário de revisor. O Bahashid faz isso.
+voz 2/5 (tentativa 3): Commit, push, abrir o PR, CI quebrando, comentário de reviso
+  ouvido (87%): Comit, push, abrir o PRI, se quebrando, comentário de revisor. O Barra Chip faz isso.
+voz 3/5 (tentativa 1): abre o PR, revisa, e fica de olho corrigindo o que falha e r
+  ouvido (90%): Abre o pó, revisa e fica de olho corrigindo o que falha e respondendo o comentário.
+voz 4/5 (tentativa 1): O merge fica com você. Antes, confere o git status: ele leva
+  ouvido (82%): O Mange fica com você. Antes, confere o Jits status. Ele leva tudo que não foi comitado.
+voz 4/5 (tentativa 2): O merge fica com você. Antes, confere o git status: ele leva
+  ouvido (82%): O MED fica com você. Antes, confere o JIT Status. Ele leva tudo que não foi comitado.
+voz 4/5 (tentativa 3): O merge fica com você. Antes, confere o git status: ele leva
+  ouvido (91%): O Merge fica com você. Antes, confere o Git Status. Ele leva tudo o que não foi comitado.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/23-ship/previa.png
+narração 32.4s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 4 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/23-ship/cc50dicas-23-ship.mp4 (33.6s)
+legenda: Terminar o código | é metade do | trabalho. | A outra metade | é o pull | request. | Commit, push, abrir | o PR, CI | quebrando, comentário de | revisor. | O barra ship | faz isso: abre | o PR, revisa, | e fica de | olho corrigindo o | que falha e | respondendo o comentário. | O merge fica | com você. | Antes, confere o | git status: ele | leva tudo que | não foi commitado. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 23-ship 33.633333s
+== 06:33 30-uma-pasta-central
+voz 3/5 (tentativa 1): skills, agentes, CLAUDE.md, referências. Em qualquer máquina
+  ouvido (92%): Skills, Agentes, Cloud MD, Referências. Em qualquer máquina, um pool e está igual.
+voz 4/5 (tentativa 1): Só não coloca segredo no git, e dado de cliente fica em proj
+  ouvido (93%): Só não coloca segredo no JIT e dado de cliente fica em projeto separado.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/30-uma-pasta-central/previa.png
+narração 30.0s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 3 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/30-uma-pasta-central/cc50dicas-30-uma-pasta-central.mp4 (31.3s)
+legenda: Cada computador seu | tem um Claude | Code diferente. | Skills num lugar, | regras em outro, | versão velha no | notebook. | Junta tudo numa | pasta só, num | repositório git privado: | skills, agentes, Claude | MD, referências. | Em qualquer máquina, | um pull e | está igual. | Só não coloca | segredo no git, | e dado de | cliente fica em | projeto separado. | Você já usa | isso? | Por isso, O | manual completo é | grátis no Inema.club, | direto na internet.
+ok 30-uma-pasta-central 31.300000s
+== 06:35 42-headless
+voz 1/5 (tentativa 1): O Claude Code pode trabalhar enquanto você dorme, sem ningué
+  ouvido (100%): O Cloud Code pode trabalhar enquanto você dorme, sem ninguém apertar Enter.
+voz 2/5 (tentativa 1): É o modo sem interface, claude traço p. Ele recebe a tarefa,
+  ouvido (90%): É o modo sem interface. Cloud traça o P, ele recebe a tarefa, executa e devolve.
+voz 3/5 (tentativa 1): Coloca num agendador: todo dia às sete ele lê os logs da noi
+  ouvido (100%): Coloca num agendador, todo dia às sete, ele lê os logs da noite e grava o resumo.
+voz 4/5 (tentativa 1): Só três cuidados: limite de turnos, timeout, e atenção com p
+  ouvido (91%): Só três cuidados, limite de turnos, time out e atenção com o projeto de terceiro, porque ele roda os hooks de lá sem perguntar.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/42-headless/previa.png
+narração 34.6s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/42-headless/cc50dicas-42-headless.mp4 (35.9s)
+legenda: O Claude Code | pode trabalhar enquanto | você dorme, sem | ninguém apertar enter. | É o modo | sem interface, claude | traça o p. | Ele recebe a | tarefa, executa e | devolve. | Coloca num agendador: | todo dia às | sete ele lê | os logs da | noite e grava | o resumo. | Só três cuidados: | limite de turnos, | time out e | atenção com o | projeto de terceiro, | porque ele roda | os hooks de | lá sem perguntar. | Você já usa | isso? | O manual completo | é grátis no | inema.club, direto na | internet.
+ok 42-headless 35.933333s
+fim: 9 ok, 0 falhas
+== 06:37 01-auto-mode
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/01-auto-mode/previa.png
+narração 40.9s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 3 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/01-auto-mode/cc50dicas-01-auto-mode.mp4 (42.1s)
+legenda: Você sai para | um café e | o Claude fica | parado esperando você | aprovar um comando | bobo. | Isso acontece porque | você está no | modo manual. | Aperta Shift Tab | até aparecer auto. | No modo auto, | um classificador revisa | cada ação antes | de rodar: o | que é seguro | passa, o que | é destrutivo ou | sai do seu | projeto é bloqueado. | E se ele | barrar coisa normal | do seu trabalho, | roda barra AutoMod | setup que ele | aprende o seu | ambiente. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 01-auto-mode 42.133333s
+== 06:37 02-effort
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/02-effort/previa.png
+narração 40.1s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/02-effort/cc50dicas-02-effort.mp4 (41.4s)
+legenda: Deixar o Claude | Code no esforço | máximo pode deixar | a resposta pior. | O effort controla | quanto o modelo | pensa. | Os modelos atuais | já começam em | medium, e a | própria Anthropic diz | que o Opus | 5.5 em medium | iguala o modelo | anterior em high. | Então: I'm A | Way, organizar arquivo, | documento, fica em | medium ou low. | Bug difícil e | decisão de arquitetura, | aí sim sobe. | Barra é forte | e o nível. | Você economiza tempo | e cota. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 02-effort 41.400000s
+fim: 2 ok, 0 falhas

@@ -1,6 +1,6 @@
 # 50 · Autonomia supervisionada (Human-in-the-loop)
 
-Nível 5 — Engenharia e automação · intermediário · recurso nativo · estável · teste: testado
+Nível 5 — Engenharia e automação · intermediário · recurso nativo · estável · teste: documentado
 
 Página: https://inematds.github.io/cc50dicas/guia/t/50-humano-no-circuito.html
 
@@ -55,7 +55,7 @@ O agente testa e corrige sozinho, pede confirmação antes do push e não conseg
 Todas as versões atuais.
 
 ## Resultado do teste
-**testado** — A camada deny foi testada (técnica 27) e o hook de bloqueio também (técnica 40); allow e ask conferidos em permissions.
+**documentado** — A camada deny foi testada (técnica 27) e o hook de bloqueio também (técnica 40); allow e ask conferidos em permissions.
 
 ## Referências
 - [Configure permissions](https://code.claude.com/docs/en/permissions)

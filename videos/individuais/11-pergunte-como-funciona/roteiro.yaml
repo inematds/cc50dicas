@@ -23,6 +23,10 @@ correcoes:
   cláudio: Claude
   nino: deny
   dinai: deny
+  cloudmd: CLAUDE.md
+  claudemd: CLAUDE.md
+  comit: commit
+  chip: ship
 cenas:
 - fala: O melhor professor de Claude Code é o próprio Claude Code.
   html: '<section class="card cc" style="--c:#38BDF8"><div class="glow"></div><style>

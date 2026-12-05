@@ -23,6 +23,10 @@ correcoes:
   cláudio: Claude
   nino: deny
   dinai: deny
+  cloudmd: CLAUDE.md
+  claudemd: CLAUDE.md
+  comit: commit
+  chip: ship
 cenas:
 - fala: Terminar o código é metade do trabalho. A outra metade é o pull request.
   html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>

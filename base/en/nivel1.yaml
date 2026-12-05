@@ -442,7 +442,7 @@ tecnicas:
   codigo:
   - rotulo: Add a remote MCP server
     lang: bash
-    texto: claude mcp add --transport http minha-base https://exemplo.com/mcp
+    texto: claude mcp add --transport http my-db https://example.com/mcp
   - rotulo: See and reconnect servers
     lang: text
     texto: /mcp

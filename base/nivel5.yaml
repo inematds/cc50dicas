@@ -498,8 +498,8 @@ tecnicas:
     - Cada rodada consome uso.
   compat: Prática de engenharia; usa claude -p e saída estruturada.
   teste:
-    estado: testado
-    nota: O caso do exemplo usa o mesmo mecanismo do teste real de saída estruturada (evidencias/43-structured-output.json).
+    estado: documentado
+    nota: A suíte de regressão em si não foi rodada aqui. O caso do exemplo usa o mesmo mecanismo do teste real de saída estruturada (evidencias/43-structured-output.json).
   refs:
     - {t: "Run Claude Code programmatically", u: "https://code.claude.com/docs/en/headless"}
   short:
@@ -553,7 +553,7 @@ tecnicas:
     - Pedidos de aprovação demais viram clique automático; deixe o ask só no que importa.
   compat: Todas as versões atuais.
   teste:
-    estado: testado
+    estado: documentado
     nota: A camada deny foi testada (técnica 27) e o hook de bloqueio também (técnica 40); allow e ask conferidos em permissions.
   refs:
     - {t: "Configure permissions", u: "https://code.claude.com/docs/en/permissions"}

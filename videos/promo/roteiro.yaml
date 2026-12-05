@@ -19,6 +19,7 @@ correcoes:
   entropic: Anthropic
   anthropique: Anthropic
   antrópico: Anthropic
+  cloudmd: CLAUDE.md
 cenas:
 - fala: Ainda vigia cada passo do Claude Code? Com o método dos cinco níveis, ele trabalha sozinho, e certo.
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>

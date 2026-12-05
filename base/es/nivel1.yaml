@@ -450,7 +450,7 @@ tecnicas:
   codigo:
   - rotulo: Agregar un servidor MCP remoto
     lang: bash
-    texto: claude mcp add --transport http minha-base https://exemplo.com/mcp
+    texto: claude mcp add --transport http mi-base https://ejemplo.com/mcp
   - rotulo: Ver y reconectar servidores
     lang: text
     texto: /mcp

@@ -25,7 +25,7 @@ tecnicas:
   codigo:
   - rotulo: Estructura sugerida
     lang: text
-    texto: 'minha-base/
+    texto: 'mi-base/
 
       ├── skills/
 
@@ -264,7 +264,7 @@ tecnicas:
   codigo:
   - rotulo: Meta verificable
     lang: text
-    texto: /goal npm test passa sem falhas e npm run build termina sem erros nem avisos
+    texto: /goal npm test pasa sin fallos y npm run build termina sin errores ni advertencias
   - rotulo: Cancelar
     lang: text
     texto: /goal clear
