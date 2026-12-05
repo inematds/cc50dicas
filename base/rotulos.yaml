@@ -1,0 +1,231 @@
+Abrir já no modo auto:
+  en: Open directly in auto mode
+  es: Abrir directamente en modo auto
+Abrir, revisar e vigiar o PR:
+  en: Open, review and watch the PR
+  es: Abrir, revisar y vigilar el PR
+Adicionar um servidor MCP remoto:
+  en: Add a remote MCP server
+  es: Añadir un servidor MCP remoto
+Antes:
+  en: Before
+  es: Antes
+Auditar tudo:
+  en: Audit everything
+  es: Auditar todo
+Auditar um arquivo ou pasta:
+  en: Audit a file or folder
+  es: Auditar un archivo o carpeta
+Cancelar:
+  en: Cancel
+  es: Cancelar
+Checagens:
+  en: Checks
+  es: Comprobaciones
+Com limite de turnos e saída JSON:
+  en: With a turn limit and JSON output
+  es: Con límite de turnos y salida JSON
+Comando que só você pode rodar (na sessão):
+  en: Command only you can run (in the session)
+  es: Comando que solo tú puedes ejecutar (en la sesión)
+Começar limpo, nomeando a sessão que você deixa:
+  en: Start clean, naming the session you leave behind
+  es: Empezar limpio, nombrando la sesión que dejas
+Começo da sessão nova:
+  en: Start of the new session
+  es: Inicio de la sesión nueva
+Compactar agora, guiando o resumo:
+  en: Compact now, guiding the summary
+  es: Compactar ahora, guiando el resumen
+Conectar o navegador:
+  en: Connect the browser
+  es: Conectar el navegador
+Copiar a conversa para outra sessão:
+  en: Copy the conversation to another session
+  es: Copiar la conversación a otra sesión
+Custo de uma rotina:
+  en: Cost of a routine
+  es: Costo de una rutina
+Custo e uso das skills:
+  en: Cost and usage of skills
+  es: Costo y uso de las skills
+Definir a janela do modelo atual:
+  en: Set the current model's window
+  es: Definir la ventana del modelo actual
+Depois:
+  en: After
+  es: Después
+Desligar:
+  en: Turn off
+  es: Desactivar
+Ensinar o que é normal no seu ambiente:
+  en: Teach what is normal in your environment
+  es: Enseñar qué es normal en tu entorno
+Entrar no modo plano já com a tarefa:
+  en: Enter plan mode with the task already set
+  es: Entrar en modo plan con la tarea ya definida
+Envoltório com teto e espera:
+  en: Wrapper with a cap and wait
+  es: Envoltorio con tope y espera
+Escolher o nível na sessão:
+  en: Choose the level in the session
+  es: Elegir el nivel en la sesión
+Estrutura sugerida:
+  en: Suggested structure
+  es: Estructura sugerida
+Execução simples:
+  en: Simple run
+  es: Ejecución simple
+Final de pedido:
+  en: End of request
+  es: Final del pedido
+Fixar ao abrir:
+  en: Pin on open
+  es: Fijar al abrir
+Frase (no prompt ou no CLAUDE.md do projeto):
+  en: Sentence (in the prompt or the project's CLAUDE.md)
+  es: Frase (en el prompt o en el CLAUDE.md del proyecto)
+Ler o resultado:
+  en: Read the result
+  es: Leer el resultado
+Ligar:
+  en: Turn on
+  es: Activar
+Ligar e configurar:
+  en: Turn on and configure
+  es: Activar y configurar
+Ligar telemetria:
+  en: Turn on telemetry
+  es: Activar telemetría
+Linha para o CLAUDE.md:
+  en: Line for CLAUDE.md
+  es: Línea para el CLAUDE.md
+Linha para o CLAUDE.md global:
+  en: Line for the global CLAUDE.md
+  es: Línea para el CLAUDE.md global
+Listar servidores:
+  en: List servers
+  es: Listar servidores
+Medir o contexto:
+  en: Measure the context
+  es: Medir el contexto
+Meta verificável:
+  en: Verifiable goal
+  es: Meta verificable
+No settings.json:
+  en: In settings.json
+  es: En settings.json
+Para todos os modelos (~/.claude/settings.json):
+  en: For all models (~/.claude/settings.json)
+  es: Para todos los modelos (~/.claude/settings.json)
+Pedido:
+  en: Request
+  es: Pedido
+Pedido (ambiente de teste seu):
+  en: Request (your own test environment)
+  es: Pedido (tu propio entorno de prueba)
+Pedido com schema:
+  en: Request with schema
+  es: Pedido con schema
+Pedido de alternativas:
+  en: Request for alternatives
+  es: Pedido de alternativas
+Pedido de análise:
+  en: Analysis request
+  es: Pedido de análisis
+Pedido do bilhete:
+  en: Note request
+  es: Pedido de la nota
+Pedido na conversa do projeto:
+  en: Request in the project conversation
+  es: Pedido en la conversación del proyecto
+Pergunta:
+  en: Question
+  es: Pregunta
+Prompt de gerente:
+  en: Manager prompt
+  es: Prompt de gerente
+Quadros de um vídeo (1 a cada 5 s, em grade):
+  en: Frames from a video (1 every 5 s, in a grid)
+  es: Cuadros de un video (1 cada 5 s, en cuadrícula)
+Referência para escrever mods:
+  en: Reference for writing mods
+  es: Referencia para escribir mods
+Relatório das sessões:
+  en: Sessions report
+  es: Informe de las sesiones
+Resposta:
+  en: Answer
+  es: Respuesta
+Reter 180 dias (~/.claude/settings.json):
+  en: Retain 180 days (~/.claude/settings.json)
+  es: Conservar 180 días (~/.claude/settings.json)
+Revisar e já corrigir:
+  en: Review and fix right away
+  es: Revisar y corregir de inmediato
+Revisar o branch atual:
+  en: Review the current branch
+  es: Revisar la rama actual
+Revisão antes de instalar:
+  en: Review before installing
+  es: Revisión antes de instalar
+Revisão de segurança do branch:
+  en: Security review of the branch
+  es: Revisión de seguridad de la rama
+Revisão profunda na nuvem:
+  en: Deep review in the cloud
+  es: Revisión profunda en la nube
+Rodar e observar o app:
+  en: Run and observe the app
+  es: Ejecutar y observar la app
+Servidor remoto:
+  en: Remote server
+  es: Servidor remoto
+Sessão isolada:
+  en: Isolated session
+  es: Sesión aislada
+Skill (.claude/skills/deploy/SKILL.md):
+  en: Skill (.claude/skills/deploy/SKILL.md)
+  es: Skill (.claude/skills/deploy/SKILL.md)
+Soltar a sessão atual:
+  en: Detach the current session
+  es: Soltar la sesión actual
+Subagente (.claude/agents/cetico.md):
+  en: Subagent (.claude/agents/cetico.md)
+  es: Subagente (.claude/agents/cetico.md)
+Subagente executor (.claude/agents/executor.md):
+  en: Executor subagent (.claude/agents/executor.md)
+  es: Subagente ejecutor (.claude/agents/executor.md)
+Só vigiar um PR já aberto:
+  en: Only watch an already open PR
+  es: Solo vigilar un PR ya abierto
+Um CLAUDE.md que passa no teste:
+  en: A CLAUDE.md that passes the test
+  es: Un CLAUDE.md que pasa la prueba
+Um caso (casos/01.sh):
+  en: One case (casos/01.sh)
+  es: Un caso (casos/01.sh)
+Ver as worktrees:
+  en: View the worktrees
+  es: Ver los worktrees
+Ver e reconectar servidores:
+  en: View and reconnect servers
+  es: Ver y reconectar servidores
+Ver o nível em uso:
+  en: View the level in use
+  es: Ver el nivel en uso
+Ver o progresso:
+  en: View progress
+  es: Ver el progreso
+Ver seus artefatos:
+  en: View your artifacts
+  es: Ver tus artefactos
+Ver todas as sessões:
+  en: View all sessions
+  es: Ver todas las sesiones
+Ver uso e custo da sessão:
+  en: View session usage and cost
+  es: Ver uso y costo de la sesión
+Voltar a um ponto anterior (ou Esc Esc):
+  en: Go back to an earlier point (or Esc Esc)
+  es: Volver a un punto anterior (o Esc Esc)

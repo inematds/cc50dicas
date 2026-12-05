@@ -1,0 +1,352 @@
+[
+ {
+  "n": 1,
+  "slug": "auto-mode",
+  "pt": "Modo automático",
+  "en": "Auto mode",
+  "nivel": 1
+ },
+ {
+  "n": 2,
+  "slug": "effort",
+  "pt": "Esforço de raciocínio",
+  "en": "Effort",
+  "nivel": 1
+ },
+ {
+  "n": 3,
+  "slug": "clear-rewind",
+  "pt": "Limpar e voltar no contexto",
+  "en": "/clear and /rewind",
+  "nivel": 1
+ },
+ {
+  "n": 4,
+  "slug": "auto-compact",
+  "pt": "Janela de compactação automática",
+  "en": "Auto-compact window",
+  "nivel": 1
+ },
+ {
+  "n": 5,
+  "slug": "regras-com-motivo",
+  "pt": "Proibições com motivo",
+  "en": "Don'ts with reasons",
+  "nivel": 1
+ },
+ {
+  "n": 6,
+  "slug": "codigo-vence",
+  "pt": "Quando divergir, o código vence",
+  "en": "The code wins",
+  "nivel": 1
+ },
+ {
+  "n": 7,
+  "slug": "prompt-audit",
+  "pt": "Auditoria das instruções",
+  "en": "/doctor prompt-audit",
+  "nivel": 1
+ },
+ {
+  "n": 8,
+  "slug": "claude-md-enxuto",
+  "pt": "CLAUDE.md enxuto",
+  "en": "Lean CLAUDE.md",
+  "nivel": 1
+ },
+ {
+  "n": 9,
+  "slug": "dados-melhores",
+  "pt": "Dados melhores, resultado melhor",
+  "en": "Better data",
+  "nivel": 1
+ },
+ {
+  "n": 10,
+  "slug": "guarde-sessoes",
+  "pt": "Guarde suas sessões",
+  "en": "Keep your sessions",
+  "nivel": 1
+ },
+ {
+  "n": 11,
+  "slug": "pergunte-como-funciona",
+  "pt": "Pergunte ao Claude Code como ele funciona",
+  "en": "Ask it how it works",
+  "nivel": 2
+ },
+ {
+  "n": 12,
+  "slug": "pergunte-ate-ter-certeza",
+  "pt": "Pergunte até ter certeza",
+  "en": "Ask until 95% sure",
+  "nivel": 2
+ },
+ {
+  "n": 13,
+  "slug": "tres-planos",
+  "pt": "Três planos diferentes",
+  "en": "Three plans",
+  "nivel": 2
+ },
+ {
+  "n": 14,
+  "slug": "seja-ambicioso",
+  "pt": "Seja ambicioso",
+  "en": "Be ambitious",
+  "nivel": 2
+ },
+ {
+  "n": 15,
+  "slug": "voce-e-o-dono",
+  "pt": "Você é o dono do código",
+  "en": "You are the owner",
+  "nivel": 2
+ },
+ {
+  "n": 16,
+  "slug": "por-que-nao-achou",
+  "pt": "Pergunte por que ele não achou",
+  "en": "Ask why it missed",
+  "nivel": 2
+ },
+ {
+  "n": 17,
+  "slug": "va-voce-fazer",
+  "pt": "Não, faça você",
+  "en": "No, you go do it",
+  "nivel": 2
+ },
+ {
+  "n": 18,
+  "slug": "artifacts",
+  "pt": "Artefatos compartilháveis",
+  "en": "Artifacts",
+  "nivel": 2
+ },
+ {
+  "n": 19,
+  "slug": "briefing-funcionario",
+  "pt": "Brief como para um funcionário novo",
+  "en": "Brief it like a new hire",
+  "nivel": 3
+ },
+ {
+  "n": 20,
+  "slug": "prove-o-trabalho",
+  "pt": "Faça ele provar o trabalho",
+  "en": "Make it prove it",
+  "nivel": 3
+ },
+ {
+  "n": 21,
+  "slug": "de-olhos",
+  "pt": "Dê olhos a ele",
+  "en": "Give it eyes",
+  "nivel": 3
+ },
+ {
+  "n": 22,
+  "slug": "code-review",
+  "pt": "Revisão independente de código",
+  "en": "/code-review and a second opinion",
+  "nivel": 3
+ },
+ {
+  "n": 23,
+  "slug": "ship",
+  "pt": "Entrega até o pull request pronto",
+  "en": "/ship",
+  "nivel": 3
+ },
+ {
+  "n": 24,
+  "slug": "painel-revisao",
+  "pt": "Painel de revisores",
+  "en": "A review panel",
+  "nivel": 3
+ },
+ {
+  "n": 25,
+  "slug": "tente-invadir",
+  "pt": "Tente invadir (no seu ambiente)",
+  "en": "Try to break in",
+  "nivel": 3
+ },
+ {
+  "n": 26,
+  "slug": "maquinas-de-estado",
+  "pt": "Estados escondidos do app",
+  "en": "Implicit state machines",
+  "nivel": 3
+ },
+ {
+  "n": 27,
+  "slug": "regras-deny",
+  "pt": "Regras de bloqueio",
+  "en": "Deny rules",
+  "nivel": 3
+ },
+ {
+  "n": 28,
+  "slug": "confira-skills",
+  "pt": "Confira as skills antes de instalar",
+  "en": "Vet your skills",
+  "nivel": 3
+ },
+ {
+  "n": 29,
+  "slug": "auditoria-trimestral",
+  "pt": "Auditoria trimestral",
+  "en": "Quarterly audit",
+  "nivel": 3
+ },
+ {
+  "n": 30,
+  "slug": "uma-pasta-central",
+  "pt": "Uma pasta central",
+  "en": "One home folder",
+  "nivel": 4
+ },
+ {
+  "n": 31,
+  "slug": "cache-de-prompt",
+  "pt": "Cache de prompt",
+  "en": "Prompt cache",
+  "nivel": 4
+ },
+ {
+  "n": 32,
+  "slug": "mods",
+  "pt": "Mods do Claude Code",
+  "en": "Mods",
+  "nivel": 4
+ },
+ {
+  "n": 33,
+  "slug": "handoff",
+  "pt": "Passagem de bastão entre sessões",
+  "en": "Session handoff",
+  "nivel": 4
+ },
+ {
+  "n": 34,
+  "slug": "sessoes-em-segundo-plano",
+  "pt": "Sessões em segundo plano",
+  "en": "Background sessions",
+  "nivel": 4
+ },
+ {
+  "n": 35,
+  "slug": "goal",
+  "pt": "Trabalhe até a meta",
+  "en": "/goal",
+  "nivel": 4
+ },
+ {
+  "n": 36,
+  "slug": "ultracode",
+  "pt": "Divida e rode em paralelo",
+  "en": "Ultracode and workflows",
+  "nivel": 4
+ },
+ {
+  "n": 37,
+  "slug": "advisor",
+  "pt": "Conselheiro nos momentos críticos",
+  "en": "/advisor",
+  "nivel": 4
+ },
+ {
+  "n": 38,
+  "slug": "modelo-gerente",
+  "pt": "O modelo mais forte como gerente",
+  "en": "The model as manager",
+  "nivel": 4
+ },
+ {
+  "n": 39,
+  "slug": "projects",
+  "pt": "Projetos com threads",
+  "en": "Claude Code Projects",
+  "nivel": 4
+ },
+ {
+  "n": 40,
+  "slug": "hooks",
+  "pt": "Hooks, automação determinística",
+  "en": "Hooks",
+  "nivel": 5
+ },
+ {
+  "n": 41,
+  "slug": "mcp",
+  "pt": "MCP, conectando ferramentas",
+  "en": "MCP",
+  "nivel": 5
+ },
+ {
+  "n": 42,
+  "slug": "headless",
+  "pt": "Modo sem interface",
+  "en": "Headless mode",
+  "nivel": 5
+ },
+ {
+  "n": 43,
+  "slug": "saida-estruturada",
+  "pt": "Saída estruturada em JSON",
+  "en": "Structured output",
+  "nivel": 5
+ },
+ {
+  "n": 44,
+  "slug": "worktrees",
+  "pt": "Worktrees, isolamento entre agentes",
+  "en": "Git worktrees",
+  "nivel": 5
+ },
+ {
+  "n": 45,
+  "slug": "contexto-sob-demanda",
+  "pt": "Contexto sob demanda",
+  "en": "Context on demand",
+  "nivel": 5
+ },
+ {
+  "n": 46,
+  "slug": "observabilidade",
+  "pt": "Observabilidade",
+  "en": "Observability",
+  "nivel": 5
+ },
+ {
+  "n": 47,
+  "slug": "retentativa-inteligente",
+  "pt": "Retentativa inteligente",
+  "en": "Smart retry",
+  "nivel": 5
+ },
+ {
+  "n": 48,
+  "slug": "sandbox",
+  "pt": "Sandbox, isolamento de segurança",
+  "en": "Sandboxing",
+  "nivel": 5
+ },
+ {
+  "n": 49,
+  "slug": "testes-de-regressao",
+  "pt": "Testes de regressão",
+  "en": "Regression testing",
+  "nivel": 5
+ },
+ {
+  "n": 50,
+  "slug": "humano-no-circuito",
+  "pt": "Autonomia supervisionada",
+  "en": "Human-in-the-loop",
+  "nivel": 5
+ }
+]

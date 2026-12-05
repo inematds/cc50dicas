@@ -1,0 +1,358 @@
+nivel: 2
+titulo: Communicate better
+titulo_en: Communicate better
+cor: "#38BDF8"
+ideia: With a clean setup, what you write makes the biggest difference. These are phrases and habits that change the result.
+tecnicas:
+
+- n: 11
+  slug: pergunte-como-funciona
+  en: Ask it how it works
+  pt: Ask Claude Code how it works
+  dificuldade: 1
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Claude Code knows its own documentation. When a feature seems confusing, ask it and have it set things up
+    for you.
+  problema: You read about hooks, MCP, or skills and don't know where to start.
+  como_funciona: >-
+    Claude Code has a built-in subagent, claude-code-guide, that answers questions about Claude
+    Code's own features by consulting the official documentation. It kicks in on its own when you ask "how do I do X in Claude Code?".
+  passos:
+    - Ask in plain language about the feature.
+    - Ask for an example applied to your project.
+    - Ask it to do the setup and explain each line.
+  codigo:
+    - rotulo: Pergunta
+      lang: text
+      texto: How do Claude Code hooks work? Read the official documentation, explain it to me in 5 lines, and set up one that runs lint after every edit in this project.
+  exemplo: Instead of reading the entire hooks reference, you ask and get the finished settings.json, with the explanation.
+  antes: Hours reading generic documentation.
+  depois: An explanation applied to your case and the setup done.
+  beneficios:
+    - Learning by doing, in your own project.
+    - The official documentation as the source, not the model's memory.
+  riscos:
+    - Always ask it to read the current documentation; features change with every version.
+  compat: Current Claude Code (built-in claude-code-guide subagent).
+  teste:
+    estado: usado
+    nota: The claude-code-guide subagent is listed among the built-in subagents and was available in this session.
+  refs:
+    - {t: "Create custom subagents — built-in subagents", u: "https://code.claude.com/docs/en/sub-agents"}
+    - {t: "Documentation index (llms.txt)", u: "https://code.claude.com/docs/llms.txt"}
+  short:
+    gancho: The best Claude Code teacher is Claude Code itself.
+    fala: >-
+      It has a built-in helper that consults the official documentation. So when you don't understand hooks, MCP, or skills,
+      just ask: how does it work, explain it in five lines, and set it up in my project. You learn by doing, with the official
+      source, not an outdated tutorial.
+
+- n: 12
+  slug: pergunte-ate-ter-certeza
+  en: Ask until 95% sure
+  pt: Ask until it's sure
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    End bigger requests by telling Claude to interview you before building. It finds the parts you haven't
+    decided yet.
+  problema: Claude quickly builds something that wasn't what you wanted, because the request had gaps.
+  como_funciona: >-
+    Anthropic's best practices suggest: when you don't yet know exactly what you want, ask Claude to interview
+    you until it can write the specification and save it to a file. Claude asks the questions with the
+    ask-the-user tool.
+  passos:
+    - Describe the idea as it stands.
+    - Ask for the interview and the specification file at the end.
+    - Answer; review SPEC.md; only then tell it to build, preferably in a clean session.
+  codigo:
+    - rotulo: Final de pedido
+      lang: text
+      texto: Ask me questions until you are 95% sure of what I want. Then write the specification in SPEC.md and wait for my OK.
+  exemplo: '"I want to rate-limit requests on the public API." Claude asks whether per user or per IP, the limit, what happens when it is exceeded, and who is exempt, and writes everything to SPEC.md.'
+  antes: Fast construction of the wrong thing.
+  depois: A clear specification before the first line of code.
+  beneficios:
+    - Less rework.
+    - Decisions recorded in a file.
+  riscos:
+    - On a trivial task it becomes bureaucracy; use it on bigger requests.
+  compat: Any version.
+  teste:
+    estado: documentado
+    nota: Pattern "Interview me until you could write the spec" in the best practices, checked on 05/12/2026.
+  refs:
+    - {t: "Best practices — let Claude interview you", u: "https://code.claude.com/docs/en/best-practices"}
+  short:
+    gancho: Claude quickly built exactly what you didn't want.
+    fala: >-
+      Blame the gaps in the request. End your bigger requests like this: ask me questions until you're ninety-five percent
+      sure of what I want, then write the specification in a file and wait for my OK. It finds what you hadn't
+      decided yet, before spending a single line of code.
+
+- n: 13
+  slug: tres-planos
+  en: Three plans
+  pt: Three different plans
+  dificuldade: 2
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Before executing, ask for three plans from different angles and ask which one is most likely to work and why.
+  problema: The first plan looks good only because it's the only one you've seen.
+  como_funciona: >-
+    In plan mode (Shift+Tab or /plan) Claude analyzes without editing. Asking for alternatives from different viewpoints
+    forces a comparison of risks, costs, and trade-offs instead of following the first path.
+  passos:
+    - Enter plan mode.
+    - Ask for three approaches from distinct angles (simplest, most robust, cheapest, for example).
+    - Ask for the comparison and the recommendation with a reason.
+    - Execute the chosen one.
+  codigo:
+    - rotulo: Entrar no modo plano já com a tarefa
+      lang: text
+      texto: /plan migrate login to OAuth
+    - rotulo: Pedido de alternativas
+      lang: text
+      texto: Propose 3 plans from different angles (the simplest, the most robust, and the one that changes the least code). Compare risks and effort and tell me which one is most likely to work and why.
+  exemplo: For a database migration, you get "migration in a single window", "parallel dual writes", and "table by table". The comparison shows the risk of each one.
+  antes: Following the first plan.
+  depois: A conscious choice among alternatives.
+  beneficios:
+    - Better decisions on big changes.
+    - Risks show up before the code.
+  riscos:
+    - Uses more tokens; save it for decisions that are expensive if they go wrong.
+  compat: Any version (plan mode is native).
+  teste:
+    estado: documentado
+    nota: Plan mode checked in permission-modes and commands (/plan), 05/12/2026.
+  refs:
+    - {t: "Plan mode", u: "https://code.claude.com/docs/en/permission-modes"}
+    - {t: "Common workflows", u: "https://code.claude.com/docs/en/common-workflows"}
+  short:
+    gancho: Claude's first plan looks great only because it's the only one you've seen.
+    fala: >-
+      Go into plan mode and ask for three plans from different angles: the simplest, the most robust, and the one that changes the least
+      code. Then ask which one is most likely to work and why. The risks show up before the code, and you
+      choose instead of just accepting.
+
+- n: 14
+  slug: seja-ambicioso
+  en: Be ambitious
+  pt: Be ambitious
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Claude tends to read the request conservatively and build the minimum that satisfies it. The phrase "be ambitious",
+    along with a description of what good looks like, unlocks the full version.
+  problema: You ask for "the settings page" and get a form with no empty states, no error states, and no saving.
+  como_funciona: >-
+    Anthropic's best practices say that "be ambitious" still helps: Claude can't see how much you expected, so it
+    delivers the smallest result that satisfies the request. Saying what good looks like (empty states, errors, save flow) defines the target.
+  passos:
+    - Say "be ambitious".
+    - List what a good result needs to have.
+    - Say how you will check it.
+  codigo:
+    - rotulo: Pedido
+      lang: text
+      texto: Create the settings page. Be ambitious, with empty and error states, validation, saving that works end to end, and clear messages. Test every state before saying you're done.
+  exemplo: The same request, with the list of what good looks like, comes out with loading, network error, invalid field, and save confirmation.
+  antes: The minimum that technically works.
+  depois: The full version you had imagined.
+  beneficios:
+    - Fewer rounds of "this is missing".
+    - More work delegated at once.
+  riscos:
+    - More scope = more time and tokens; don't use it on a one-off fix.
+  compat: Any version.
+  teste:
+    estado: documentado
+    nota: Phrase quoted in the official best practices, checked on 05/12/2026.
+  refs:
+    - {t: "Best practices — be ambitious", u: "https://code.claude.com/docs/en/best-practices"}
+  short:
+    gancho: Two words make Claude stop delivering the bare minimum.
+    fala: >-
+      Be ambitious. Anthropic itself says Claude reads your request conservatively and delivers the smallest result
+      that works. So ask for the page and write: be ambitious, with empty state, error, validation, and saving end to
+      end. It delivers the version you had in mind.
+
+- n: 15
+  slug: voce-e-o-dono
+  en: You are the owner
+  pt: You are the code owner
+  dificuldade: 2
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    One sentence from the official prompting guide makes the model take care of the code like an owner: merging duplicates and keeping
+    the design in order.
+  problema: Claude adds new code next to the old instead of reusing it, and the project keeps accumulating copies.
+  como_funciona: >-
+    According to the Fable 5.2 prompting guide, in Anthropic's tests on small tasks the model consolidated
+    duplicated code less than 10% of the time without the sentence and about 75% of the time with it. It also increases tokens and changes
+    you didn't ask for.
+  passos:
+    - Use the sentence on your own projects, when you want long-term quality.
+    - Leave it out when the code belongs to someone else or you want a minimal change.
+  codigo:
+    - rotulo: Frase (no prompt ou no CLAUDE.md do projeto)
+      lang: text
+      texto: You are the owner and long-term maintainer of this codebase, and its design is your decision.
+  exemplo: When fixing a bug in one of three nearly identical functions, Claude creates a single function and adjusts the three calls.
+  antes: Local patching, duplication growing.
+  depois: Consolidated code that is easier to maintain.
+  beneficios:
+    - Less duplication and technical debt.
+  riscos:
+    - Changes beyond the request. Even with "no extra refactoring" in the prompt, Anthropic measured consolidation in more than half of the runs.
+    - More tokens.
+  compat: Measured with Fable 5.2; worth testing on your model.
+  teste:
+    estado: documentado
+    nota: Numbers from the official Fable 5.2 prompting guide, checked on 05/12/2026. Not reproduced here.
+  refs:
+    - {t: "Prompting Claude Fable 5.2 — code ownership", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2"}
+  short:
+    gancho: One sentence made Claude clean up duplicated code 75% of the time, versus less than 10% without it.
+    fala: >-
+      The number comes from Anthropic's official guide. The sentence: you are the owner and long-term maintainer of this codebase, and its
+      design is your decision. It starts merging duplication instead of patching. But careful: it also touches what you
+      didn't ask for. For a small fix, leave it out.
+
+- n: 16
+  slug: por-que-nao-achou
+  en: Ask why it missed
+  pt: Ask why it didn't find it
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    When Claude gets something wrong that it should have gotten right, ask for the path it took and turn the answer into a rule.
+    The mistake happens only once.
+  problema: You point out where the information was and the following week Claude makes the same mistake.
+  como_funciona: >-
+    Claude can retrace its reasoning and say where it looked and why it didn't find it. The fix becomes one line in
+    CLAUDE.md or in the skill. Claude Code also has automatic memory, which keeps learnings across sessions (see /memory).
+  passos:
+    - Ask why it didn't find it without you pointing the way.
+    - Ask for the smallest rule that would have prevented the mistake.
+    - Save it in a "Learnings" section of CLAUDE.md, one line per lesson.
+  codigo:
+    - rotulo: Pergunta
+      lang: text
+      texto: Why didn't you find this without me telling you where to look? Retrace your path and propose the smallest rule for CLAUDE.md that would prevent this mistake.
+  exemplo: 'It looked for the logo in /assets, but the brand lives in ~/marca. It becomes the line: "Visual identity and logos: ~/marca/".'
+  antes: The same mistake every week.
+  depois: A map of where things live, growing with every mistake.
+  beneficios:
+    - Every mistake improves the system.
+  riscos:
+    - Too many rules bloat CLAUDE.md; review them in the audit (technique 29).
+  compat: Any version.
+  teste:
+    estado: documentado
+    nota: Practice; automatic memory and /memory checked in the documentation on 05/12/2026.
+  refs:
+    - {t: "How Claude remembers your project — auto memory", u: "https://code.claude.com/docs/en/memory"}
+  short:
+    gancho: Claude made the same mistake again on something you'd already shown it.
+    fala: >-
+      Right when the mistake happens, ask: why didn't you find this without me telling you where to look? It retraces the path and shows where
+      it got lost. Then ask for the smallest rule that would have prevented it and save it in CLAUDE.md, in a learnings section. The mistake happens
+      once and becomes a rule.
+
+- n: 17
+  slug: va-voce-fazer
+  en: No, you go do it
+  pt: No, you do it
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    When Claude hands you back a list of steps for you to carry out, tell it to carry them out itself. Often it
+    can.
+  problema: '"Now install the package, create the folder, and run the script." You become the assistant''s executor.'
+  como_funciona: >-
+    Claude Code runs commands, edits files, and uses tools within the session's permissions. What it can't do
+    (an interactive login, a click on your own site) you do with the ! prefix right in the session, and the output stays in the conversation.
+  passos:
+    - Reply "you do it".
+    - If it gets stuck on a permission, decide whether to allow it.
+    - For an interactive command of your own, use ! command in the session.
+  codigo:
+    - rotulo: Resposta
+      lang: text
+      texto: No, you do it. Run the steps, check the result, and only call me if you need something that only I can do.
+    - rotulo: Comando que só você pode rodar (na sessão)
+      lang: text
+      texto: '! gh auth login'
+  exemplo: It suggests "install ffmpeg and run the script". With "you do it", it installs, runs, reads the error, and fixes it.
+  antes: You copying commands from the chat to the terminal.
+  depois: You only decide; it executes.
+  beneficios:
+    - Less manual work and fewer copy errors.
+  riscos:
+    - Package installs and external actions need attention; the permission mode defines what it does on its own.
+  compat: Any version.
+  teste:
+    estado: usado
+    nota: Practice used in this production; ! prefix described in interactive mode.
+  refs:
+    - {t: "Interactive mode", u: "https://code.claude.com/docs/en/interactive-mode"}
+  short:
+    gancho: You've become Claude Code's intern.
+    fala: >-
+      It hands you a list: install this, create that, run the script. Just reply: no, you do it. Most of the time it
+      can, and it even checks the result. And when it's something only you can do, like a login, you run it with
+      an exclamation mark in front, right inside the session.
+
+- n: 18
+  slug: artifacts
+  en: Artifacts
+  pt: Shareable artifacts
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Instead of copying the result into a document or sending HTML by message, ask Claude Code to publish it as an
+    artifact: a live page on claude.ai that updates with each version.
+  problema: A report, dashboard, or presentation circulating in files, with a different version in everyone's hands.
+  como_funciona: >-
+    Artifacts turn the session's work into interactive pages on claude.ai. They start private; you can
+    share with the organization (Team and Enterprise) or publish to a public link. Each update changes the same link.
+  passos:
+    - Ask "publish as an artifact".
+    - Share the link.
+    - Ask for adjustments; the link stays the same.
+  codigo:
+    - rotulo: Pedido
+      lang: text
+      texto: Build a dashboard with the numbers from this spreadsheet and publish it as an artifact.
+    - rotulo: Ver seus artefatos
+      lang: text
+      texto: /artifacts
+  exemplo: A weekly sales dashboard. Every Monday you ask for the update and the team opens the same link.
+  antes: Files and versions scattered around.
+  depois: One always-up-to-date link.
+  beneficios:
+    - Faster collaboration and a single source.
+  riscos:
+    - Check who has access before putting sensitive data in.
+  compat: Pro, Max, Ultra, Team, and Enterprise plans, with a session logged in via /login.
+  teste:
+    estado: documentado
+    nota: Requirements checked on the artifacts page on 05/12/2026; feature available in this session.
+  refs:
+    - {t: "Share session output as artifacts", u: "https://code.claude.com/docs/en/artifacts"}
+  short:
+    gancho: Stop sending reports as attachments that go stale the next day.
+    fala: >-
+      Ask Claude Code to publish it as an artifact. It becomes a live page on claude.ai: dashboard, presentation, spreadsheet.
+      You send the link once, and every update changes the same page. It starts private, and you decide who sees it.

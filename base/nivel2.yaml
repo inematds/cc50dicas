@@ -220,7 +220,7 @@ tecnicas:
   refs:
     - {t: "Prompting Claude Fable 5.2 — code ownership", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2"}
   short:
-    gancho: Uma frase fez o Claude limpar código duplicado em 75% das vezes, contra menos de 10% sem ela.
+    gancho: Uma frase fez o Claude limpar código duplicado em setenta e cinco por cento das vezes, contra menos de dez por cento sem ela.
     fala: >-
       O número é do guia oficial da Anthropic. A frase: você é o dono e mantenedor de longo prazo desta base de código, e o
       desenho dela é decisão sua. Ele passa a juntar duplicação em vez de remendar. Mas cuidado: ele também mexe no que você

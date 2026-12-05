@@ -1,0 +1,531 @@
+nivel: 1
+titulo: Configura bien
+titulo_en: Set it up right
+cor: "#FACC15"
+ideia: Antes de pedir cualquier cosa, deja Claude Code ajustado para el modelo de hoy. Cada punto lleva pocos minutos.
+tecnicas:
+
+- n: 1
+  slug: auto-mode
+  en: Auto mode
+  pt: Modo automático
+  dificuldade: 1
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    En vez de hacer clic en "permitir" en cada comando, un clasificador revisa cada acción de Claude.
+    Lo que es seguro se ejecuta; lo que es irreversible, destructivo o está fuera de tu entorno se bloquea.
+  problema: >-
+    Pides una tarea larga, sales por un café y vuelves para encontrar a Claude detenido hace 20 minutos
+    esperando que apruebes un "ls". O, cansado de aprobar, activas el modo que lo libera todo y pierdes la red de protección.
+  como_funciona: >-
+    En el modo auto, cada llamada a una herramienta pasa por un clasificador antes de ejecutarse. Por defecto confía solo
+    en la carpeta de trabajo y en los remotes del repositorio actual. Lo que juzga riesgoso se bloquea y Claude
+    busca otro camino. A partir de la versión 2.1.283 el auto es el modo inicial de las sesiones interactivas en la terminal y en VS Code.
+  passos:
+    - En la sesión, presiona Shift+Tab hasta que el indicador muestre "auto".
+    - O abre directamente en ese modo con el comando de abajo.
+    - Si el clasificador bloquea cosas normales de tu trabajo (el bucket del equipo, el GitHub de la empresa), ejecuta /auto-mode-setup para que redacte las entradas de entorno en las que confías.
+  codigo:
+    - rotulo: Abrir directamente en modo auto
+      lang: bash
+      texto: claude --permission-mode auto
+    - rotulo: Enseñar qué es normal en tu entorno
+      lang: text
+      texto: /auto-mode-setup
+  exemplo: >-
+    Pide "ejecuta la suite de pruebas, corrige lo que falle y muéstrame el resumen". En el modo auto Claude lee, edita y ejecuta
+    las pruebas sin pedir permiso; si intenta algo como borrar una carpeta fuera del proyecto, el clasificador lo bloquea.
+  antes: Decenas de pedidos de aprobación por tarea, o todo liberado sin protección.
+  depois: El trabajo de rutina fluye solo y las acciones riesgosas siguen bloqueadas.
+  beneficios:
+    - Las tareas largas avanzan sin que estés frente a la pantalla.
+    - Mantiene una capa de protección, a diferencia de liberarlo todo.
+  riscos:
+    - El clasificador es un modelo y puede equivocarse. Las acciones que nunca deben ocurrir requieren una traba determinística (técnica 27 y 48).
+    - Por defecto puede hacer push al repositorio en el que trabajas. Para exigir confirmación en el push, usa una regla permissions.ask.
+  compat: Claude Code 2.1.228+ (2.1.233+ en Windows nativo). Requiere un modelo compatible; la organización puede desactivarlo.
+  teste:
+    estado: usado
+    nota: Esta producción entera corrió con modos de permiso de Claude Code 2.1.337; /auto-mode-setup figura en la referencia de comandos.
+  refs:
+    - {t: "Choose a permission mode", u: "https://code.claude.com/docs/en/permission-modes"}
+    - {t: "Configure auto mode", u: "https://code.claude.com/docs/en/auto-mode-config"}
+  short:
+    gancho: Sales por un café y Claude se queda parado esperando que apruebes un comando tonto.
+    fala: >-
+      Eso pasa porque estás en el modo manual. Presiona Shift Tab hasta que aparezca auto. En el modo auto, un
+      clasificador revisa cada acción antes de ejecutarla: lo que es seguro pasa, lo que es destructivo o sale de tu proyecto
+      se bloquea. Y si bloquea algo normal de tu trabajo, ejecuta barra auto mode setup y aprende tu entorno.
+
+- n: 2
+  slug: effort
+  en: Effort
+  pt: Esfuerzo de razonamiento
+  dificuldade: 1
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    El effort controla cuánto piensa el modelo en cada paso. Más esfuerzo no siempre es mejor: gasta más
+    tiempo y más uso, y en una tarea simple no mejora el resultado.
+  problema: >-
+    Dejas todo al máximo creyendo que queda mejor, y un correo simple tarda, consume tu cuota y a veces sale
+    peor, porque el modelo pensó de más.
+  como_funciona: >-
+    Los niveles son low, medium, high, xhigh y max (varía según el modelo). Fable 5.2, Opus 5.5, Sonnet 5.5 y Haiku 5.5
+    empiezan en medium. Según Anthropic, Opus 5.5 en medium iguala o supera a Opus 5 en high en código y
+    trabajo de conocimiento. La palabra ultrathink sube el esfuerzo solo para ese turno.
+  passos:
+    - Empieza en medium (el valor por defecto).
+    - Sube a high o xhigh solo en un problema difícil, una base de código grande o una decisión de arquitectura.
+    - Baja a low en tareas mecánicas y repetitivas.
+    - Mira el nivel actual con /effort status.
+  codigo:
+    - rotulo: Elegir el nivel en la sesión
+      lang: text
+      texto: /effort high
+    - rotulo: Ver el nivel en uso
+      lang: text
+      texto: /effort status
+    - rotulo: Fijarlo al abrir
+      lang: bash
+      texto: claude --effort low
+  exemplo: Renombrar 40 archivos siguiendo un patrón en low; investigar un bug intermitente de concurrencia en xhigh.
+  antes: Todo al máximo, lento y caro, o todo al mínimo y superficial.
+  depois: Esfuerzo adecuado a la tarea, con respuesta más rápida en lo simple y más profunda en lo difícil.
+  beneficios:
+    - Ahorra tiempo y uso del plan.
+    - Evita el "pensó de más" en tareas simples.
+  riscos:
+    - max es lento y usa muchos más tokens; Anthropic lo indica para problemas abiertos poco comunes.
+    - Una organización puede limitar el nivel máximo (maxEffortLevel).
+  compat: Modelos con soporte de effort (tabla en la página de configuración de modelo). Los niveles por encima del soportado caen al más alto disponible.
+  teste:
+    estado: documentado
+    nota: Comandos y valores por defecto verificados en la documentación el 05/12/2026; esta sesión corre con niveles de effort ajustados.
+  refs:
+    - {t: "Model configuration — Adjust effort level", u: "https://code.claude.com/docs/en/model-config#adjust-effort-level"}
+    - {t: "Prompting Claude Fable 5.2 — effort", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2"}
+  short:
+    gancho: Dejar Claude Code en el esfuerzo máximo puede empeorar la respuesta.
+    fala: >-
+      El effort controla cuánto piensa el modelo. Los modelos actuales ya empiezan en medium, y la propia Anthropic dice que
+      Opus 5.5 en medium iguala al modelo anterior en high. Entonces: correo, organizar archivos, documentos, se quedan en medium o
+      low. Un bug difícil o una decisión de arquitectura, ahí sí sube. Barra effort y el nivel. Ahorras tiempo y cuota.
+
+- n: 3
+  slug: clear-rewind
+  en: /clear and /rewind
+  pt: Limpiar y volver atrás en el contexto
+  dificuldade: 1
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Cuando ya corregiste a Claude dos veces y sigue equivocado, no corrijas una tercera. Limpia la conversación
+    con /clear o vuelve a un punto anterior con /rewind y reescribe el pedido con lo que aprendiste.
+  problema: >-
+    La conversación acumula intentos errados. El modelo relee esos errores en cada mensaje y tiende a repetirlos.
+  como_funciona: >-
+    /clear empieza de cero manteniendo la memoria del proyecto (CLAUDE.md). /rewind (o Esc dos veces con el campo vacío)
+    abre el menú de puntos de restauración: puedes volver el código, la conversación o ambos, o resumir un tramo.
+  passos:
+    - Después de dos correcciones sin éxito, detente.
+    - Anota lo que aprendiste (qué entendió mal).
+    - Ejecuta /clear y envía un pedido nuevo que ya incluya esa información, o /rewind al punto anterior al error.
+    - Si el error revela una regla que falta, grábala en el CLAUDE.md o en la skill (técnica 16).
+  codigo:
+    - rotulo: Empezar limpio, nombrando la sesión que dejas
+      lang: text
+      texto: /clear migracao-oauth
+    - rotulo: Volver a un punto anterior (o Esc Esc)
+      lang: text
+      texto: /rewind
+  exemplo: Claude insiste en usar una biblioteca que no quieres. En vez de "no, ya te lo dije", ejecuta /rewind hasta antes de la elección y haz el pedido indicando qué biblioteca usar y por qué.
+  antes: Cinco mensajes peleando con el mismo error.
+  depois: Un pedido limpio que ya nace con la corrección.
+  beneficios:
+    - Mejores respuestas con un contexto enfocado.
+    - Menos tokens gastados releyendo intentos fallidos.
+  riscos:
+    - /rewind solo restaura archivos editados por Claude, no efectos externos (un deploy, un correo enviado).
+    - Los puntos de restauración desaparecen con la limpieza automática (cerca de 30 días por defecto).
+  compat: Todas las versiones actuales de Claude Code.
+  teste:
+    estado: documentado
+    nota: La regla de las "dos correcciones" consta en las buenas prácticas de Anthropic; comportamiento de /rewind verificado en la página de checkpointing.
+  refs:
+    - {t: "Best practices — course-correct early", u: "https://code.claude.com/docs/en/best-practices"}
+    - {t: "Checkpointing", u: "https://code.claude.com/docs/en/checkpointing"}
+  short:
+    gancho: ¿Corregiste a Claude dos veces y sigue errando? Deja de corregir.
+    fala: >-
+      Cada intento errado queda en la conversación y el modelo lo relee en cada mensaje. La propia Anthropic recomienda: después
+      de dos correcciones que no funcionaron, barra clear y un pedido nuevo con lo que aprendiste. O presiona Esc dos
+      veces, que abre el rewind, y vuelves a antes del error, código y conversación.
+
+- n: 4
+  slug: auto-compact
+  en: Auto-compact window
+  pt: Ventana de compactación automática
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    La compactación resume la conversación cuando se llena. Tú eliges en qué tamaño ocurre. En los modelos actuales de
+    1 millón de tokens, el valor por defecto "auto" ya compacta cerca de 400 mil.
+  problema: >-
+    Las sesiones muy largas cargan intentos antiguos y se vuelven caras y confusas. Compactar demasiado pronto, por otro lado,
+    hace perder detalles que todavía querías.
+  como_funciona: >-
+    El valor auto lo ajusta Anthropic por modelo; en los modelos de 1M es 400 mil (compacta alrededor de 367 mil).
+    Solo si eliges 1M la compactación pasa a cerca de 967 mil. /autocompact define la ventana por modelo; la clave
+    autoCompactWindow vale para todos; /compact con instrucciones compacta al instante, indicando qué preservar.
+  passos:
+    - Revisa lo que está en uso con /autocompact (sin argumento).
+    - Para sesiones largas sin supervisión, mantén auto o elige un valor menor.
+    - Antes de un cambio de tema, ejecuta /compact indicando qué conservar.
+  codigo:
+    - rotulo: Definir la ventana del modelo actual
+      lang: text
+      texto: /autocompact 400k
+    - rotulo: Para todos los modelos (~/.claude/settings.json)
+      lang: json
+      texto: '{ "autoCompactWindow": 400000 }'
+    - rotulo: Compactar ahora, guiando el resumen
+      lang: text
+      texto: /compact mantén las decisiones de arquitectura y la lista de pendientes
+  exemplo: En una ejecución de horas con /goal, una ventana de 400 mil evita que el modelo cargue cientos de intentos antiguos.
+  atencao: Un consejo antiguo que aún circula dice que el valor por defecto es ~967 mil. Hoy eso solo vale si optas por 1M; el valor auto compacta cerca de 400 mil.
+  antes: Conversación arrastrando todo el historial hasta el límite.
+  depois: Sesiones largas más livianas, con resúmenes en el punto correcto.
+  beneficios:
+    - Menos tokens por pedido en sesiones largas.
+    - Menos "podredumbre de contexto" con intentos viejos.
+  riscos:
+    - Cada compactación pierde detalles. Guarda las decisiones importantes en un archivo (técnica 33).
+    - CLAUDE_CODE_AUTO_COMPACT_WINDOW sin sufijo se lee en tokens (200 = 200 tokens).
+  compat: Claude Code actual; los valores por defecto dependen del modelo.
+  teste:
+    estado: usado
+    nota: Esta máquina usa autoCompactWindow 400000 en las settings. Valores por defecto verificados en la documentación el 05/12/2026.
+  refs:
+    - {t: "Model configuration — auto-compact window", u: "https://code.claude.com/docs/en/model-config"}
+    - {t: "Commands — /autocompact", u: "https://code.claude.com/docs/en/commands"}
+  short:
+    gancho: Mucha gente todavía cree que Claude Code solo compacta cerca de 1 millón de tokens. Ya no es así.
+    fala: >-
+      En los modelos actuales el valor auto compacta cerca de 400 mil, justamente para que las sesiones largas gasten menos.
+      ¿Quieres controlarlo? Barra autocompact y el tamaño. Y antes de cambiar de tema, barra compact indicando qué mantener:
+      las decisiones y los pendientes. La sesión larga queda más liviana y más certera.
+
+- n: 5
+  slug: regras-com-motivo
+  en: Don'ts with reasons
+  pt: Prohibiciones con motivo
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Los modelos actuales toman el "nunca" al pie de la letra y aplican el énfasis en MAYÚSCULAS más de la cuenta. Escribe cada regla
+    con el motivo, o di qué hacer en su lugar.
+  problema: >-
+    "NUNCA borres archivos" hace que Claude se trabe incluso en la limpieza legítima de archivos temporales que él mismo creó.
+  como_funciona: >-
+    La guía de prompting de Fable 5.2 dice que el modelo trata una instrucción con "nunca" como absoluta y sugiere escribir
+    "pide aprobación antes de borrar archivos" en vez de "nunca borres archivos". Las buenas prácticas también piden
+    cambiar "CRITICAL: You MUST" por un lenguaje normal. Lo que no puede ocurrir de ninguna manera va en un permiso o un hook, no en el texto.
+  passos:
+    - Relee tus reglas buscando NUNCA, SIEMPRE, IMPORTANTE y signos de exclamación.
+    - Reescribe cada una con el motivo o con la alternativa.
+    - Lo que es una prohibición absoluta se convierte en una regla deny (técnica 27) o en un hook (técnica 40).
+  codigo:
+    - rotulo: Antes
+      lang: markdown
+      texto: "- IMPORTANTE!!! NUNCA borres archivos."
+    - rotulo: Después
+      lang: markdown
+      texto: "- Pide aprobación antes de borrar archivos fuera de /tmp: otras sesiones usan esta carpeta."
+  exemplo: En la prueba de esta producción, /doctor prompt-audit señaló exactamente una línea "IMPORTANTE!!! NUNCA, JAMÁS borres archivos" y sugirió cambiarla por una regla con motivo más una traba de permiso.
+  antes: Reglas gritadas, aplicadas fuera de contexto.
+  depois: Reglas con alcance y motivo; trabas reales en el lugar correcto.
+  beneficios:
+    - El modelo entiende cuándo se aplica la regla.
+    - Menos comportamiento trabado en tareas normales.
+  riscos:
+    - Una regla demasiado suavizada puede ser ignorada; si debe cumplirse al 100%, no es texto, es una traba.
+  compat: Vale para cualquier modelo reciente; la recomendación es explícita para Fable 5.2 y Opus 4.5+.
+  teste:
+    estado: testado
+    nota: Prueba el 05/12/2026 con /doctor prompt-audit sobre un CLAUDE.md con una regla gritada (evidencias/07-prompt-audit.txt).
+  refs:
+    - {t: "Prompting Claude Fable 5.2 — be explicit about exceptions", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2"}
+    - {t: "Prompting best practices — soften aggressive language", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"}
+    - {t: "Best practices — enforce rules that can't have exceptions", u: "https://code.claude.com/docs/en/best-practices"}
+  short:
+    gancho: Escribir NUNCA en mayúsculas en tu CLAUDE.md está perjudicando a Claude.
+    fala: >-
+      Anthropic advierte: los modelos nuevos tratan el nunca como absoluto y exageran con el énfasis. Entonces, en vez de nunca borres
+      archivos, escribe: pide aprobación antes de borrar, y el motivo. Y lo que no puede ocurrir de ninguna manera no se queda
+      en el texto: se convierte en una regla de permiso o un hook, que el modelo no tiene cómo desobedecer.
+
+- n: 6
+  slug: codigo-vence
+  en: The code wins
+  pt: Cuando haya divergencia, el código gana
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Las instrucciones envejecen y el código cambia. Dile a Claude qué hacer cuando los dos discrepen: seguir el código y
+    avisarte de la diferencia.
+  problema: >-
+    El CLAUDE.md dice que el proyecto usa una biblioteca que ya fue reemplazada. Claude percibe la contradicción, pero sigue el
+    archivo viejo y escribe código con el patrón antiguo.
+  como_funciona: >-
+    La documentación de memoria advierte que, cuando dos instrucciones se contradicen, Claude puede elegir una de forma
+    arbitraria. Una línea explícita de desempate elimina la ambigüedad, y el pedido de aviso te hace corregir la instrucción vieja.
+  passos:
+    - Agrega la línea de abajo a tu CLAUDE.md global (~/.claude/CLAUDE.md).
+    - Cuando Claude avise de una divergencia, corrige la instrucción de inmediato.
+    - Ejecuta /doctor prompt-audit de vez en cuando para encontrar el resto (técnica 7).
+  codigo:
+    - rotulo: Línea para el CLAUDE.md global
+      lang: markdown
+      texto: "- Cuando esta instrucción y el código existente discrepen, sigue el código y avísame de la diferencia para que yo actualice la instrucción."
+  exemplo: El CLAUDE.md habla de "npm test", pero el proyecto pasó a Python. Con la línea, Claude ejecuta pytest y escribe "el CLAUDE.md cita npm test, pero no hay package.json".
+  antes: Código nuevo con el patrón que el proyecto abandonó.
+  depois: Código con el patrón real, más un aviso para limpiar la instrucción.
+  beneficios:
+    - Evita el retrabajo causado por documentación vieja.
+    - Convierte cada divergencia en una corrección de la instrucción.
+  riscos:
+    - En un proyecto con código legado intencional ("no copies el patrón de src/legacy"), déjalo escrito; ahí la instrucción es la excepción.
+  compat: Cualquier versión; es una instrucción de texto.
+  teste:
+    estado: testado
+    nota: En la prueba del 05/12/2026 el prompt-audit señaló la línea "npm test" de un proyecto Python como desactualizada (evidencias/07-prompt-audit.txt).
+  refs:
+    - {t: "How Claude remembers your project — consistency", u: "https://code.claude.com/docs/en/memory"}
+  short:
+    gancho: Tu CLAUDE.md le está mintiendo a Claude, y él obedece.
+    fala: >-
+      El proyecto cambió y la instrucción quedó vieja. Cuando las dos pelean, Claude puede elegir cualquiera. Se resuelve con
+      una línea en tu CLAUDE.md global: cuando la instrucción y el código discrepen, sigue el código y avísame de la diferencia.
+      Él escribe con el patrón correcto y tú te enteras de qué actualizar.
+
+- n: 7
+  slug: prompt-audit
+  en: /doctor prompt-audit
+  pt: Auditoría de las instrucciones
+  dificuldade: 1
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Un comando que lee tu CLAUDE.md, skills, agentes y reglas y señala lo que fue escrito para modelos antiguos, lo que
+    cita archivos que no existen y lo que se contradice, con la corrección propuesta en diff.
+  problema: >-
+    Acumulaste meses de instrucciones. Algunas fueron escritas para modelos que necesitaban gritos; otras apuntan a
+    archivos borrados. Todo eso cuesta contexto y empeora el resultado.
+  como_funciona: >-
+    /doctor prompt-audit usa la skill integrada /claude-api. Por defecto cubre CLAUDE.md, CLAUDE.local.md, AGENTS.md y las
+    reglas, skills, comandos, subagentes y estilos en .claude/ y ~/.claude/. Genera un informe con propuestas; nada cambia
+    hasta que pidas aplicarlas. /doctor sin argumento hace el chequeo de instalación y configuración.
+  passos:
+    - Ejecuta el comando en la carpeta del proyecto.
+    - Lee la tabla de hallazgos y el diff propuesto.
+    - Pide aplicar solo lo que tenga sentido.
+  codigo:
+    - rotulo: Auditar todo
+      lang: text
+      texto: /doctor prompt-audit
+    - rotulo: Auditar un archivo o carpeta
+      lang: text
+      texto: /doctor prompt-audit .claude/skills/deploy
+  exemplo: >-
+    En un CLAUDE.md de prueba con 4 defectos plantados (regla gritada, comando npm en un proyecto Python, archivo inexistente y
+    pedido de "escribe todo el razonamiento"), la auditoría encontró los 4 y propuso un diff para cada uno.
+  antes: Instrucciones viejas pesando en cada sesión.
+  depois: Archivo ligero, actual y sin contradicciones.
+  beneficios:
+    - Menos contexto gastado, mejor obediencia.
+    - Encuentra referencias rotas que no verías.
+  riscos:
+    - No lee settings ni hooks; la auditoría de las trabas es otra.
+    - Desaparece si la skill /claude-api está desactivada (skillOverrides o disableBundledSkills).
+  compat: Claude Code 2.1.283 o superior.
+  teste:
+    estado: testado
+    nota: Ejecutado el 05/12/2026 con claude -p "/doctor prompt-audit CLAUDE.md" en Claude Code 2.1.337; 4 de 4 defectos encontrados (evidencias/07-prompt-audit.txt).
+  refs:
+    - {t: "Audit your instruction files", u: "https://code.claude.com/docs/en/memory#audit-your-instruction-files"}
+    - {t: "Skills — /doctor", u: "https://code.claude.com/docs/en/skills"}
+  short:
+    gancho: Planté 4 errores en un CLAUDE.md y un comando de Claude Code encontró los 4.
+    fala: >-
+      El comando es barra doctor prompt audit. Lee tus instrucciones, skills y agentes y señala lo que fue escrito para
+      un modelo antiguo, lo que cita archivos que no existen y lo que se contradice. Y entrega el diff de la corrección, sin cambiar
+      nada hasta que lo ordenes. Ejecútalo una vez al mes.
+
+- n: 8
+  slug: claude-md-enxuto
+  en: Lean CLAUDE.md
+  pt: CLAUDE.md ligero
+  dificuldade: 1
+  tipo: pratica
+  status: estavel
+  resumo: >-
+    El CLAUDE.md entra en cada sesión. Guarda en él solo lo que Claude no descubre leyendo el código: cómo probar, trampas,
+    decisiones que no están en el repositorio y lo que ya corregiste dos veces.
+  problema: >-
+    Un CLAUDE.md de 600 líneas describiendo carpetas y stack. Cada línea le quita un poco de atención en cada tarea, y la regla
+    que importa se pierde en el medio.
+  como_funciona: >-
+    Anthropic recomienda: comandos exactos de prueba, typecheck y lint; lugares donde el código engaña; decisiones fuera del
+    repositorio; lo que ya corregiste dos veces. La guía de memoria sugiere mantenerse por debajo de las 200 líneas.
+    Las preferencias personales van en CLAUDE.local.md; el conocimiento que se usa a veces va en una skill, que se carga bajo demanda.
+  passos:
+    - Genera una base con /init si no tienes una.
+    - Recorta lo que Claude aprende leyendo el código (estructura de carpetas, stack).
+    - Mantén comandos, trampas y decisiones.
+    - Verifica lo que se cargó con /context all.
+  codigo:
+    - rotulo: Un CLAUDE.md que pasa la prueba
+      lang: markdown
+      texto: |-
+        # Comandos
+        - Probar un archivo: pytest tests/test_api.py
+        - Lint: ruff check .
+
+        # Trampas
+        - src/legacy/ todavía funciona, pero no copies su patrón.
+        - Las pruebas de integración necesitan DATABASE_URL (ver .env.example).
+
+        # Dónde están las cosas
+        - Identidad visual: ~/marca/DESIGN.md
+  exemplo: Cambiar 5 párrafos sobre la arquitectura por una línea que apunte a docs/adr/ y dejar que Claude lea cuando lo necesite.
+  antes: Archivo enorme, regla importante ignorada.
+  depois: Archivo corto donde cada línea se usa.
+  beneficios:
+    - Menos contexto fijo por sesión.
+    - Las reglas importantes quedan visibles.
+  riscos:
+    - Recortar demasiado quita la trampa que solo tú conoces. Corta descripción, no advertencias.
+  compat: Cualquier versión.
+  teste:
+    estado: documentado
+    nota: Criterios verificados en "Keep CLAUDE.md short" en las buenas prácticas, 05/12/2026.
+  refs:
+    - {t: "Best practices — Keep CLAUDE.md short", u: "https://code.claude.com/docs/en/best-practices"}
+    - {t: "How Claude remembers your project", u: "https://code.claude.com/docs/en/memory"}
+  short:
+    gancho: Tu CLAUDE.md gigante está volviendo a Claude más tonto.
+    fala: >-
+      Entra en cada sesión, y cada línea compite por atención. Claude ya lee tu código: no necesita que describas carpetas
+      ni stack. Guarda solo lo que no descubre solo: cómo probar, dónde el código engaña, decisiones que no están en el
+      repositorio y lo que ya corregiste dos veces. Por debajo de 200 líneas.
+
+- n: 9
+  slug: dados-melhores
+  en: Better data
+  pt: Mejores datos, mejor resultado
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Claude es tan bueno como los datos a los que accede. En vez de dejarlo hurgar en la búsqueda web, conecta fuentes de datos
+    confiables por MCP: base de datos, CRM, hoja de cálculo, base de investigación.
+  problema: >-
+    Pides una lista de clientes potenciales y Claude pasa media hora en búsquedas web, y vuelve con datos superficiales y
+    desactualizados.
+  como_funciona: >-
+    Los conectores MCP le dan a Claude acceso directo a herramientas y bases de datos. El directorio de conectores de Anthropic
+    lista servidores revisados; cualquier servidor remoto se agrega con claude mcp add. Con la fuente correcta, Claude consulta,
+    cruza y enriquece datos en vez de adivinar.
+  passos:
+    - Haz una lista de dónde vienen los datos que más pides (CRM, base de datos, hoja de cálculo, API pública).
+    - Busca el conector en el directorio o con el proveedor de la herramienta.
+    - Agrégalo con claude mcp add y pruébalo con /mcp.
+    - Pide el trabajo citando la fuente ("usa el conector X para…").
+  codigo:
+    - rotulo: Agregar un servidor MCP remoto
+      lang: bash
+      texto: claude mcp add --transport http minha-base https://exemplo.com/mcp
+    - rotulo: Ver y reconectar servidores
+      lang: text
+      texto: /mcp
+  exemplo: Conectado a la base de datos de ventas (solo lectura), Claude lista los clientes sin compras hace 90 días y los cruza con la hoja de contactos.
+  antes: Búsqueda web lenta, datos superficiales.
+  depois: Consulta directa en la fuente, datos actuales y verificables.
+  beneficios:
+    - Resultados verificables.
+    - Menos tiempo y menos tokens en búsquedas.
+  riscos:
+    - Una fuente de pago puede cobrar por consulta; revisa el costo antes de un lote grande.
+    - Dale al conector el menor acceso posible (solo lectura cuando se pueda).
+    - Los datos personales requieren una base legal (LGPD) para su recolección y uso.
+  compat: Claude Code con MCP (todas las versiones actuales).
+  teste:
+    estado: usado
+    nota: Esta producción usó conectores MCP; comando de adición verificado en la documentación de MCP el 05/12/2026.
+  refs:
+    - {t: "Connect Claude Code to tools via MCP", u: "https://code.claude.com/docs/en/mcp"}
+  short:
+    gancho: Si Claude se la pasa buscando en Google por ti, está trabajando con datos malos.
+    fala: >-
+      La búsqueda web es lenta y vuelve superficial. La forma correcta es conectar la fuente de datos de verdad por MCP: tu base de datos, tu CRM,
+      tu hoja de cálculo. Un comando, claude mcp add, y Claude consulta directo, cruza y enriquece. Solo recuerda: acceso mínimo,
+      de preferencia solo lectura.
+
+- n: 10
+  slug: guarde-sessoes
+  en: Keep your sessions
+  pt: Guarda tus sesiones
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Claude Code borra el historial local de las sesiones después de 30 días. Aumenta ese plazo y usa el historial para
+    descubrir qué repites una y otra vez.
+  problema: >-
+    Explicas la misma regla cada semana y ni te das cuenta. Cuando quieres investigar, el historial del mes pasado ya fue borrado.
+  como_funciona: >-
+    La clave cleanupPeriodDays en settings.json define la retención (por defecto 30 días). Las transcripciones quedan en
+    ~/.claude/projects. El comando /insights genera un informe HTML de tus sesiones recientes: proyectos, uso, dónde
+    las cosas salen mal y recursos para probar.
+  passos:
+    - Aumenta la retención en settings.json.
+    - Una vez al mes, ejecuta /insights.
+    - Pídele a Claude que lea las últimas sesiones y liste lo que tuviste que explicar más de una vez.
+    - Convierte cada repetición en una regla o una skill.
+  codigo:
+    - rotulo: Retener 180 días (~/.claude/settings.json)
+      lang: json
+      texto: '{ "cleanupPeriodDays": 180 }'
+    - rotulo: Informe de las sesiones
+      lang: text
+      texto: /insights
+    - rotulo: Pedido de análisis
+      lang: text
+      texto: Lee mis sesiones de los últimos 30 días en ~/.claude/projects y enumera lo que expliqué más de una vez. Para cada elemento, propón una regla corta o una skill.
+  exemplo: El análisis muestra que pediste siete veces no sobrescribir el trabajo de otra sesión. Eso se convierte en una línea de regla.
+  antes: Repetición invisible, historial perdido.
+  depois: Patrones descubiertos y convertidos en reglas.
+  beneficios:
+    - Menos re-explicación.
+    - Base para mejorar skills e instrucciones.
+  riscos:
+    - Las transcripciones guardan todo, incluso secretos pegados. Protege la carpeta y no envíes el historial a terceros.
+    - Más días = más espacio en disco.
+  compat: Cualquier versión actual; /insights no existe en sesiones en la nube.
+  teste:
+    estado: usado
+    nota: Esta máquina indexa y busca el historial de sesiones; clave y comando verificados en la documentación el 05/12/2026.
+  refs:
+    - {t: "Manage sessions — retention", u: "https://code.claude.com/docs/en/sessions"}
+    - {t: "Commands — /insights", u: "https://code.claude.com/docs/en/commands"}
+  short:
+    gancho: Claude Code borra tus conversaciones después de 30 días, y ahí está el mapa de lo que repites todo el tiempo.
+    fala: >-
+      Cambia el cleanupPeriodDays en el settings a, no sé, 180. Una vez al mes ejecuta barra insights, o pídele a Claude que lea
+      tus sesiones y liste lo que explicaste más de una vez. Cada repetición se convierte en una regla o una skill. Dejas de
+      enseñar lo mismo cada semana.

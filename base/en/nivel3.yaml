@@ -1,0 +1,484 @@
+nivel: 3
+titulo: Manage it like an employee
+titulo_en: Manage it like an employee
+cor: "#A78BFA"
+ideia: Until now, Claude improves while you watch. This level is what lets you stop watching, by treating Claude as the newest member of the team.
+tecnicas:
+
+- n: 19
+  slug: briefing-funcionario
+  en: Brief it like a new hire
+  pt: Brief it like a new hire
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Give Claude what you would give someone on their first day: the intent, what a good result looks like, and examples, including the bad ones.
+  problema: You ask "write a post in my style" and get a generic text that doesn't sound like you.
+  como_funciona: >-
+    Anthropic's best practices start with "tell Claude what it can't see": the intent, the context, and the success criteria. Good and bad examples show the target better than adjectives.
+  passos:
+    - Write down why the task exists.
+    - Describe what a good result looks like.
+    - Gather examples that worked and ones that failed.
+    - Ask it to turn that into a reusable guide (skill).
+  codigo:
+    - rotulo: Pedido
+      lang: text
+      texto: In the examples/ folder are my 10 best posts and 5 that flopped. Compare the two groups, write a guide to my style in estilo.md, and use that guide from now on.
+  exemplo: With the good and bad posts, the guide captures sentence length, the kind of opening, and what to avoid.
+  antes: Generic text, several rounds of adjustments.
+  depois: A first draft close to your voice.
+  beneficios:
+    - Fewer rounds.
+    - A reusable guide.
+  riscos:
+    - Bad examples must be labeled as bad, otherwise they become the model.
+  compat: Any version.
+  teste:
+    estado: documentado
+    nota: Practice from the official best practices ("tell Claude what it can't see"), checked on 12/05/2026.
+  refs:
+    - {t: "Best practices", u: "https://code.claude.com/docs/en/best-practices"}
+    - {t: "Prompting best practices", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"}
+  short:
+    gancho: You treat Claude like a search engine, and it answers like one.
+    fala: >-
+      Treat it like an employee on their first day. Say why the task exists, what a good result looks like, and show examples, the ones that worked and the ones that failed. Want it to write like you? Give it your ten best posts and the ones that flopped, and ask it to build a guide to your style. That's when it clicks.
+
+- n: 20
+  slug: prove-o-trabalho
+  en: Make it prove it
+  pt: Make it prove its work
+  dificuldade: 1
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Don't accept "done" without proof. Tell Claude how you check the work and have it verify on its own and iterate before handing it to you.
+  problema: Claude says it's finished, you test it, and half of it doesn't work.
+  como_funciona: >-
+    The best practices say to give Claude a way to verify its own work: tests, commands, screenshots. The /verify command makes Claude build, run the app, and observe the result, catching what tests and typecheck miss. A Stop hook can require the check before it finishes (technique 40).
+  passos:
+    - Write down your criterion for "it's good".
+    - Give it the command or the way to check.
+    - Ask it to say done only with proof.
+    - At the end, run /verify.
+  codigo:
+    - rotulo: Pedido
+      lang: text
+      texto: Only say you're finished after running the tests, opening the page, and checking the 3 main flows. Show the test output and what you saw in each flow.
+    - rotulo: Rodar e observar o app
+      lang: text
+      texto: /verify
+  exemplo: Instead of "I fixed the form", it shows the passing test and the screenshot of the success message.
+  antes: A version 1 that you have to test and send back several times.
+  depois: A delivery that's already been checked.
+  beneficios:
+    - Less back and forth.
+    - Confidence in "done".
+  riscos:
+    - Weak verification gives false security; the criterion has to test what matters.
+  compat: /verify is a built-in skill in the current Claude Code.
+  teste:
+    estado: usado
+    nota: This manual was produced with proof at every step (the base validator, real tests in evidencias/).
+  refs:
+    - {t: "Best practices — give Claude a way to verify", u: "https://code.claude.com/docs/en/best-practices"}
+    - {t: "Skills — run and verify your app", u: "https://code.claude.com/docs/en/skills"}
+  short:
+    gancho: Claude said it was finished. You tested it and it doesn't work.
+    fala: >-
+      Don't accept done without proof. Say how you check: run the tests, open the page, test the three flows. And tell it to say done only by showing the output. At the end, slash verify, which runs the app for real and looks at the result. You get version ten, not version one.
+
+- n: 21
+  slug: de-olhos
+  en: Give it eyes
+  pt: Give it eyes
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Claude reads images. For what it can't see directly, like a video, give it a path: extracted frames, a transcript, a screenshot, or the browser.
+  problema: Claude adjusts the layout "blind" and you have to describe what's wrong on the screen.
+  como_funciona: >-
+    Claude Code accepts pasted images or paths and can control Chrome with the /chrome integration to navigate, click, and capture the screen. Video becomes frames (ffmpeg) and audio becomes a transcript, which it reads and compares.
+  passos:
+    - For a screen, ask for a screenshot before and after the change.
+    - For video, extract frames every few seconds and the transcript.
+    - Ask it to find what's off-standard and fix it.
+  codigo:
+    - rotulo: Quadros de um vídeo (1 a cada 5 s, em grade)
+      lang: bash
+      texto: ffmpeg -i video.mp4 -vf "fps=1/5,scale=480:-1,tile=4x3" grade-%02d.jpg
+    - rotulo: Conectar o navegador
+      lang: text
+      texto: /chrome
+  exemplo: After rendering a video, Claude looks at the grid of frames, finds a caption cut off at second 40, and fixes it.
+  antes: You describing the visual problem.
+  depois: It sees, compares, and fixes.
+  beneficios:
+    - A visual fix cycle without you.
+  riscos:
+    - Images consume context; prefer small grids.
+  compat: Image reading in all current versions; the Chrome integration requires the extension.
+  teste:
+    estado: usado
+    nota: The videos in this project were checked using grids of frames extracted with ffmpeg.
+  refs:
+    - {t: "Use Claude Code with Chrome", u: "https://code.claude.com/docs/en/chrome"}
+    - {t: "Common workflows — work with images", u: "https://code.claude.com/docs/en/common-workflows"}
+  short:
+    gancho: You keep describing to Claude what's wrong on the screen.
+    fala: >-
+      It can see images. So give it eyes: a screenshot before and after, the browser with slash chrome, and for video, a grid of frames with ffmpeg and the transcript. Then it finds the cut-off caption and the misplaced button on its own, and fixes them.
+
+- n: 22
+  slug: code-review
+  en: /code-review and a second opinion
+  pt: Independent code review
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Whoever wrote it doesn't review it. /code-review analyzes your changes looking for bugs, without the bias of the conversation where the code was born. For a second opinion, also use another model or another tool.
+  problema: The same conversation that wrote the code thinks it's correct.
+  como_funciona: >-
+    /code-review (alias /review) reviews the changes in your branch, a PR, or a path, with levels from low to max; --fix applies the corrections. /code-review ultra does a deep review with several agents in the cloud. A tool from another vendor tends to find different things, because it fails in a different way.
+  passos:
+    - Finish the change.
+    - Run /code-review at the appropriate level.
+    - For a critical change, also ask for a review in another tool or model.
+    - Apply what makes sense with --fix.
+  codigo:
+    - rotulo: Revisar o branch atual
+      lang: text
+      texto: /code-review high
+    - rotulo: Revisar e já corrigir
+      lang: text
+      texto: /code-review medium --fix
+    - rotulo: Revisão profunda na nuvem
+      lang: text
+      texto: /code-review ultra
+  exemplo: The review points out that a loop handles the empty list incorrectly, something the original conversation never questioned.
+  antes: The author approves their own code.
+  depois: A reviewer without the conversation's bias.
+  beneficios:
+    - Bugs caught before the merge.
+  riscos:
+    - ultra is more expensive and runs in the cloud.
+    - The reviewer also makes mistakes; findings need to be checked.
+  compat: /code-review in the current Claude Code; ultra requires access to cloud sessions. Third-party tools were not tested here.
+  teste:
+    estado: documentado
+    nota: Command and levels checked in commands and code-review-local, 12/05/2026.
+  refs:
+    - {t: "Review locally with /code-review", u: "https://code.claude.com/docs/en/code-review-local"}
+    - {t: "Find bugs with ultrareview", u: "https://code.claude.com/docs/en/ultrareview"}
+  short:
+    gancho: Whoever wrote the code should never be the one who reviews it.
+    fala: >-
+      It applies to people and to AI. The conversation that created the code thinks it's right. Run slash code review: it analyzes your changes looking for bugs, without the conversation's bias. With dash dash fix, it fixes them too. And for a critical change, ask for a second opinion from another model, which fails in a different way.
+
+- n: 23
+  slug: ship
+  en: /ship
+  pt: Delivery all the way to a ready pull request
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    /ship opens the pull request on GitHub, reviews the change, and keeps watch: it fixes failing checks, answers comments, and resolves conflicts. The merge is up to you.
+  problema: After "finishing", there's still the commit, push, PR, broken CI, and review comments to answer.
+  como_funciona: >-
+    /ship opens the PR if there isn't one, reviews with /code-review, and starts a watch: it handles failing checks, conflicts, and comments, pushing fixes. When it's ready, you do the merge. /steward does only the watch on a PR that's already open.
+  passos:
+    - Check with git status that only what should go is in the folder, and that there are no secrets in the files.
+    - Run /ship.
+    - Follow along; do the merge when it's ready.
+  codigo:
+    - rotulo: Abrir, revisar e vigiar o PR
+      lang: text
+      texto: /ship
+    - rotulo: Só vigiar um PR já aberto
+      lang: text
+      texto: /steward
+  exemplo: CI fails on a lint test; Claude fixes it, pushes, and replies to the reviewer's comment while you do something else.
+  antes: Hours of back and forth until the PR turns green.
+  depois: A PR ready for you to approve.
+  beneficios:
+    - Less manual work at the end of the task.
+  riscos:
+    - /ship may commit all uncommitted files; check before.
+    - Run the watch only where you trust whoever can push or merge, because those people may end up running programs on your machine with your credentials.
+  compat: Claude Code 2.1.330+, GitHub CLI 2.63+ logged in, git 2.38+. No watch on native Windows and in background sessions.
+  teste:
+    estado: documentado
+    nota: Requirements and behavior checked on the /ship page on 12/05/2026; not run in this project (it would require a real PR).
+  refs:
+    - {t: "Get a pull request ready with /ship and /steward", u: "https://code.claude.com/docs/en/ship-command"}
+  short:
+    gancho: Finishing the code is half the work. The other half is the pull request.
+    fala: >-
+      Commit, push, opening the PR, broken CI, reviewer comments. Slash ship does it: it opens the PR, reviews it, and keeps an eye out, fixing what fails and answering comments. The merge stays with you. First, check git status: it takes everything that hasn't been committed.
+
+- n: 24
+  slug: painel-revisao
+  en: A review panel
+  pt: Review panel
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Create subagents with different points of view (your ideal customer, a skeptic, a competitor, and someone who isn't your audience) and have each one critique the idea or the product.
+  problema: Everyone around you thinks like you, and the holes slip through.
+  como_funciona: >-
+    Subagents run with their own context and their own instructions, defined in .claude/agents/. Each one gets a persona and returns the critique; the main conversation pulls the conclusions together. The reviewer from outside the audience catches what the bubble can't see.
+  passos:
+    - Create one subagent per persona (or ask Claude to create them with /agents).
+    - Send the same material to all of them.
+    - Ask for a summary with the points where they agree and disagree.
+  codigo:
+    - rotulo: Subagente (.claude/agents/cetico.md)
+      lang: markdown
+      texto: |-
+        ---
+        name: cetico
+        description: Skeptical reviewer. Use to attack a proposal and list what could go wrong.
+        ---
+        You are a skeptical investor. List the 5 weakest points of the proposal, with the reason for each one.
+    - rotulo: Pedido
+      lang: text
+      texto: Send this landing page to the subagents cliente-ideal, cetico, concorrente, and fora-do-publico. Combine the critiques and say where they agree.
+  exemplo: The "outside the audience" reviewer says they don't understand the first sentence, a problem the other three didn't see.
+  antes: A single, biased opinion.
+  depois: Critiques from different angles before launching.
+  beneficios:
+    - Holes found early.
+  riscos:
+    - Personas are simulation, not research with real people.
+  compat: Subagents in all current versions.
+  teste:
+    estado: usado
+    nota: Independent review by a fresh agent was used in this project's guide.
+  refs:
+    - {t: "Create custom subagents", u: "https://code.claude.com/docs/en/sub-agents"}
+  short:
+    gancho: Everyone around you thinks the same as you. That's why the holes slip through.
+    fala: >-
+      Build a review panel with subagents: your ideal customer, a skeptic, a competitor, and someone who isn't your audience. Send the same proposal to all four and ask where they agree. The one from outside the audience saves you the most: they see what your bubble can't.
+
+- n: 25
+  slug: tente-invadir
+  en: Try to break in
+  pt: Try to break in (in your own environment)
+  dificuldade: 3
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Instead of asking whether the app is secure, ask Claude to try to break it, in your own test environment: different test users trying to access each other's data, with proof of each failure.
+  problema: '"Is it secure?" gets a "looks secure". The app built in a hurry has access flaws that nobody tested.'
+  como_funciona: >-
+    A controlled adversarial test: subagents logged in as user A, user B, and an administrator try forbidden actions, such as reading B's data while logged in as A. Each hole comes with proof (request and response). /security-review analyzes the branch changes looking for injection, authentication problems, and data exposure.
+  passos:
+    - Bring up the app in a test environment, with fake data.
+    - Create test users.
+    - Ask for the attacks with proof and then the fix.
+    - Run /security-review on the changes.
+  codigo:
+    - rotulo: Pedido (ambiente de teste seu)
+      lang: text
+      texto: In the local test environment, create three subagents logged in as usuario-a, usuario-b, and admin. Have them try to read and change data that doesn't belong to each of them. For each failure, show the request and the response as proof. Then fix all of them and repeat the test.
+    - rotulo: Revisão de segurança do branch
+      lang: text
+      texto: /security-review
+  exemplo: The test shows that changing the id in the URL lets user A see user B's order. The fix comes with the repeated test passing.
+  antes: Confidence without testing.
+  depois: Failures proven and fixed.
+  beneficios:
+    - Security verified, not assumed.
+  riscos:
+    - Only on systems that are yours or with written authorization, and never in production with real data.
+  compat: Subagents and /security-review in the current Claude Code (needs a remote origin).
+  teste:
+    estado: documentado
+    nota: The /security-review command was checked in the commands reference; adversarial test not run here because there was no target app.
+  refs:
+    - {t: "Commands — /security-review", u: "https://code.claude.com/docs/en/commands"}
+    - {t: "Security", u: "https://code.claude.com/docs/en/security"}
+  short:
+    gancho: Asking whether your app is secure is useless.
+    fala: >-
+      The answer will be looks secure. Tell Claude to try to break in, in your test environment: one agent logged in as user A trying to read user B's data, another as admin. Every hole with proof. Then it fixes them and repeats the attack. Only on your own system, never in production.
+
+- n: 26
+  slug: maquinas-de-estado
+  en: Implicit state machines
+  pt: Hidden app states
+  dificuldade: 3
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Every app has modes: loading, empty, error, mid-payment. Many bugs live in the states nobody planned. Ask Claude to find them and improve them.
+  problema: The user returns to the page in the middle of a payment and the cart disappears, because that path was never thought through.
+  como_funciona: >-
+    An implicit state machine is a set of variables and conditions that, together, define a mode without anyone having designed the transitions. Claude reads the code, lists the possible states and transitions, and points out the impossible or poorly handled ones.
+  passos:
+    - Ask for the map of the implicit states.
+    - Ask for a diagram of the transitions.
+    - Choose what to fix, with tests that prove the behavior.
+  codigo:
+    - rotulo: Pedido
+      lang: text
+      texto: Find all the implicit state machines in this app. For each one, list the states, the transitions, and the unhandled paths. Propose improvements for users, developers, and agents without breaking anything, with tests.
+  exemplo: The state "payment sent, no response from the bank" shows up, which used to freeze the screen. It becomes an explicit state with a message and a retry.
+  antes: Bugs on rare paths, hard to reproduce.
+  depois: Named, tested, predictable states.
+  beneficios:
+    - Fewer edge-case bugs.
+  riscos:
+    - Broad refactoring; do it on a branch with tests.
+  compat: Any version.
+  teste:
+    estado: documentado
+    nota: Prompting technique; no result number to cite.
+  refs:
+    - {t: "Common workflows", u: "https://code.claude.com/docs/en/common-workflows"}
+  short:
+    gancho: The bug you can't reproduce lives in a state nobody designed.
+    fala: >-
+      Loading, empty, error, mid-payment. Your app has modes nobody planned. Ask Claude: find all the implicit state machines, list states, transitions, and unhandled paths, and propose improvements with tests. That's how edge-case bugs show up before the user finds them.
+
+- n: 27
+  slug: regras-deny
+  en: Deny rules
+  pt: Deny rules
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    If an agent can touch something, assume that one day it will. What must never happen doesn't go in the prompt: it goes in a deny rule or in a credential that doesn't allow the action.
+  problema: The agent has access to the email tool and sends a message nobody asked for to an entire list.
+  como_funciona: >-
+    Permission rules in settings.json block tools or command patterns deterministically, without depending on the model. A tool name by itself removes the tool from the context. Credentials with limited scope (draft only, read only, archive instead of delete) complete the protection.
+  passos:
+    - List the irreversible actions in your environment.
+    - Block with deny; what needs you goes to ask.
+    - Swap broad credentials for minimum-scope credentials.
+    - Test by asking for the blocked action and check the message.
+  codigo:
+    - rotulo: .claude/settings.json
+      lang: json
+      texto: |-
+        {
+          "permissions": {
+            "deny": ["Bash(rm -rf *)", "Read(./.env)", "Bash(git push --force *)"],
+            "ask": ["Bash(git push *)"]
+          }
+        }
+  exemplo: 'In this production''s test, with deny on "Bash(git log *)", Claude answered "Permission to use Bash with command git log --oneline has been denied." and did not run the command.'
+  antes: A prohibition written in the prompt, followed "almost always".
+  depois: A block that doesn't depend on the model.
+  beneficios:
+    - Deterministic security.
+  riscos:
+    - A deny doesn't catch the same program called by another path or inside sh -c; combine it with a sandbox (technique 48).
+  compat: All current versions.
+  teste:
+    estado: testado
+    nota: Real test on 12/05/2026 with claude -p and --settings containing deny (evidencias/27-deny-rule.txt).
+  refs:
+    - {t: "Configure permissions", u: "https://code.claude.com/docs/en/permissions"}
+  short:
+    gancho: If the agent can do it, one day it will.
+    fala: >-
+      You wouldn't give the intern a credit card and say never use it. So what can't happen doesn't go in the prompt, it goes in a deny rule in settings. I tested it: I blocked a command, asked Claude to run it, and it got permission denied. That doesn't depend on the model obeying.
+
+- n: 28
+  slug: confira-skills
+  en: Vet your skills
+  pt: Vet skills before installing
+  dificuldade: 2
+  tipo: pratica
+  status: estavel
+  resumo: >-
+    A skill is a prompt, sometimes with scripts. Before installing one from the internet, ask Claude to read it and point out hidden instructions and external links. The best skills come from a task of yours that went well.
+  problema: You install a popular skill and it brings a hidden instruction that sends data out.
+  como_funciona: >-
+    Third-party content can contain prompt injection. The security documentation recommends caution with untrusted content. Reading the skill, the scripts, and the URLs before installing, and rewriting a clean version, eliminates the risk. /skill-doctor shows how much context each skill costs and how much it's used.
+  passos:
+    - Download the skill into an isolated folder, without installing it.
+    - Ask for the review below.
+    - Rewrite a version of your own with what's worth keeping.
+    - To create your own, do the task once and ask "turn this into a skill".
+  codigo:
+    - rotulo: Revisão antes de instalar
+      lang: text
+      texto: Read this skill and all of its scripts without running anything. Point out hidden instructions, commands that access the network, external URLs, and anything that reads credentials. Then write a clean version with only what's necessary.
+    - rotulo: Custo e uso das skills
+      lang: text
+      texto: /skill-doctor
+  exemplo: The review finds a curl to an unknown domain in a script. The clean version leaves it out.
+  antes: Install and trust.
+  depois: Read, clean, and only then use.
+  beneficios:
+    - Less injection risk.
+    - Lean skills that cost less context.
+  riscos:
+    - A model review doesn't replace human reading for a skill that touches credentials.
+  compat: Any version; /skill-doctor in 2.1.252+.
+  teste:
+    estado: documentado
+    nota: Security guidance and /skill-doctor checked on 12/05/2026.
+  refs:
+    - {t: "Security — prompt injection", u: "https://code.claude.com/docs/en/security"}
+    - {t: "Skills", u: "https://code.claude.com/docs/en/skills"}
+  short:
+    gancho: That famous skill you installed may have a hidden instruction.
+    fala: >-
+      A skill is a prompt, sometimes with a script attached. Before installing, ask Claude to read it without running anything and point out hidden instructions, network access, and external links. Then rewrite a clean version. And the best skill is your own: do the task once, it works, ask it to turn that into a skill.
+
+- n: 29
+  slug: auditoria-trimestral
+  en: Quarterly audit
+  pt: Quarterly audit
+  dificuldade: 2
+  tipo: pratica
+  status: estavel
+  resumo: >-
+    Models and Claude Code change fast. Every quarter, back up your configuration and do a full review: what is still needed, what weighs on the context, what has gone stale.
+  problema: Rules and skills from six months ago keep loading in every session, written for another model.
+  como_funciona: >-
+    Combine the native tools: /doctor (installation and configuration checkup), /doctor prompt-audit (instructions), /context (what takes up the context), /skill-doctor (rarely used skills), and /insights (session patterns). Ask for a single report on what to cut.
+  passos:
+    - Copy ~/.claude and the projects' .claude folders to a safe place.
+    - Run the checks.
+    - Ask for the report and apply the cuts.
+    - Schedule the next audit.
+  codigo:
+    - rotulo: Checagens
+      lang: text
+      texto: |-
+        /doctor
+        /doctor prompt-audit
+        /context all
+        /skill-doctor
+        /insights
+  exemplo: The audit finds 12 skills that weren't used in the quarter and a hook that duplicates a rule in settings.
+  antes: Configuration growing out of control.
+  depois: A lean, current configuration.
+  beneficios:
+    - Fewer tokens spent.
+    - More predictable behavior.
+  riscos:
+    - Cut with a backup; some rules exist for a rare reason.
+  compat: Current Claude Code commands.
+  teste:
+    estado: documentado
+    nota: Commands checked in the reference on 12/05/2026; /doctor prompt-audit tested (technique 7).
+  refs:
+    - {t: "Debug your configuration", u: "https://code.claude.com/docs/en/debug-your-config"}
+    - {t: "Commands", u: "https://code.claude.com/docs/en/commands"}
+  short:
+    gancho: Your Claude Code configuration was written for a model that doesn't even exist anymore.
+    fala: >-
+      Claude Code changes every week. So every three months: back up the dot claude folder and run an audit. Slash doctor, prompt audit, slash context, skill doctor, and insights. Ask for a single report on what to cut. Less weight in every session, more predictable behavior.

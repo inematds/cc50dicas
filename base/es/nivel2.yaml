@@ -1,0 +1,364 @@
+nivel: 2
+titulo: Comunícate mejor
+titulo_en: Communicate better
+cor: "#38BDF8"
+ideia: Con la configuración limpia, lo que escribes pasa a marcar la mayor diferencia. Son frases y hábitos que cambian el resultado.
+tecnicas:
+
+- n: 11
+  slug: pergunte-como-funciona
+  en: Ask it how it works
+  pt: Pregúntale a Claude Code cómo funciona
+  dificuldade: 1
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Claude Code conoce su propia documentación. Cuando una función te parezca confusa, pregúntale y pídele que la
+    configure por ti.
+  problema: Lees sobre hooks, MCP o skills y no sabes por dónde empezar.
+  como_funciona: >-
+    Claude Code tiene un subagente integrado, claude-code-guide, que responde preguntas sobre las funciones del propio
+    Claude Code consultando la documentación oficial. Entra solo cuando preguntas "¿cómo hago X en Claude Code?".
+  passos:
+    - Pregunta en lenguaje normal sobre la función.
+    - Pide un ejemplo aplicado a tu proyecto.
+    - Pídele que haga la configuración y explique cada línea.
+  codigo:
+    - rotulo: Pergunta
+      lang: text
+      texto: ¿Cómo funcionan los hooks de Claude Code? Lee la documentación oficial, explícamelo en 5 líneas y configura uno que ejecute el lint después de cada edición en este proyecto.
+  exemplo: En lugar de leer toda la referencia de hooks, lo pides y recibes el settings.json listo, con la explicación.
+  antes: Horas leyendo documentación genérica.
+  depois: Explicación aplicada a tu caso y la configuración hecha.
+  beneficios:
+    - Aprendizaje práctico, en tu proyecto.
+    - La documentación oficial como fuente, no la memoria del modelo.
+  riscos:
+    - Pídele siempre que lea la documentación actual; las funciones cambian con cada versión.
+  compat: Claude Code actual (subagente integrado claude-code-guide).
+  teste:
+    estado: usado
+    nota: El subagente claude-code-guide figura en la lista de subagentes integrados y estuvo disponible en esta sesión.
+  refs:
+    - {t: "Create custom subagents — built-in subagents", u: "https://code.claude.com/docs/en/sub-agents"}
+    - {t: "Documentation index (llms.txt)", u: "https://code.claude.com/docs/llms.txt"}
+  short:
+    gancho: El mejor profesor de Claude Code es el propio Claude Code.
+    fala: >-
+      Tiene un ayudante integrado que consulta la documentación oficial. Entonces, cuando no entiendas hooks, MCP o
+      skills, pregunta: cómo funciona, explícamelo en cinco líneas y configúralo en mi proyecto. Aprendes haciendo, con la
+      fuente oficial, y no con un tutorial viejo.
+
+- n: 12
+  slug: pergunte-ate-ter-certeza
+  en: Ask until 95% sure
+  pt: Pregunta hasta tener certeza
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Termina los pedidos más grandes diciéndole a Claude que te entreviste antes de construir. Encuentra las partes que
+    aún no has decidido.
+  problema: Claude construye rápido algo que no era lo que querías, porque el pedido tenía huecos.
+  como_funciona: >-
+    Las buenas prácticas de Anthropic sugieren: cuando aún no sabes exactamente qué quieres, pídele a Claude que te
+    entreviste hasta poder escribir la especificación y guardarla en un archivo. Claude hace las preguntas con la
+    herramienta de preguntas al usuario.
+  passos:
+    - Describe la idea como esté.
+    - Pide la entrevista y el archivo de especificación al final.
+    - Responde; revisa el SPEC.md; solo entonces manda construir, de preferencia en una sesión limpia.
+  codigo:
+    - rotulo: Final de pedido
+      lang: text
+      texto: Hazme preguntas hasta tener 95% de certeza de lo que quiero. Después escribe la especificación en SPEC.md y espera mi ok.
+  exemplo: '"Quiero limitar las solicitudes en la API pública." Claude pregunta si por usuario o por IP, cuál es el límite, qué pasa al excederlo y quién queda excluido, y registra todo en el SPEC.md.'
+  antes: Construcción rápida de lo equivocado.
+  depois: Especificación clara antes de la primera línea de código.
+  beneficios:
+    - Menos retrabajo.
+    - Decisiones registradas en un archivo.
+  riscos:
+    - En una tarea trivial se vuelve burocracia; úsalo en pedidos más grandes.
+  compat: Cualquier versión.
+  teste:
+    estado: documentado
+    nota: Patrón "Interview me until you could write the spec" en las buenas prácticas, verificado el 05/12/2026.
+  refs:
+    - {t: "Best practices — let Claude interview you", u: "https://code.claude.com/docs/en/best-practices"}
+  short:
+    gancho: Claude construyó rápido justo lo que no querías.
+    fala: >-
+      La culpa es de los huecos del pedido. Termina tus pedidos más grandes así: hazme preguntas hasta tener noventa y
+      cinco por ciento de certeza de lo que quiero, después escribe la especificación en un archivo y espera mi ok. Él
+      encuentra lo que aún no habías decidido, antes de gastar una línea de código.
+
+- n: 13
+  slug: tres-planos
+  en: Three plans
+  pt: Tres planes diferentes
+  dificuldade: 2
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Antes de ejecutar, pide tres planes desde ángulos diferentes y pregunta cuál tiene más probabilidad de funcionar y
+    por qué.
+  problema: El primer plan parece bueno solo porque es el único que viste.
+  como_funciona: >-
+    En el modo plan (Shift+Tab o /plan) Claude analiza sin editar. Pedir alternativas con puntos de vista diferentes
+    obliga a comparar riesgos, costos y trade-offs en lugar de seguir el primer camino.
+  passos:
+    - Entra al modo plan.
+    - Pide tres enfoques con ángulos distintos (más simple, más robusto, más barato, por ejemplo).
+    - Pide la comparación y la recomendación con motivo.
+    - Ejecuta el elegido.
+  codigo:
+    - rotulo: Entrar al modo plan ya con la tarea
+      lang: text
+      texto: /plan migrar el login a OAuth
+    - rotulo: Pedido de alternativas
+      lang: text
+      texto: Propón 3 planes con ángulos diferentes (el más simple, el más robusto y el que cambia menos código). Compara riesgos y esfuerzo y di cuál tiene más probabilidad de funcionar y por qué.
+  exemplo: Para una migración de base de datos, aparecen "migración en una sola ventana", "doble escritura en paralelo" y "por tabla". La comparación muestra el riesgo de cada uno.
+  antes: Seguir el primer plan.
+  depois: Elección consciente entre alternativas.
+  beneficios:
+    - Mejores decisiones en cambios grandes.
+    - Los riesgos aparecen antes del código.
+  riscos:
+    - Gasta más tokens; resérvalo para decisiones que cuestan caro si salen mal.
+  compat: Cualquier versión (el modo plan es nativo).
+  teste:
+    estado: documentado
+    nota: Modo plan verificado en permission-modes y commands (/plan), 05/12/2026.
+  refs:
+    - {t: "Plan mode", u: "https://code.claude.com/docs/en/permission-modes"}
+    - {t: "Common workflows", u: "https://code.claude.com/docs/en/common-workflows"}
+  short:
+    gancho: El primer plan de Claude parece genial solo porque es el único que viste.
+    fala: >-
+      Entra al modo plan y pide tres planes de ángulos diferentes: el más simple, el más robusto y el que cambia menos
+      código. Después pregunta cuál tiene más probabilidad de funcionar y por qué. Los riesgos aparecen antes del código,
+      y tú eliges en lugar de aceptar.
+
+- n: 14
+  slug: seja-ambicioso
+  en: Be ambitious
+  pt: Sé ambicioso
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Claude tiende a leer el pedido de forma conservadora y construir lo mínimo que cumple. La expresión "be ambitious",
+    junto con la descripción de lo que es bueno, libera la versión completa.
+  problema: Pides "la página de configuración" y recibes un formulario sin estados vacíos, de error ni guardado.
+  como_funciona: >-
+    Las buenas prácticas de Anthropic dicen que "be ambitious" todavía ayuda: Claude no ve cuánto esperabas, así que
+    entrega el resultado mínimo que satisface. Decir cómo es lo bueno (estados vacíos, errores, flujo de guardado) define
+    el objetivo.
+  passos:
+    - Di "sé ambicioso" (o "be ambitious").
+    - Enumera lo que el buen resultado necesita tener.
+    - Di cómo vas a verificarlo.
+  codigo:
+    - rotulo: Pedido
+      lang: text
+      texto: Crea la página de configuración. Sé ambicioso, con estados vacío y de error, validación, guardado funcionando de punta a punta y mensajes claros. Prueba cada estado antes de decir que terminaste.
+  exemplo: El mismo pedido, con la lista de lo que es bueno, sale con loading, error de red, campo inválido y confirmación de guardado.
+  antes: Lo mínimo que técnicamente funciona.
+  depois: La versión completa que imaginabas.
+  beneficios:
+    - Menos rondas de "faltó esto".
+    - Más trabajo delegado de una vez.
+  riscos:
+    - Más alcance = más tiempo y tokens; no lo uses en correcciones puntuales.
+  compat: Cualquier versión.
+  teste:
+    estado: documentado
+    nota: Frase citada en las buenas prácticas oficiales, verificada el 05/12/2026.
+  refs:
+    - {t: "Best practices — be ambitious", u: "https://code.claude.com/docs/en/best-practices"}
+  short:
+    gancho: Dos palabras hacen que Claude deje de entregar lo mínimo.
+    fala: >-
+      Sé ambicioso. La propia Anthropic dice que Claude lee tu pedido de forma conservadora y entrega el resultado mínimo
+      que funciona. Entonces pides la página y escribes: sé ambicioso, con estado vacío, error, validación y guardado de
+      punta a punta. Entrega la versión que tenías en la cabeza.
+
+- n: 15
+  slug: voce-e-o-dono
+  en: You are the owner
+  pt: Tú eres el dueño del código
+  dificuldade: 2
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Una frase de la guía oficial de prompting hace que el modelo cuide el código como dueño: unificar duplicaciones y
+    mantener el diseño en orden.
+  problema: Claude agrega código nuevo junto al antiguo en lugar de reutilizarlo, y el proyecto va acumulando copias.
+  como_funciona: >-
+    Según la guía de prompting de Fable 5.2, en las pruebas de Anthropic con tareas pequeñas el modelo consolidó código
+    duplicado en menos del 10% de los casos sin la frase y en cerca del 75% con ella. También aumenta los tokens y los
+    cambios que no pediste.
+  passos:
+    - Usa la frase en proyectos tuyos, cuando quieras calidad a largo plazo.
+    - Déjala fuera cuando el código es de otra persona o quieres un cambio mínimo.
+  codigo:
+    - rotulo: Frase (en el prompt o en el CLAUDE.md del proyecto)
+      lang: text
+      texto: Eres el dueño y mantenedor a largo plazo de esta base de código, y su diseño es decisión tuya.
+  exemplo: Al corregir un bug en una de tres funciones casi iguales, Claude crea una única función y ajusta las tres llamadas.
+  antes: Parche local, duplicación creciendo.
+  depois: Código consolidado y más fácil de mantener.
+  beneficios:
+    - Menos duplicación y deuda técnica.
+  riscos:
+    - Cambios más allá de lo pedido. Incluso con "sin refactorizaciones extra" en el prompt, Anthropic midió consolidación en más de la mitad de las ejecuciones.
+    - Más tokens.
+  compat: Medido con Fable 5.2; vale la pena probarlo en tu modelo.
+  teste:
+    estado: documentado
+    nota: Números de la guía oficial de prompting de Fable 5.2, verificados el 05/12/2026. No reproducidos aquí.
+  refs:
+    - {t: "Prompting Claude Fable 5.2 — code ownership", u: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2"}
+  short:
+    gancho: Una frase hizo que Claude limpiara código duplicado el 75% de las veces, contra menos del 10% sin ella.
+    fala: >-
+      El número es de la guía oficial de Anthropic. La frase: eres el dueño y mantenedor a largo plazo de esta base de
+      código, y su diseño es decisión tuya. Pasa a unificar la duplicación en vez de parchar. Pero cuidado: también toca
+      lo que no pediste. En una corrección pequeña, déjala fuera.
+
+- n: 16
+  slug: por-que-nao-achou
+  en: Ask why it missed
+  pt: Pregunta por qué no lo encontró
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Cuando Claude falla en algo que debería acertar, pregúntale qué camino siguió y convierte la respuesta en una regla.
+    El error ocurre una sola vez.
+  problema: Le señalas dónde estaba la información y a la semana siguiente Claude se equivoca igual.
+  como_funciona: >-
+    Claude puede rehacer el razonamiento y decir dónde buscó y por qué no lo encontró. La corrección se vuelve una línea
+    en el CLAUDE.md o en la skill. Claude Code también tiene memoria automática, que guarda aprendizajes entre sesiones
+    (mira /memory).
+  passos:
+    - Pregunta por qué no lo encontró sin que tú le indiques.
+    - Pide la regla más pequeña que habría evitado el error.
+    - Guárdala en una sección "Aprendizajes" del CLAUDE.md, una línea por lección.
+  codigo:
+    - rotulo: Pergunta
+      lang: text
+      texto: ¿Por qué no encontraste esto sin que yo te dijera dónde mirar? Rehaz el camino y propón la regla más pequeña para el CLAUDE.md que evitaría este error.
+  exemplo: 'Buscó el logo en /assets, pero la marca está en ~/marca. Se vuelve la línea: "Identidad visual y logos: ~/marca/".'
+  antes: El mismo error todas las semanas.
+  depois: Un mapa de dónde están las cosas, creciendo con cada error.
+  beneficios:
+    - Cada error mejora el sistema.
+  riscos:
+    - Demasiadas reglas inflan el CLAUDE.md; revísalas en la auditoría (técnica 29).
+  compat: Cualquier versión.
+  teste:
+    estado: documentado
+    nota: Práctica; memoria automática y /memory verificados en la documentación el 05/12/2026.
+  refs:
+    - {t: "How Claude remembers your project — auto memory", u: "https://code.claude.com/docs/en/memory"}
+  short:
+    gancho: Claude volvió a fallar en algo que ya le habías mostrado.
+    fala: >-
+      En el momento del error, pregunta: ¿por qué no encontraste esto sin que yo te dijera dónde mirar? Él rehace el
+      camino y muestra dónde se perdió. Entonces pide la regla más pequeña que lo habría evitado y guárdala en el
+      CLAUDE.md, en una sección de aprendizajes. El error ocurre una vez y se vuelve regla.
+
+- n: 17
+  slug: va-voce-fazer
+  en: No, you go do it
+  pt: No, hazlo tú
+  dificuldade: 1
+  tipo: prompt
+  status: estavel
+  resumo: >-
+    Cuando Claude te devuelva una lista de pasos para que los ejecutes tú, pídele que los ejecute él mismo. Muchas veces
+    puede.
+  problema: '"Ahora instala el paquete, crea la carpeta y ejecuta el script." Te conviertes en el ejecutor del asistente.'
+  como_funciona: >-
+    Claude Code ejecuta comandos, edita archivos y usa herramientas dentro de los permisos de la sesión. Lo que no puede
+    (un login interactivo, un clic en un sitio tuyo) lo haces tú con el prefijo ! en la propia sesión, y la salida queda
+    en la conversación.
+  passos:
+    - Responde "hazlo tú".
+    - Si se traba en un permiso, decide si lo autorizas.
+    - Para un comando interactivo tuyo, usa ! comando en la sesión.
+  codigo:
+    - rotulo: Resposta
+      lang: text
+      texto: No, hazlo tú. Ejecuta los pasos, verifica el resultado y llámame solo si necesitas algo que solo yo puedo hacer.
+    - rotulo: Comando que solo tú puedes ejecutar (en la sesión)
+      lang: text
+      texto: '! gh auth login'
+  exemplo: Él sugiere "instala ffmpeg y ejecuta el script". Con "hazlo tú", instala, ejecuta, lee el error y corrige.
+  antes: Tú copiando comandos del chat al terminal.
+  depois: Tú solo decides; él ejecuta.
+  beneficios:
+    - Menos trabajo manual y menos errores de copia.
+  riscos:
+    - La instalación de paquetes y las acciones externas requieren atención; el modo de permisos define qué hace solo.
+  compat: Cualquier versión.
+  teste:
+    estado: usado
+    nota: Práctica usada en esta producción; prefijo ! descrito en el modo interactivo.
+  refs:
+    - {t: "Interactive mode", u: "https://code.claude.com/docs/en/interactive-mode"}
+  short:
+    gancho: Te convertiste en el pasante de Claude Code.
+    fala: >-
+      Te pasa una lista: instala esto, crea aquello, ejecuta el script. Responde solo: no, hazlo tú. La mayoría de las
+      veces puede y además verifica el resultado. Y cuando sea algo que solo tú puedes hacer, como un login, lo ejecutas
+      con un signo de exclamación delante, dentro de la propia sesión.
+
+- n: 18
+  slug: artifacts
+  en: Artifacts
+  pt: Artefactos compartibles
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    En lugar de copiar el resultado a un documento o enviar HTML por mensaje, pídele a Claude Code que lo publique como
+    artefacto: una página viva en claude.ai que se actualiza con cada versión.
+  problema: Informe, panel o presentación circulando en archivos con versiones distintas en manos de cada persona.
+  como_funciona: >-
+    Los artefactos convierten el trabajo de la sesión en páginas interactivas en claude.ai. Empiezan privados; puedes
+    compartirlos con la organización (Team y Enterprise) o publicarlos en un enlace público. Cada actualización cambia el
+    mismo enlace.
+  passos:
+    - Pide "publica como artefacto".
+    - Comparte el enlace.
+    - Pide ajustes; el enlace sigue siendo el mismo.
+  codigo:
+    - rotulo: Pedido
+      lang: text
+      texto: Arma un panel con los números de esta hoja de cálculo y publícalo como artefacto.
+    - rotulo: Ver tus artefactos
+      lang: text
+      texto: /artifacts
+  exemplo: Un panel semanal de ventas. Cada lunes pides la actualización y el equipo abre el mismo enlace.
+  antes: Archivos y versiones dispersos.
+  depois: Un enlace siempre actualizado.
+  beneficios:
+    - Colaboración más rápida y una fuente única.
+  riscos:
+    - Verifica quién tiene acceso antes de poner datos sensibles.
+  compat: Planes Pro, Max, Ultra, Team y Enterprise, con sesión iniciada por /login.
+  teste:
+    estado: documentado
+    nota: Requisitos verificados en la página de artifacts el 05/12/2026; función disponible en esta sesión.
+  refs:
+    - {t: "Share session output as artifacts", u: "https://code.claude.com/docs/en/artifacts"}
+  short:
+    gancho: Deja de mandar informes adjuntos que quedan viejos al día siguiente.
+    fala: >-
+      Pídele a Claude Code que lo publique como artefacto. Se vuelve una página viva en claude.ai: panel, presentación,
+      hoja de cálculo. Mandas el enlace una vez, y cada actualización cambia la misma página. Empieza privado, y tú
+      decides quién lo ve.

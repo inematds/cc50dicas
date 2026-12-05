@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 · Entrega hasta el pull request listo — Claude Code | cc50dicas</title>
+<meta name="description" content="/ship abre el pull request en GitHub, revisa el cambio y se queda atento: corrige las verificaciones que fallan, responde comentarios y resuelve conflictos. El merge queda en tus manos.">
+<link rel="canonical" href="https://inematds.github.io/cc50dicas/guia/es/t/23-ship.html">
+<link rel="alternate" hreflang="pt" href="https://inematds.github.io/cc50dicas/guia/t/23-ship.html">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/cc50dicas/guia/en/t/23-ship.html">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/cc50dicas/guia/es/t/23-ship.html">
+<meta property="og:title" content="23 · Entrega hasta el pull request listo — Claude Code | cc50dicas">
+<meta property="og:description" content="/ship abre el pull request en GitHub, revisa el cambio y se queda atento: corrige las verificaciones que fallan, responde comentarios y resuelve conflictos. El merge queda en tus manos.">
+<meta property="og:image" content="https://inematds.github.io/cc50dicas/guia/assets/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c10;--bg2:#14141b;--card:#16161e;--line:#272730;--txt:#e9e9ee;--mut:#9a9aa6;--amb:#FACC15;--amb2:#fde68a;--sky:#38bdf8;--pro:#cbd5e1;color-scheme:dark}
+body.light{--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--line:#e1e3ea;--txt:#1a1a22;--mut:#5b5b68;--amb:#a16207;--amb2:#854d0e;--sky:#0369a1;--pro:#b45309;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+a{color:var(--amb);text-decoration:none}a:hover{text-decoration:underline}
+code,pre{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}.narrow{max-width:820px}
+.mut{color:var(--mut)}.amb{color:var(--amb)}
+.chip{display:inline-block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.82);border-bottom:1px solid var(--line)}
+body.light nav{background:rgba(246,247,249,.86)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+nav .sep{color:var(--mut);opacity:.45}
+nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
+nav .clubpro{display:inline-flex;align-items:center;gap:6px}
+nav .links{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:.92rem}
+nav .links a.sec{color:var(--mut)}nav .links a.sec:hover{color:var(--txt)}
+.lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
+.lang a{color:var(--mut);padding:.2em .45em;border-radius:6px}.lang a.on{color:var(--amb);background:rgba(250,204,21,.12)}
+.tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.05rem}
+.btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+body.light .btn{color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+@media(max-width:860px){nav .links a.sec{display:none}}
+@media(max-width:560px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap}nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between}nav .btn{padding:.45em .7em;font-size:.82rem}}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(250,204,21,.18),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 22px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;letter-spacing:-.025em}
+.hero p.lead{font-size:1.16rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:40ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+.hero figure img{width:100%;height:auto;display:block}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:44px 22px}}
+.resumo{padding:36px 0;border-bottom:1px solid var(--line)}
+.resumo p{font-size:1.1rem;line-height:1.7;max-width:76ch;margin:.55em 0 0}
+.resumo figure{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.resumo figure img{width:100%;display:block}
+section{padding:58px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+section .sub{color:var(--mut);margin:.6em 0 1.8em;max-width:66ch}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:980px){.g5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g2,.g3,.g5{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3{font-size:1.02rem;margin-bottom:.35em}.card p{color:var(--mut);font-size:.92rem;margin:0}
+a.card{color:var(--txt);display:block;transition:border-color .15s}a.card:hover{border-color:var(--amb);text-decoration:none}
+.nv{border-top:4px solid var(--c)}.nv .k{font-family:Sora;font-weight:800;color:var(--c);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.tc .top{display:flex;align-items:center;gap:10px;margin-bottom:.5em}
+.tc .nn{font-family:Sora;font-weight:800;font-size:1.05rem;color:#0c0c10;background:var(--c);border-radius:8px;min-width:38px;height:30px;display:inline-flex;align-items:center;justify-content:center}
+.tc .en{font-size:.78rem;color:var(--mut)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:.7em}
+.bd{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:.12em .6em;color:var(--mut);font-family:Sora}
+.bd.testado{color:#4ade80;border-color:rgba(74,222,128,.4)}.bd.usado{color:var(--sky);border-color:rgba(56,189,248,.4)}
+.bd.beta,.bd.previa,.bd.experimental{color:#fb923c;border-color:rgba(251,146,60,.45)}
+body.light .bd.testado{color:#15803d}body.light .bd.beta,body.light .bd.previa,body.light .bd.experimental{color:#c2410c}
+.busca{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.busca input{flex:1 1 280px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:.7em .9em;font-size:1rem}
+.busca button{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:.4em .9em;font-family:Sora;font-size:.82rem;cursor:pointer}
+.busca button.on{color:#0c0c10;background:var(--amb);border-color:var(--amb)}
+.vazio{display:none;color:var(--mut)}
+.video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.aviso{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut)}
+ul.lst{margin:.4em 0 0;padding-left:1.2em}ul.lst li{margin:.25em 0}
+footer{padding:42px 0;text-align:center;color:var(--mut);font-size:.9rem}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+/* capítulo */
+.cap-hero{padding:46px 0 28px;border-bottom:1px solid var(--line)}
+.cap-hero .crumb{font-size:.85rem;color:var(--mut)}.cap-hero .crumb a{color:var(--mut)}
+.cap-hero h1{font-size:clamp(1.9rem,4.6vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin:.25em 0 .15em}
+.cap-hero .en{color:var(--mut);font-family:Sora}
+.cap-hero .nn{display:inline-flex;font-family:Sora;font-weight:800;color:#0c0c10;background:var(--c);border-radius:10px;padding:.15em .55em;font-size:1rem}
+.bloco{padding:26px 0;border-bottom:1px solid var(--line)}
+.bloco h2,.bloco h3{font-size:1.25rem;margin-bottom:.6em;display:flex;gap:10px;align-items:baseline}
+.bloco h2 .i,.bloco h3 .i{font-size:.8rem;color:var(--c);font-family:Sora}
+.bloco p{margin:.35em 0}
+.resumo-cap{font-size:1.15rem;line-height:1.65}
+.callout{background:rgba(250,204,21,.08);border-left:4px solid var(--amb);border-radius:8px;padding:12px 16px;margin:10px 0}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.ad{grid-template-columns:1fr}}
+.ad .card h3{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.ad .card.dep{border-color:var(--c)}.ad .card.dep h3{color:var(--c)}
+.ad .card p{color:var(--txt);font-size:1rem}
+ol.passos{padding-left:1.3em}ol.passos li{margin:.35em 0}
+.cod{margin:14px 0}.cod .rot{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--mut);margin-bottom:6px;gap:10px}
+.cod button{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font-size:.78rem;cursor:pointer;font-family:Sora;flex:0 0 auto}
+.cod button:hover{border-color:var(--amb)}
+pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font-size:.86rem;line-height:1.55;color:#d6d6e0;margin:0;white-space:pre-wrap;word-break:break-word}
+body.light pre{background:#0e0e14;color:#d6d6e0}
+.pn{display:flex;justify-content:space-between;gap:12px;padding:28px 0;flex-wrap:wrap}
+.pn a{max-width:48%}
+.fim{padding:26px 0;color:var(--mut)}
+@page{margin:14mm 12mm}
+@media print{:root{color-scheme:light}html,body{background:#fff!important}.cap-hero .en,.mut,.bd{color:#555!important}nav,.cod button,.pn,.tgl,.busca{display:none!important}body{background:#fff;color:#111}.card,.callout{border-color:#ccc}pre{background:#f4f4f4;color:#111;border-color:#ccc}a{color:#111}.bloco{break-inside:avoid-page}.cap{break-before:page}}
+</style>
+
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="../../es/index.html">⚡ cc50dicas</a>
+  <span class="sep">|</span>
+  <span class="clubpro"><a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><span class="sep">-</span><a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a></span>
+  <div class="links">
+    <a class="sec" href="../index.html#niveis">Los 5 niveles</a>
+    <a class="sec" href="../index.html#indice">Todas las técnicas</a>
+    <span class="lang"><a href="../../t/23-ship.html">PT</a><a href="../../en/t/23-ship.html">EN</a><a class=on href="../../es/t/23-ship.html">ES</a></span>
+    <button class="tgl" id="themeToggle" aria-label="tema" title="tema">🌙</button>
+    <a class="btn" href="https://github.com/inematds/cc50dicas" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+<main style="--c:#A78BFA"><div class="wrap narrow">
+<div class="cap-hero"><div class="crumb"><a href="../index.html#indice">Todas las técnicas</a> · Nivel 3 — Gestiona como a un empleado</div>
+<h1><span class="nn">23</span> Entrega hasta el pull request listo</h1><div class="en">/ship</div><div class="badges"><span class="bd">intermedio</span><span class="bd">función nativa</span><span class="bd documentado">documentado</span></div></div>
+<div class="bloco"><h2><span class="i">02</span>Resumen rápido</h2><p class="resumo-cap">/ship abre el pull request en GitHub, revisa el cambio y se queda atento: corrige las verificaciones que fallan, responde comentarios y resuelve conflictos. El merge queda en tus manos.</p></div><div class="bloco"><h2><span class="i">03</span>Qué problema resuelve</h2><p>Después de &quot;terminar&quot;, todavía hay commit, push, PR, CI fallando y comentarios de revisión por responder.</p></div><div class="bloco"><h2><span class="i">04</span>Cómo funciona</h2><p>/ship abre el PR si no existe, revisa con /code-review e inicia una vigilancia: atiende verificaciones que fallan, conflictos y comentarios, empujando correcciones. Cuando está listo, tú haces el merge. /steward hace solo la vigilancia en un PR ya abierto.</p></div><div class="bloco"><h2><span class="i">05</span>Cómo usarla</h2><ol class="passos"><li>Verifica con git status que solo lo que debe ir está en la carpeta, y que no hay secretos en los archivos.</li><li>Ejecuta /ship.</li><li>Acompaña; haz el merge cuando esté listo.</li></ol><div class="cod"><div class="rot"><span>Abrir, revisar y vigilar el PR</span><button type="button" data-ok="copiado">copiar</button></div><pre><code>/ship</code></pre></div><div class="cod"><div class="rot"><span>Solo vigilar un PR ya abierto</span><button type="button" data-ok="copiado">copiar</button></div><pre><code>/steward</code></pre></div></div><div class="bloco"><h2><span class="i">06</span>Ejemplo práctico</h2><p>El CI falla en una prueba de lint; Claude corrige, hace push y responde al comentario del revisor mientras tú haces otra cosa.</p></div><div class="bloco"><h2><span class="i">07</span>Antes y después</h2><div class="ad"><div class="card"><h3>Antes</h3><p>Horas de ida y vuelta hasta que el PR queda verde.</p></div><div class="card dep"><h3>Después</h3><p>PR listo para que lo apruebes.</p></div></div></div><div class="bloco"><h2><span class="i">08</span>Beneficios</h2><ul class="lst"><li>Menos trabajo manual al final de la tarea.</li></ul></div><div class="bloco"><h2><span class="i">09</span>Riesgos y límites</h2><ul class="lst"><li>/ship puede hacer commit de todos los archivos sin commitear; verifica antes.</li><li>Ejecuta la vigilancia solo donde confíes en quienes pueden hacer push o merge, porque esas personas podrían terminar ejecutando programas en tu máquina con tus credenciales.</li></ul></div><div class="bloco"><h2><span class="i">10</span>Compatibilidad</h2><p>Claude Code 2.1.330+, GitHub CLI 2.63+ con sesión iniciada, git 2.38+. Sin vigilancia en Windows nativo ni en sesiones en segundo plano.</p><p class="mut">función nativa · estable</p></div><div class="bloco"><h2><span class="i">11</span>Resultado de la prueba</h2><p><span class="bd documentado">documentado</span> Requisitos y comportamiento verificados en la página de /ship el 05/12/2026; no se ejecutó en este proyecto (exigiría un PR real).</p></div><div class="bloco"><h2><span class="i">12</span>Referencias</h2><ul class="lst"><li><a href="https://code.claude.com/docs/en/ship-command" target="_blank" rel="noopener">Get a pull request ready with /ship and /steward</a></li></ul></div>
+<p class="fim">El manual es gratis en inema.club, directo en internet. ¿Cuál vas a aplicar primero? <a href="https://inema.club">inema.club</a> · Actualizado el 05/12/2026</p>
+<div class="pn">
+<a class="btn ghost" href="22-code-review.html">← 22 Revisión independiente de código</a>
+<a class="btn" href="24-painel-revisao.html">24 Panel de revisores →</a>
+</div></div></main>
+<footer><div class="wrap"><p>cc50dicas · <a href="https://github.com/inematds/cc50dicas">inematds/cc50dicas</a> · <a href="https://inema.club">INEMA.CLUB</a></p></div></footer>
+<script>(function(){var K='cc50dicas-theme',b=document.body,t=document.getElementById('themeToggle');if(!t)return;
+if(localStorage.getItem(K)==='light'){b.classList.add('light');t.textContent='☀️'}
+t.addEventListener('click',function(){var l=b.classList.toggle('light');t.textContent=l?'☀️':'🌙';localStorage.setItem(K,l?'light':'dark')})})();
+document.querySelectorAll('.cod button').forEach(function(b){b.addEventListener('click',function(){var p=b.closest('.cod').querySelector('pre');
+navigator.clipboard.writeText(p.innerText).then(function(){var o=b.textContent;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=o},1400)})})});</script></body></html>

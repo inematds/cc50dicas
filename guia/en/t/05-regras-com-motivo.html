@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · Prohibitions with reasons — Claude Code | cc50dicas</title>
+<meta name="description" content="Current models take &quot;never&quot; literally and apply ALL-CAPS emphasis too much. Write each rule with the reason, or say what to do instead.">
+<link rel="canonical" href="https://inematds.github.io/cc50dicas/guia/en/t/05-regras-com-motivo.html">
+<link rel="alternate" hreflang="pt" href="https://inematds.github.io/cc50dicas/guia/t/05-regras-com-motivo.html">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/cc50dicas/guia/en/t/05-regras-com-motivo.html">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/cc50dicas/guia/es/t/05-regras-com-motivo.html">
+<meta property="og:title" content="05 · Prohibitions with reasons — Claude Code | cc50dicas">
+<meta property="og:description" content="Current models take &quot;never&quot; literally and apply ALL-CAPS emphasis too much. Write each rule with the reason, or say what to do instead.">
+<meta property="og:image" content="https://inematds.github.io/cc50dicas/guia/assets/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c10;--bg2:#14141b;--card:#16161e;--line:#272730;--txt:#e9e9ee;--mut:#9a9aa6;--amb:#FACC15;--amb2:#fde68a;--sky:#38bdf8;--pro:#cbd5e1;color-scheme:dark}
+body.light{--bg:#f6f7f9;--bg2:#eceef2;--card:#fff;--line:#e1e3ea;--txt:#1a1a22;--mut:#5b5b68;--amb:#a16207;--amb2:#854d0e;--sky:#0369a1;--pro:#b45309;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+a{color:var(--amb);text-decoration:none}a:hover{text-decoration:underline}
+code,pre{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}.narrow{max-width:820px}
+.mut{color:var(--mut)}.amb{color:var(--amb)}
+.chip{display:inline-block;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.82);border-bottom:1px solid var(--line)}
+body.light nav{background:rgba(246,247,249,.86)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+nav .sep{color:var(--mut);opacity:.45}
+nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
+nav .clubpro{display:inline-flex;align-items:center;gap:6px}
+nav .links{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:.92rem}
+nav .links a.sec{color:var(--mut)}nav .links a.sec:hover{color:var(--txt)}
+.lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
+.lang a{color:var(--mut);padding:.2em .45em;border-radius:6px}.lang a.on{color:var(--amb);background:rgba(250,204,21,.12)}
+.tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.05rem}
+.btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+body.light .btn{color:#fff}
+.btn:hover{text-decoration:none;filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+@media(max-width:860px){nav .links a.sec{display:none}}
+@media(max-width:560px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap}nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between}nav .btn{padding:.45em .7em;font-size:.82rem}}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(250,204,21,.18),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:70px 22px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;letter-spacing:-.025em}
+.hero p.lead{font-size:1.16rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:40ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+.hero figure img{width:100%;height:auto;display:block}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:44px 22px}}
+.resumo{padding:36px 0;border-bottom:1px solid var(--line)}
+.resumo p{font-size:1.1rem;line-height:1.7;max-width:76ch;margin:.55em 0 0}
+.resumo figure{margin:22px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.resumo figure img{width:100%;display:block}
+section{padding:58px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+section .sub{color:var(--mut);margin:.6em 0 1.8em;max-width:66ch}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:980px){.g5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.g2,.g3,.g5{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3{font-size:1.02rem;margin-bottom:.35em}.card p{color:var(--mut);font-size:.92rem;margin:0}
+a.card{color:var(--txt);display:block;transition:border-color .15s}a.card:hover{border-color:var(--amb);text-decoration:none}
+.nv{border-top:4px solid var(--c)}.nv .k{font-family:Sora;font-weight:800;color:var(--c);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.tc .top{display:flex;align-items:center;gap:10px;margin-bottom:.5em}
+.tc .nn{font-family:Sora;font-weight:800;font-size:1.05rem;color:#0c0c10;background:var(--c);border-radius:8px;min-width:38px;height:30px;display:inline-flex;align-items:center;justify-content:center}
+.tc .en{font-size:.78rem;color:var(--mut)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:.7em}
+.bd{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:.12em .6em;color:var(--mut);font-family:Sora}
+.bd.testado{color:#4ade80;border-color:rgba(74,222,128,.4)}.bd.usado{color:var(--sky);border-color:rgba(56,189,248,.4)}
+.bd.beta,.bd.previa,.bd.experimental{color:#fb923c;border-color:rgba(251,146,60,.45)}
+body.light .bd.testado{color:#15803d}body.light .bd.beta,body.light .bd.previa,body.light .bd.experimental{color:#c2410c}
+.busca{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.busca input{flex:1 1 280px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:.7em .9em;font-size:1rem}
+.busca button{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:.4em .9em;font-family:Sora;font-size:.82rem;cursor:pointer}
+.busca button.on{color:#0c0c10;background:var(--amb);border-color:var(--amb)}
+.vazio{display:none;color:var(--mut)}
+.video{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.aviso{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--mut)}
+ul.lst{margin:.4em 0 0;padding-left:1.2em}ul.lst li{margin:.25em 0}
+footer{padding:42px 0;text-align:center;color:var(--mut);font-size:.9rem}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+/* capítulo */
+.cap-hero{padding:46px 0 28px;border-bottom:1px solid var(--line)}
+.cap-hero .crumb{font-size:.85rem;color:var(--mut)}.cap-hero .crumb a{color:var(--mut)}
+.cap-hero h1{font-size:clamp(1.9rem,4.6vw,2.8rem);font-weight:800;letter-spacing:-.02em;margin:.25em 0 .15em}
+.cap-hero .en{color:var(--mut);font-family:Sora}
+.cap-hero .nn{display:inline-flex;font-family:Sora;font-weight:800;color:#0c0c10;background:var(--c);border-radius:10px;padding:.15em .55em;font-size:1rem}
+.bloco{padding:26px 0;border-bottom:1px solid var(--line)}
+.bloco h2,.bloco h3{font-size:1.25rem;margin-bottom:.6em;display:flex;gap:10px;align-items:baseline}
+.bloco h2 .i,.bloco h3 .i{font-size:.8rem;color:var(--c);font-family:Sora}
+.bloco p{margin:.35em 0}
+.resumo-cap{font-size:1.15rem;line-height:1.65}
+.callout{background:rgba(250,204,21,.08);border-left:4px solid var(--amb);border-radius:8px;padding:12px 16px;margin:10px 0}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.ad{grid-template-columns:1fr}}
+.ad .card h3{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.ad .card.dep{border-color:var(--c)}.ad .card.dep h3{color:var(--c)}
+.ad .card p{color:var(--txt);font-size:1rem}
+ol.passos{padding-left:1.3em}ol.passos li{margin:.35em 0}
+.cod{margin:14px 0}.cod .rot{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--mut);margin-bottom:6px;gap:10px}
+.cod button{background:var(--bg2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font-size:.78rem;cursor:pointer;font-family:Sora;flex:0 0 auto}
+.cod button:hover{border-color:var(--amb)}
+pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow:auto;font-size:.86rem;line-height:1.55;color:#d6d6e0;margin:0;white-space:pre-wrap;word-break:break-word}
+body.light pre{background:#0e0e14;color:#d6d6e0}
+.pn{display:flex;justify-content:space-between;gap:12px;padding:28px 0;flex-wrap:wrap}
+.pn a{max-width:48%}
+.fim{padding:26px 0;color:var(--mut)}
+@page{margin:14mm 12mm}
+@media print{:root{color-scheme:light}html,body{background:#fff!important}.cap-hero .en,.mut,.bd{color:#555!important}nav,.cod button,.pn,.tgl,.busca{display:none!important}body{background:#fff;color:#111}.card,.callout{border-color:#ccc}pre{background:#f4f4f4;color:#111;border-color:#ccc}a{color:#111}.bloco{break-inside:avoid-page}.cap{break-before:page}}
+</style>
+
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="../../en/index.html">⚡ cc50dicas</a>
+  <span class="sep">|</span>
+  <span class="clubpro"><a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><span class="sep">-</span><a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a></span>
+  <div class="links">
+    <a class="sec" href="../index.html#niveis">The 5 levels</a>
+    <a class="sec" href="../index.html#indice">All techniques</a>
+    <span class="lang"><a href="../../t/05-regras-com-motivo.html">PT</a><a class=on href="../../en/t/05-regras-com-motivo.html">EN</a><a href="../../es/t/05-regras-com-motivo.html">ES</a></span>
+    <button class="tgl" id="themeToggle" aria-label="tema" title="tema">🌙</button>
+    <a class="btn" href="https://github.com/inematds/cc50dicas" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+<main style="--c:#FACC15"><div class="wrap narrow">
+<div class="cap-hero"><div class="crumb"><a href="../index.html#indice">All techniques</a> · Level 1 — Set it up right</div>
+<h1><span class="nn">05</span> Prohibitions with reasons</h1><div class="en">Don&#x27;ts with reasons</div><div class="badges"><span class="bd">basic</span><span class="bd">prompting technique</span><span class="bd testado">tested</span></div></div>
+<div class="bloco"><h2><span class="i">02</span>Quick summary</h2><p class="resumo-cap">Current models take &quot;never&quot; literally and apply ALL-CAPS emphasis too much. Write each rule with the reason, or say what to do instead.</p></div><div class="bloco"><h2><span class="i">03</span>What problem it solves</h2><p>&quot;NEVER delete files&quot; makes Claude freeze even on legitimate cleanup of temp files it created itself.</p></div><div class="bloco"><h2><span class="i">04</span>How it works</h2><p>The Fable 5.2 prompting guide says the model treats an instruction with &quot;never&quot; as absolute and suggests writing &quot;ask for approval before deleting files&quot; instead of &quot;never delete files&quot;. The best practices also ask you to replace &quot;CRITICAL: You MUST&quot; with normal language. What can&#x27;t happen under any circumstances goes into permissions or a hook, not the text.</p></div><div class="bloco"><h2><span class="i">05</span>How to use it</h2><ol class="passos"><li>Reread your rules looking for NEVER, ALWAYS, IMPORTANT and exclamation marks.</li><li>Rewrite each one with the reason or the alternative.</li><li>Whatever is an absolute prohibition becomes a deny rule (technique 27) or a hook (technique 40).</li></ol><div class="cod"><div class="rot"><span>Before</span><button type="button" data-ok="copied">copy</button></div><pre><code>- IMPORTANT!!! NEVER delete files.</code></pre></div><div class="cod"><div class="rot"><span>After</span><button type="button" data-ok="copied">copy</button></div><pre><code>- Ask for approval before deleting files outside /tmp: other sessions use this folder.</code></pre></div></div><div class="bloco"><h2><span class="i">06</span>Practical example</h2><p>In this production&#x27;s test, /doctor prompt-audit flagged exactly one line &quot;IMPORTANT!!! NEVER, EVER delete files&quot; and suggested replacing it with a rule with a reason plus a permission lock.</p></div><div class="bloco"><h2><span class="i">07</span>Before and after</h2><div class="ad"><div class="card"><h3>Before</h3><p>Shouted rules, applied out of context.</p></div><div class="card dep"><h3>After</h3><p>Rules with scope and reason; real locks in the right place.</p></div></div></div><div class="bloco"><h2><span class="i">08</span>Benefits</h2><ul class="lst"><li>The model understands when the rule applies.</li><li>Less frozen behavior on normal tasks.</li></ul></div><div class="bloco"><h2><span class="i">09</span>Risks and limits</h2><ul class="lst"><li>A rule softened too much can be ignored; if it must hold 100%, it isn&#x27;t text, it&#x27;s a lock.</li></ul></div><div class="bloco"><h2><span class="i">10</span>Compatibility</h2><p>Applies to any recent model; the recommendation is explicit for Fable 5.2 and Opus 4.5+.</p><p class="mut">prompting technique · stable</p></div><div class="bloco"><h2><span class="i">11</span>Test result</h2><p><span class="bd testado">tested</span> Test on Dec 5, 2026 with /doctor prompt-audit on a CLAUDE.md with a shouted rule (evidencias/07-prompt-audit.txt).</p><p><a href="https://github.com/inematds/cc50dicas/blob/main/evidencias/07-prompt-audit.txt" target="_blank" rel="noopener">See the evidence: 07-prompt-audit.txt</a></p></div><div class="bloco"><h2><span class="i">12</span>References</h2><ul class="lst"><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2" target="_blank" rel="noopener">Prompting Claude Fable 5.2 — be explicit about exceptions</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Prompting best practices — soften aggressive language</a></li><li><a href="https://code.claude.com/docs/en/best-practices" target="_blank" rel="noopener">Best practices — enforce rules that can&#x27;t have exceptions</a></li></ul></div>
+<p class="fim">The manual is free at inema.club, right on the web. Which one will you apply first? <a href="https://inema.club">inema.club</a> · Updated on 05/12/2026</p>
+<div class="pn">
+<a class="btn ghost" href="04-auto-compact.html">← 04 Auto-compact window</a>
+<a class="btn" href="06-codigo-vence.html">06 When they diverge, the code wins →</a>
+</div></div></main>
+<footer><div class="wrap"><p>cc50dicas · <a href="https://github.com/inematds/cc50dicas">inematds/cc50dicas</a> · <a href="https://inema.club">INEMA.CLUB</a></p></div></footer>
+<script>(function(){var K='cc50dicas-theme',b=document.body,t=document.getElementById('themeToggle');if(!t)return;
+if(localStorage.getItem(K)==='light'){b.classList.add('light');t.textContent='☀️'}
+t.addEventListener('click',function(){var l=b.classList.toggle('light');t.textContent=l?'☀️':'🌙';localStorage.setItem(K,l?'light':'dark')})})();
+document.querySelectorAll('.cod button').forEach(function(b){b.addEventListener('click',function(){var p=b.closest('.cod').querySelector('pre');
+navigator.clipboard.writeText(p.innerText).then(function(){var o=b.textContent;b.textContent=b.dataset.ok;setTimeout(function(){b.textContent=o},1400)})})});</script></body></html>

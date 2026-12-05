@@ -1,0 +1,565 @@
+nivel: 5
+titulo: Engineering and automation
+titulo_en: Engineering and automation
+cor: "#FB7185"
+ideia: Practices for putting Claude Code inside real systems, with rules that don't depend on the model, plus integration, isolation, measurement and supervision. Much of this also applies to other coding agents.
+tecnicas:
+
+- n: 40
+  slug: hooks
+  en: Hooks
+  pt: Hooks, deterministic automation
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Hooks automatically run your own commands at points in the Claude Code lifecycle: before a tool, after an edit, when
+    it finishes. They are rules that happen always, not "almost always".
+  problema: You wrote "always run the formatter" in CLAUDE.md and sometimes it forgets.
+  como_funciona: >-
+    Events like PreToolUse, PostToolUse, Stop and SessionStart trigger commands configured in settings.json. A
+    PreToolUse that exits with code 2 blocks the action and returns the reason to Claude. The best practices sum it up: if
+    you keep reinforcing a line in CLAUDE.md and it still fails, it's a hook.
+  passos:
+    - Pick the rule that must always hold.
+    - Pick the event (before the action to block, after to format or check).
+    - Configure it in .claude/settings.json and test it.
+    - See the active hooks with /hooks.
+  codigo:
+    - rotulo: .claude/settings.json
+      lang: json
+      texto: |-
+        {
+          "hooks": {
+            "PreToolUse": [
+              { "matcher": "Write|Edit",
+                "hooks": [{ "type": "command", "command": ".claude/hooks/bloqueia-env.sh" }] }
+            ]
+          }
+        }
+    - rotulo: .claude/hooks/bloqueia-env.sh
+      lang: bash
+      texto: |-
+        #!/bin/bash
+        f=$(jq -r '.tool_input.file_path // ""')
+        case "$f" in *.env) echo "Arquivo .env é protegido" >&2; exit 2;; esac
+        exit 0
+  exemplo: 'In this production''s test, Claude tried to create config.env and received "PreToolUse:Write hook error: … Bloqueado pelo hook: arquivo .env é protegido"; the file was not created.'
+  antes: A rule that depends on the model's memory.
+  depois: A rule executed by the system, every time.
+  beneficios:
+    - Deterministic guarantee.
+    - Automatic formatting, linting and checks.
+  riscos:
+    - A hook runs with your permissions; treat it as code and review third-party hooks.
+    - A slow hook delays every action.
+  compat: All current versions.
+  teste:
+    estado: testado
+    nota: Real test on 05/12/2026 with claude -p and a PreToolUse hook (evidencias/40-hook.txt).
+  refs:
+    - {t: "Automate actions with hooks", u: "https://code.claude.com/docs/en/hooks-guide"}
+    - {t: "Hooks reference", u: "https://code.claude.com/docs/en/hooks"}
+  short:
+    gancho: Writing "always" in CLAUDE.md guarantees nothing. A hook does.
+    fala: >-
+      A hook is a command of yours that Claude Code runs on its own, before or after each action. I tested one that blocks
+      writing a dot env file: Claude tried, got blocked, and the file was not created. A rule that must always hold doesn't
+      live in the text, it lives in a hook.
+
+- n: 41
+  slug: mcp
+  en: MCP
+  pt: MCP, connecting tools
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    MCP is the open standard that connects Claude Code to databases, APIs, browsers and services. One command adds the
+    server and its tools show up for Claude.
+  problema: You copy and paste data from Notion, the database and monitoring into the conversation.
+  como_funciona: >-
+    MCP servers expose tools and resources. Remote ones use HTTP; local ones run as a process. The configuration lives in
+    the local scope, the project scope (.mcp.json, shareable) or the user scope. /mcp lists, authenticates and
+    reconnects.
+  passos:
+    - Add the server.
+    - Authenticate in /mcp if it asks.
+    - Ask for tasks using the tool.
+    - For the team, version the project's .mcp.json (no secrets).
+  codigo:
+    - rotulo: Remote server
+      lang: bash
+      texto: claude mcp add --transport http notion https://mcp.notion.com/mcp
+    - rotulo: List servers
+      lang: bash
+      texto: claude mcp list
+  exemplo: With your database's server (read-only), "which customers canceled this month and why?" becomes a direct query.
+  antes: Copying and pasting between systems.
+  depois: Claude queries and acts directly in the tool.
+  beneficios:
+    - Standard integration with hundreds of services.
+  riscos:
+    - A third-party server can bring untrusted content (injection); use reviewed ones and give minimal access.
+    - Too many tools weigh on the context.
+  compat: All current versions.
+  teste:
+    estado: usado
+    nota: This production used MCP servers; commands checked in mcp on 05/12/2026.
+  refs:
+    - {t: "Connect Claude Code to tools via MCP", u: "https://code.claude.com/docs/en/mcp"}
+  short:
+    gancho: Are you still copying and pasting data from other systems into Claude?
+    fala: >-
+      MCP connects Claude Code straight to your tools: database, Notion, browser, monitoring. One command, claude mcp
+      add, and the tools show up for it. Then you ask, and it queries the source directly. Only use a trusted server, with
+      minimal access.
+
+- n: 42
+  slug: headless
+  en: Headless mode
+  pt: Headless mode
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    claude -p runs Claude Code without the interactive screen: in a script, a scheduler or a pipeline. You send the task,
+    it executes and returns the result.
+  problema: Repetitive tasks (reviewing reports every morning, issue triage) depend on you opening the terminal.
+  como_funciona: >-
+    Print mode (-p) executes one request and exits. --allowedTools defines what can run without asking; --output-format json
+    returns metadata such as cost and session; --max-turns limits turns. --bare skips the discovery of hooks, skills, MCP
+    and CLAUDE.md to start faster.
+  passos:
+    - Test the request interactively first.
+    - Move it to claude -p with the allowed tools.
+    - Schedule it (cron, systemd, CI) with a timeout.
+  codigo:
+    - rotulo: Simple run
+      lang: bash
+      texto: claude -p "Summarize today's log errors in 5 lines" --allowedTools "Read,Bash(grep *)"
+    - rotulo: With turn limit and JSON output
+      lang: bash
+      texto: claude -p "Revise CHANGELOG.md" --max-turns 5 --output-format json
+  exemplo: A 7 a.m. schedule runs claude -p over last night's logs and writes the summary to a file.
+  antes: A task that only happens if you remember.
+  depois: An automatic routine.
+  beneficios:
+    - Automation of recurring tasks.
+  riscos:
+    - Without --bare, claude -p runs the hooks and connects the project's MCP servers even in an untrusted folder, without asking. Be careful with third-party repositories.
+    - Always use a timeout and a turn limit.
+  compat: All current versions.
+  teste:
+    estado: testado
+    nota: All tests in this production were done with claude -p on Claude Code 2.1.337 (evidencias/ folder).
+  refs:
+    - {t: "Run Claude Code programmatically", u: "https://code.claude.com/docs/en/headless"}
+    - {t: "CLI reference", u: "https://code.claude.com/docs/en/cli-reference"}
+  short:
+    gancho: Claude Code can work while you sleep, with nobody pressing enter.
+    fala: >-
+      It's headless mode, claude dash p. It receives the task, executes it and returns. Put it in a scheduler: every day at
+      seven it reads last night's logs and writes the summary. Just three cautions: a turn limit, a timeout, and care with
+      third-party projects, because it runs their hooks without asking.
+
+- n: 43
+  slug: saida-estruturada
+  en: Structured output
+  pt: Structured output in JSON
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Ask for the answer in a JSON format you define, validated by a schema. Another program can read it without guessing.
+  problema: Your script breaks because Claude answered "Sure! Here it is:" before the data.
+  como_funciona: >-
+    With --output-format json and --json-schema, the response carries the metadata (session, usage, cost) and the result
+    in the structured_output field, following the schema. In the Agent SDK, the same applies with JSON Schema, Zod or
+    Pydantic.
+  passos:
+    - Write the schema with the required fields.
+    - Run claude -p with both options.
+    - Read the structured_output field.
+  codigo:
+    - rotulo: Request with schema
+      lang: bash
+      texto: |-
+        claude -p "Quantos arquivos .py existem e qual a linguagem?" \
+          --output-format json \
+          --json-schema '{"type":"object","properties":{"linguagem":{"type":"string"},"arquivos":{"type":"integer"}},"required":["linguagem","arquivos"]}'
+    - rotulo: Read the result
+      lang: bash
+      texto: "... | jq '.structured_output'"
+  exemplo: 'In this production''s test, the structured_output field came back {"linguagem": "Python", "arquivos": 1}, along with the cost and the number of turns.'
+  antes: Free text and a fragile parser.
+  depois: Predictable data to integrate.
+  beneficios:
+    - Reliable integration with other systems.
+    - The cost of each run available in the JSON.
+  riscos:
+    - A poorly designed schema forces empty answers; include a field for "not found".
+  compat: All current versions in -p mode.
+  teste:
+    estado: testado
+    nota: Real test on 05/12/2026 (evidencias/43-structured-output.json).
+  refs:
+    - {t: "Run Claude Code programmatically — structured output", u: "https://code.claude.com/docs/en/headless"}
+    - {t: "Get structured output from agents", u: "https://code.claude.com/docs/en/agent-sdk/structured-outputs"}
+  short:
+    gancho: Your script broke because Claude answered "sure, here it is" before the data.
+    fala: >-
+      Use structured output. Claude dash p with output format json and a json schema. The response comes back in a field with
+      exactly the fields you defined, plus the cost of the run. I tested it: it returned language Python and one file,
+      exactly right. Your program reads it without guessing.
+
+- n: 44
+  slug: worktrees
+  en: Git worktrees
+  pt: Worktrees, isolation between agents
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Each session works on its own copy of the repository (a worktree, with its own branch). Several agents on the same
+    project without overwriting each other's work.
+  problema: Two sessions edit the same file at the same time and one erases the other's change.
+  como_funciona: >-
+    claude --worktree name creates the worktree in .claude/worktrees/name on a branch worktree-name and opens the session
+    inside it. Subagents can also run isolated. Files ignored by git (like .env) don't come along; list the necessary
+    ones in .worktreeinclude.
+  passos:
+    - Open each parallel task in a worktree.
+    - List in .worktreeinclude the ignored files that need to come along.
+    - When done, merge the branch and remove the worktree.
+  codigo:
+    - rotulo: Isolated session
+      lang: bash
+      texto: claude --worktree feature-login
+    - rotulo: See the worktrees
+      lang: bash
+      texto: git worktree list
+  exemplo: 'In this production''s test, claude -p --worktree teste-wt created the file only in .claude/worktrees/teste-wt, on branch worktree-teste-wt; the main directory stayed intact.'
+  antes: Parallel sessions fighting over the same files.
+  depois: Each on its own branch, controlled merge.
+  beneficios:
+    - Safe parallelism.
+  riscos:
+    - Dependencies need to be installed in each worktree.
+    - Forgotten worktrees take up disk space.
+  compat: Git repositories; the interactive session requires trusting the folder.
+  teste:
+    estado: testado
+    nota: Real test on 05/12/2026 (evidencias/44-worktree.txt).
+  refs:
+    - {t: "Run parallel sessions with worktrees", u: "https://code.claude.com/docs/en/worktrees"}
+  short:
+    gancho: Two Claude sessions on the same project, and one erased the other's work.
+    fala: >-
+      Fix it with a worktree. Claude dash dash worktree and a name: it creates a copy of the repository on its own branch
+      and works inside it. I tested it: the file was created only in the copy, the main project stayed intact. Each agent
+      in its own lane, and you merge whenever you want.
+
+- n: 45
+  slug: contexto-sob-demanda
+  en: Context on demand
+  pt: Context on demand
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Don't load everything in every session. Skills, path-based rules and subagents bring knowledge only when the task
+    needs it.
+  problema: Whole manuals pasted into CLAUDE.md, taking up context even on a simple question.
+  como_funciona: >-
+    For a skill, Claude sees the name and description in every session, but only reads the full file when the task calls
+    for it. Rules in .claude/rules can apply only to certain paths. Subagents read a lot and return only the summary.
+  passos:
+    - Take knowledge used only sometimes out of CLAUDE.md.
+    - Turn each block into a skill with a good description.
+    - Use path-based rules for conventions of a single folder.
+    - Check the gain with /context.
+  codigo:
+    - rotulo: Skill (.claude/skills/deploy/SKILL.md)
+      lang: markdown
+      texto: |-
+        ---
+        name: deploy
+        description: Step-by-step deploy for this project. Use when the request involves publishing, shipping or deploying.
+        ---
+        1. Run the tests...
+    - rotulo: Measure the context
+      lang: text
+      texto: /context
+  exemplo: The 300-line deploy guide leaves CLAUDE.md and becomes a skill; it only shows up when you talk about publishing.
+  antes: Context full of irrelevant stuff.
+  depois: The right knowledge, at the right time.
+  beneficios:
+    - More useful space and attention on what matters.
+  riscos:
+    - A bad description means the skill isn't called; write when to use it.
+  compat: All current versions.
+  teste:
+    estado: documentado
+    nota: Skill loading cycle checked in skills and best-practices on 05/12/2026.
+  refs:
+    - {t: "Skills", u: "https://code.claude.com/docs/en/skills"}
+    - {t: "How Claude remembers your project — rules", u: "https://code.claude.com/docs/en/memory"}
+  short:
+    gancho: You paste the whole manual into CLAUDE.md and pay for it on every question.
+    fala: >-
+      Context on demand. Knowledge you only use sometimes becomes a skill: Claude sees just the name and description, and
+      reads the rest when the task needs it. A rule for a single folder only applies to that folder. And a subagent reads
+      a lot and returns only the summary. Check the gain with slash context.
+
+- n: 46
+  slug: observabilidade
+  en: Observability
+  pt: Observability
+  dificuldade: 3
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Measure consumption, duration, errors and tools used. Without measurement, you don't know what to improve or how much
+    it costs.
+  problema: The monthly bill came in high and nobody knows which routine spent it.
+  como_funciona: >-
+    Claude Code exports metrics, events and, optionally, traces through OpenTelemetry, enabled by environment variables.
+    In the session, /usage shows cost, limits and statistics, and /context shows context usage. In claude -p, the JSON
+    output carries total_cost_usd per run.
+  passos:
+    - For personal use, start with /usage and the cost from the JSON in your routines.
+    - For a team, turn on telemetry and send it to your collector.
+    - Create alerts for abnormal cost and errors.
+  codigo:
+    - rotulo: Turn on telemetry
+      lang: bash
+      texto: |-
+        export CLAUDE_CODE_ENABLE_TELEMETRY=1
+        export OTEL_METRICS_EXPORTER=otlp
+        export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317
+    - rotulo: Cost of a routine
+      lang: bash
+      texto: claude -p "..." --output-format json | jq '.total_cost_usd'
+  exemplo: In this production's structured output test, the JSON carried total_cost_usd and num_turns for the run, ready for a log.
+  antes: Invisible spending and failures.
+  depois: Numbers to decide with.
+  beneficios:
+    - Cost control and problem detection.
+  riscos:
+    - Telemetry can carry sensitive content depending on the configuration; review what is exported.
+  compat: OpenTelemetry in current versions.
+  teste:
+    estado: testado
+    nota: total_cost_usd and num_turns read from the real JSON on 05/12/2026 (evidencias/43-structured-output.json); OTel telemetry documented, not turned on here.
+  refs:
+    - {t: "Monitoring (OpenTelemetry)", u: "https://code.claude.com/docs/en/monitoring-usage"}
+    - {t: "Manage costs effectively", u: "https://code.claude.com/docs/en/costs"}
+  short:
+    gancho: The bill came in high and nobody knows which routine spent it.
+    fala: >-
+      Without measuring, you're just guessing. Day to day, slash usage shows cost and limits. In automatic routines, the
+      JSON output of claude dash p carries the cost of each run. And for a team, Claude Code exports metrics through
+      OpenTelemetry. Then you can set up an alert before the surprise.
+
+- n: 47
+  slug: retentativa-inteligente
+  en: Smart retry
+  pt: Smart retry
+  dificuldade: 3
+  tipo: pratica
+  status: estavel
+  resumo: >-
+    Not every failure deserves a new attempt. Separate temporary failures (network, overload), permanent ones (wrong
+    credential, missing file) and repetitive ones (the same error again), and handle each one differently.
+  problema: A routine retries a wrong-password error 50 times, wasting time and usage with no chance of success.
+  como_funciona: >-
+    Claude Code already retries failed API requests (default 10 times, adjustable via CLAUDE_CODE_MAX_RETRIES), with
+    growing waits on overload. Around it, your script decides: retry the temporary with a wait, stop and alert on the
+    permanent, and change approach when the same error comes back.
+  passos:
+    - Classify your routine's errors as temporary, permanent and repetitive.
+    - Temporary - retry with growing wait and a cap.
+    - Permanent - stop and alert.
+    - Repetitive - stop after 2 or 3 identical ones and log it.
+  codigo:
+    - rotulo: Wrapper with cap and wait
+      lang: bash
+      texto: |-
+        for i in 1 2 3; do
+          timeout 600 claude -p "$PEDIDO" --max-turns 20 --output-format json > saida.json && break
+          echo "tentativa $i falhou" >&2; sleep $((i * 60))
+        done
+  exemplo: A nightly routine that fails because of the network retries after 1, 2 and 3 minutes; a login failure stops right away and sends an alert.
+  antes: Blind repetition or giving up at the first failure.
+  depois: Each failure handled by type.
+  beneficios:
+    - Less waste and more reliable routines.
+  riscos:
+    - Retrying an action with external effects (sending, publishing) can duplicate it; make the action idempotent.
+  compat: Engineering practice around any version; CLAUDE_CODE_MAX_RETRIES documented.
+  teste:
+    estado: documentado
+    nota: Variable and default checked in env-vars on 05/12/2026.
+  refs:
+    - {t: "Environment variables", u: "https://code.claude.com/docs/en/env-vars"}
+    - {t: "Error reference", u: "https://code.claude.com/docs/en/errors"}
+  short:
+    gancho: Your automation tried fifty times an error that was never going to work.
+    fala: >-
+      Good retry separates three kinds of failure. Temporary, like the network: try again with a growing wait. Permanent,
+      like a wrong password: stop and alert. Repetitive, the same error again: stop after two or three. And watch out for
+      actions that send or publish, because repeated they become duplicated.
+
+- n: 48
+  slug: sandbox
+  en: Sandboxing
+  pt: Sandbox, security isolation
+  dificuldade: 3
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    The sandbox limits which files and which network addresses Claude's commands can reach. Even if something gets past
+    the other protections, it stays trapped at the boundary.
+  problema: An unexpected command reads files outside the project or sends data to an unknown site.
+  como_funciona: >-
+    The Bash sandbox uses Seatbelt on macOS and bubblewrap on Linux, based on Anthropic's open sandbox-runtime package.
+    It comes turned off; /sandbox turns it on and configures it. To isolate everything, run Claude Code inside a
+    container, dev container or virtual machine.
+  passos:
+    - Run /sandbox and follow the setup.
+    - Allow only the necessary folders and domains.
+    - For risky tasks (third-party code), use a container.
+  codigo:
+    - rotulo: Turn on and configure
+      lang: text
+      texto: /sandbox
+    - rotulo: In settings.json
+      lang: json
+      texto: '{ "sandbox": { "enabled": true } }'
+  exemplo: With the sandbox, a script that tries to reach a domain outside the list is blocked at the network.
+  antes: Commands with the same access as you.
+  depois: Commands held to a defined boundary.
+  beneficios:
+    - A layer of defense that doesn't depend on the model.
+    - Lets you grant more autonomy with less risk.
+  riscos:
+    - It can break tools that need broad access; adjust the boundary.
+  compat: macOS and Linux/WSL2 (Linux needs bubblewrap).
+  teste:
+    estado: documentado
+    nota: Mechanism checked in sandboxing and sandbox-environments on 05/12/2026; not turned on on this machine.
+  refs:
+    - {t: "Configure the sandboxed Bash tool", u: "https://code.claude.com/docs/en/sandboxing"}
+    - {t: "Choose a sandbox environment", u: "https://code.claude.com/docs/en/sandbox-environments"}
+  short:
+    gancho: The commands Claude runs have the same access you do. Everything, in fact.
+    fala: >-
+      The sandbox changes that. Slash sandbox turns on a boundary: only the folders and sites you allow. If something slips
+      past the other protections, it stays trapped inside. And for third-party code, run Claude Code inside a container.
+      More autonomy with less risk.
+
+- n: 49
+  slug: testes-de-regressao
+  en: Regression testing
+  pt: Regression testing
+  dificuldade: 3
+  tipo: pratica
+  status: estavel
+  resumo: >-
+    Keep a fixed set of tasks with the expected result and rerun it whenever you change the model, prompt, skill or
+    configuration. You find out if something got worse before using it on real work.
+  problema: You update a skill and only weeks later notice it stopped doing something it used to do.
+  como_funciona: >-
+    Each case is a request plus an automatic check (a test, a command, a JSON field). With claude -p and structured
+    output, a script runs the cases and compares them with the reference. The change only goes in if the pass rate doesn't
+    drop.
+  passos:
+    - Pick 5 to 20 real tasks with a verifiable answer.
+    - Write the check for each one.
+    - Run before and after every change.
+    - Keep the history of the scores.
+  codigo:
+    - rotulo: One case (casos/01.sh)
+      lang: bash
+      texto: |-
+        r=$(claude -p "Quantos arquivos .py existem?" --output-format json \
+          --json-schema '{"type":"object","properties":{"n":{"type":"integer"}},"required":["n"]}' \
+          | jq '.structured_output.n')
+        [ "$r" = "1" ] && echo PASSOU || echo FALHOU
+  exemplo: When switching models, 18 of 20 cases pass; the 2 that fail show exactly what to adjust in the prompt.
+  antes: Regressions discovered late, in real use.
+  depois: Changes with proof that nothing broke.
+  beneficios:
+    - Updating models and skills safely.
+  riscos:
+    - Answers vary between runs; run each case more than once at critical points.
+    - Each round consumes usage.
+  compat: Engineering practice; uses claude -p and structured output.
+  teste:
+    estado: testado
+    nota: The example case uses the same mechanism as the real structured output test (evidencias/43-structured-output.json).
+  refs:
+    - {t: "Run Claude Code programmatically", u: "https://code.claude.com/docs/en/headless"}
+  short:
+    gancho: You updated a skill and it stopped doing what it used to. And you only noticed weeks later.
+    fala: >-
+      Regression testing for AI. Keep five to twenty real tasks with a verifiable answer. Every time you change the model,
+      prompt or skill, a script runs everything with claude dash p and JSON output and compares. Did the pass rate drop?
+      The change doesn't go in.
+
+- n: 50
+  slug: humano-no-circuito
+  en: Human-in-the-loop
+  pt: Supervised autonomy
+  dificuldade: 2
+  tipo: nativo
+  status: estavel
+  resumo: >-
+    Define what the AI decides on its own, what needs your approval and when it should stop. Autonomy with clear
+    checkpoints.
+  problema: Either you approve everything and become a bottleneck, or you release everything and discover the damage later.
+  como_funciona: >-
+    Claude Code has several layers: permission modes (manual, acceptEdits, plan, auto), allow, ask and deny rules, hooks
+    that can block or ask for confirmation, and the questions tool, with which Claude asks you before deciding. The auto
+    mode configuration suggests a human checkpoint for push and pull request with permissions.ask.
+  passos:
+    - List the actions in three groups - on its own, with approval, never.
+    - On its own - allow or auto mode.
+    - With approval - ask.
+    - Never - deny, a hook or a credential without permission.
+    - Also write down when to stop and call you (missing data, business decision, cost).
+  codigo:
+    - rotulo: .claude/settings.json
+      lang: json
+      texto: |-
+        {
+          "permissions": {
+            "allow": ["Bash(npm test *)", "Edit"],
+            "ask": ["Bash(git push *)", "Bash(npm publish *)"],
+            "deny": ["Bash(rm -rf *)"]
+          }
+        }
+    - rotulo: Line for CLAUDE.md
+      lang: markdown
+      texto: "- Stop and ask me when the next action spends money, deletes data or depends on a business decision."
+  exemplo: The agent tests and fixes on its own, asks for confirmation before the push and can't delete folders.
+  antes: All or nothing.
+  depois: Graduated, predictable autonomy.
+  beneficios:
+    - Speed on the routine, control on the critical.
+  riscos:
+    - Too many approval requests turn into automatic clicking; keep ask only for what matters.
+  compat: All current versions.
+  teste:
+    estado: testado
+    nota: The deny layer was tested (technique 27) and so was the blocking hook (technique 40); allow and ask checked in permissions.
+  refs:
+    - {t: "Configure permissions", u: "https://code.claude.com/docs/en/permissions"}
+    - {t: "Configure auto mode — add a human checkpoint", u: "https://code.claude.com/docs/en/auto-mode-config"}
+  short:
+    gancho: Approving everything makes you a bottleneck. Releasing everything makes you a firefighter.
+    fala: >-
+      The middle ground is supervised autonomy. Split the actions into three groups: what the agent does on its own, what
+      needs your approval and what it never can. In settings: allow, ask and deny. And write down when it should stop and
+      call you: spending, deleting data, business decisions.
