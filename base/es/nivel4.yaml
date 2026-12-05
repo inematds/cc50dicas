@@ -219,7 +219,7 @@ tecnicas:
     texto: claude agents
   - rotulo: Copiar la conversación a otra sesión
     lang: text
-    texto: /fork tente a solução com cache em memória
+    texto: /fork intenta la solución con caché en memoria
   exemplo: Una sesión refactoriza, otra escribe pruebas, una tercera actualiza la documentación; la vista de agentes muestra
     que solo la segunda te necesita.
   antes: Demasiadas terminales y atención dividida.

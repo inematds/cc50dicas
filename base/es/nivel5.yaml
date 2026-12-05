@@ -34,7 +34,7 @@ tecnicas:
 
       f=$(jq -r ''.tool_input.file_path // ""'')
 
-      case "$f" in *.env) echo "Arquivo .env é protegido" >&2; exit 2;; esac
+      case "$f" in *.env) echo "El archivo .env está protegido" >&2; exit 2;; esac
 
       exit 0'
   exemplo: 'En la prueba de esta producción, Claude intentó crear config.env y recibió "PreToolUse:Write hook error: … Bloqueado
@@ -130,7 +130,7 @@ tecnicas:
     texto: claude -p "Resume los errores del log de hoy en 5 líneas" --allowedTools "Read,Bash(grep *)"
   - rotulo: Con límite de turnos y salida JSON
     lang: bash
-    texto: claude -p "Revise CHANGELOG.md" --max-turns 5 --output-format json
+    texto: claude -p "Revisa CHANGELOG.md" --max-turns 5 --output-format json
   exemplo: Una programación a las 7h ejecuta claude -p sobre los logs de la noche y guarda el resumen en un archivo.
   antes: Tarea que solo ocurre si te acuerdas.
   depois: Rutina automática.
@@ -402,16 +402,19 @@ tecnicas:
   dificuldade: 3
   tipo: nativo
   status: estavel
-  resumo: El sandbox limita dónde pueden escribir los comandos de Claude y a qué direcciones de red llegan. La lectura sigue
-    permitida en casi toda la máquina, incluidas las credenciales, hasta que la bloquees con denyRead; y, por defecto, un
-    comando que falla en el sandbox puede reintentarse fuera de él.
+  resumo: El sandbox limita dónde pueden escribir los comandos de Claude y a qué direcciones de red pueden llegar. La lectura
+    sigue permitida en casi toda la máquina, incluidas las credenciales, hasta que la bloquees con denyRead; y, por defecto,
+    un comando que falla en el sandbox puede reintentarse fuera de él.
   problema: Un comando inesperado escribe fuera del proyecto, lee tus credenciales o envía datos a un sitio desconocido.
   como_funciona: El sandbox de Bash usa Seatbelt en macOS y bubblewrap en Linux, con base en el paquete abierto sandbox-runtime
     de Anthropic. Viene desactivado; /sandbox lo activa y lo configura. Para aislar todo, ejecuta Claude Code dentro de un
     contenedor, un dev container o una máquina virtual.
   passos:
   - Ejecuta /sandbox y sigue la configuración.
-  - Libera solo las carpetas y dominios necesarios y bloquea la lectura de las credenciales (denyRead).
+  - Libera solo las carpetas y los dominios necesarios y bloquea la lectura de las credenciales por parte de los comandos
+    (denyRead).
+  - El sandbox cubre solo los comandos del shell. Para la herramienta Read del propio Claude, suma una regla deny como Read(~/.ssh/**)
+    (técnica 27).
   - Para tareas de riesgo (código de terceros), usa un contenedor.
   codigo:
   - rotulo: Activar y configurar
@@ -421,16 +424,19 @@ tecnicas:
     lang: json
     texto: '{ "sandbox": { "enabled": true, "allowUnsandboxedCommands": false, "filesystem": { "denyRead": ["~/.ssh", "~/.aws"]
       } } }'
-  exemplo: Con el sandbox, un script que intenta acceder a un dominio fuera de la lista es bloqueado en la red.
+  exemplo: Con el sandbox, un script que intenta acceder a un dominio fuera de la lista queda bloqueado en la red.
   antes: Comandos con el mismo acceso que tú.
-  depois: Escritura y red limitadas a una frontera definida; la lectura de secretos solo se bloquea si lo configuras.
+  depois: Escritura y red limitadas a una frontera definida; secretos protegidos con denyRead en los comandos y deny Read
+    en las herramientas de Claude.
   beneficios:
   - Capa de defensa que no depende del modelo.
   - Permite dar más autonomía con menos riesgo.
   riscos:
   - Puede romper herramientas que necesitan acceso amplio; ajusta la frontera.
   - Activar solo enabled no protege los secretos contra la lectura ni impide el reintento fuera del sandbox; usa denyRead
-    (o permissions.blockReadsOutsideWorkingDirectories) y allowUnsandboxedCommands false.
+    (o la opción blockReadsOutsideWorkingDirectories de los permisos) y allowUnsandboxedCommands false.
+  - denyRead no bloquea las herramientas Read, Edit, Write y WebFetch de Claude; ellas siguen las reglas de permisos. Protege
+    los secretos también con deny Read(~/.ssh/**).
   compat: macOS y Linux/WSL2 (Linux necesita bubblewrap y socat).
   teste:
     estado: documentado
@@ -441,10 +447,10 @@ tecnicas:
   - t: Choose a sandbox environment
     u: https://code.claude.com/docs/en/sandbox-environments
   short:
-    gancho: Los comandos que ejecuta Claude tienen el mismo acceso que tú. Todo, de verdad.
-    fala: 'El sandbox cambia eso. Escribe barra sandbox y activas una frontera: solo las carpetas y los sitios que tú liberes.
-      Si algo se escapa de las otras protecciones, se queda atrapado ahí dentro. Y para código de terceros, ejecuta Claude
-      Code dentro de un contenedor. Más autonomía con menos riesgo.'
+    gancho: Los comandos que ejecuta Claude tienen el mismo acceso que tú. Todo, literalmente.
+    fala: 'El sandbox cambia eso. Con /sandbox activas una frontera: solo las carpetas y los sitios que tú liberes. Si algo
+      se escapa de las otras protecciones, queda atrapado ahí dentro. Y para código de terceros, ejecuta Claude Code dentro
+      de un contenedor. Más autonomía con menos riesgo.'
 - n: 49
   slug: testes-de-regressao
   en: Regression testing

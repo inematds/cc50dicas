@@ -364,8 +364,8 @@ tecnicas:
   codigo:
   - rotulo: Request
     lang: text
-    texto: Encontre todas as máquinas de estado implícitas deste app. Para cada uma, liste os estados, as transições e os
-      caminhos não tratados. Proponha melhorias para usuários, desenvolvedores e agentes sem quebrar nada, com testes.
+    texto: Find every implicit state machine in this app. For each one, list the states, the transitions and the unhandled
+      paths. Propose improvements for users, developers and agents without breaking anything, with tests.
   exemplo: A "payment sent, no response from the bank" state shows up, which used to freeze the screen. It becomes an explicit
     state with a message and a retry.
   antes: Bugs in rare paths, hard to reproduce.

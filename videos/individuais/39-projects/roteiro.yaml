@@ -6,6 +6,7 @@ max_seg: 90
 legenda: true
 cor_legenda: '#FACC15'
 legenda_margem: 430
+legenda_do_roteiro: true
 musica: true
 voz:
   ref: nei
@@ -68,7 +69,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 4 · ESCALE SUA OPERAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">39</span><h1 style="margin-top:70px;font-size:108px">E se você parasse de <span class="y">gerenciar</span> vinte <span class="y">sessões</span> e falasse com uma só?</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Projetos com threads</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 4 · ESCALE SUA OPERAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">39</span><h1 style="margin-top:70px;font-size:108px">E se você parasse de <span class="y">gerenciar</span> vinte sessões e <span class="y">falasse</span> com uma só?</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Projetos com threads</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: É o Projects do Claude Code. Uma conversa principal recebe as tarefas e abre uma thread para cada uma, em paralelo, na nuvem.
   html: '<section class="card cc" style="--c:#34D399"><div class="glow"></div><style>
 
@@ -114,7 +115,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 4 · ESCALE SUA OPERAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:300px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Projetos com threads</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">Claude Code Projects</div><span class="chip">RECURSO NATIVO</span><span class=chip style=color:#fb923c>BETA</span><div style="margin-top:70px;border-left:8px solid #f87171;padding-left:34px"><div style="font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:#f87171">O PROBLEMA</div><p style="font-size:44px;line-height:1.3;font-weight:600;margin-top:14px">Gerenciar 20 sessões separadas cansa; você perde o que está esperando por você.</p></div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 4 · ESCALE SUA OPERAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:480px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Projetos com threads</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">Claude Code Projects</div><span class="chip">RECURSO NATIVO</span><span class=chip style=color:#fb923c>BETA</span></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: Elas seguem com o notebook fechado, e o painel mostra o que terminou e o que espera você.
   html: '<section class="card cc" style="--c:#34D399"><div class="glow"></div><style>
 

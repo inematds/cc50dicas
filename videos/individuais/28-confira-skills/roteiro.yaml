@@ -6,6 +6,7 @@ max_seg: 90
 legenda: true
 cor_legenda: '#FACC15'
 legenda_margem: 430
+legenda_do_roteiro: true
 musica: true
 voz:
   ref: nei
@@ -114,7 +115,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:300px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Confira as skills antes de instalar</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">Vet your skills</div><span class="chip">PRÁTICA</span><div style="margin-top:70px;border-left:8px solid #f87171;padding-left:34px"><div style="font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:#f87171">O PROBLEMA</div><p style="font-size:44px;line-height:1.3;font-weight:600;margin-top:14px">Você instala uma skill popular e ela traz uma instrução escondida que manda dados para fora.</p></div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:480px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Confira as skills antes de instalar</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">Vet your skills</div><span class="chip">PRÁTICA</span></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: Claude ler sem executar e apontar instrução escondida, acesso à rede e link externo.
   html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>
 

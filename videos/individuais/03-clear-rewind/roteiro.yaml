@@ -6,6 +6,7 @@ max_seg: 90
 legenda: true
 cor_legenda: '#FACC15'
 legenda_margem: 430
+legenda_do_roteiro: true
 musica: true
 voz:
   ref: nei
@@ -68,7 +69,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">03</span><h1 style="margin-top:70px;font-size:105px"><span class="y">Corrigiu</span> o Claude duas vezes e ele continua errando? Pare de <span class="y">corrigir.</span></h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Limpar e voltar no contexto</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">03</span><h1 style="margin-top:70px;font-size:105px">Corrigiu o Claude duas vezes e ele <span class="y">continua</span> errando? Pare de <span class="y">corrigir.</span></h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Limpar e voltar no contexto</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: 'Cada tentativa errada fica na conversa e o modelo relê isso a cada mensagem. A própria Anthropic recomenda:'
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>
 
@@ -114,7 +115,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:300px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Limpar e voltar no contexto</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">/clear and /rewind</div><span class="chip">RECURSO NATIVO</span><div style="margin-top:70px;border-left:8px solid #f87171;padding-left:34px"><div style="font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:#f87171">O PROBLEMA</div><p style="font-size:44px;line-height:1.3;font-weight:600;margin-top:14px">A conversa acumula tentativas erradas. O modelo relê esses erros a cada mensagem e tende a repeti-los.</p></div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:480px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Limpar e voltar no contexto</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">/clear and /rewind</div><span class="chip">RECURSO NATIVO</span></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: depois de duas correções que não funcionaram, barra clear e um pedido novo com o que você aprendeu.
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>
 

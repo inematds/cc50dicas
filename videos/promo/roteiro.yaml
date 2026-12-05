@@ -6,6 +6,7 @@ max_seg: 29
 legenda: true
 cor_legenda: '#FACC15'
 legenda_margem: 430
+legenda_do_roteiro: true
 musica: true
 voz:
   ref: nei
@@ -158,7 +159,7 @@ cenas:
 
     </style><div style="position:absolute;left:70px;right:70px;top:300px"><div style="display:flex;align-items:center;gap:34px;margin:26px 0"><span class="nn" style="background:#FACC15;font-size:84px;padding:0 30px">1</span><span style="font-family:Sora;font-weight:800;font-size:92px;color:#FACC15">Configure</span></div><div style="display:flex;align-items:center;gap:34px;margin:26px 0"><span class="nn" style="background:#38BDF8;font-size:84px;padding:0 30px">2</span><span style="font-family:Sora;font-weight:800;font-size:92px;color:#38BDF8">Comunique</span></div><div style="display:flex;align-items:center;gap:34px;margin:26px 0"><span class="nn" style="background:#A78BFA;font-size:84px;padding:0 30px">3</span><span style="font-family:Sora;font-weight:800;font-size:92px;color:#A78BFA">Gerencie</span></div><div style="display:flex;align-items:center;gap:34px;margin:26px 0"><span class="nn" style="background:#34D399;font-size:84px;padding:0 30px">4</span><span style="font-family:Sora;font-weight:800;font-size:92px;color:#34D399">Escale</span></div><div
     style="display:flex;align-items:center;gap:34px;margin:26px 0"><span class="nn" style="background:#FB7185;font-size:84px;padding:0 30px">5</span><span style="font-family:Sora;font-weight:800;font-size:92px;color:#FB7185">Automatize</span></div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
-- fala: Cada técnica vem com o comando pronto e conferida na documentação da Anthropic.
+- fala: Cada técnica vem com o comando pronto, conferida na documentação da Anthropic.
   html: '<section class="card cc" style="--c:#4ade80"><div class="glow"></div><style>
 
     @import url(''https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=block'');
@@ -209,7 +210,7 @@ cenas:
 
     <span class="p">›</span> /code-review
 
-    <span class="p">›</span> claude -p --output-format json</pre></div><div class="selo" style="top:1080px;font-size:30px;color:#4ade80;border-color:#4ade80">CONFERIDO NA DOCUMENTAÇÃO DA ANTHROPIC</div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    <span class="p">›</span> claude -p --output-format json</pre></div><div class="selo" style="top:1080px;font-size:26px;color:#4ade80;border-color:#4ade80">CONFERIDO NA DOCUMENTAÇÃO DA ANTHROPIC</div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: O manual completo é grátis no inema ponto club, direto na internet.
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>
 

@@ -8,8 +8,8 @@
 
 ## Falta
 - piloto #27: corrigir fala "deny no settings" (Whisper ouviu "de Nino Settings") e cor da legenda (vermelho → amarelo #FACC15)
-- render dos 50 shorts; promo <30 s; vídeo principal 16:9 e 5 de nível
-- fila x3 (lives3; promo lives1/3/4/7/8); portal; Telegram INEMA.CCODE; revisor independente do guia
+- render dos 50 shorts (scripts/render_shorts.sh) após revisor 2; promo pronta 24,5 s
+- fila x3: scripts/enfileirar.sh shorts | promo (portal e Telegram FEITOS)
 - perguntas ao Nei: vídeos EN para onde; avatar ou só voz; 112 vídeos agora ou PT primeiro
 
 ## Como retomar

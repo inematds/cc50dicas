@@ -152,12 +152,11 @@ def cenas(t, nv):
             f'<h1 style="margin-top:70px;font-size:{tam_titulo(g, 140, 84)}px">{destaque(g)}</h1>'
             f'<div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ {e(t["pt"])}</div></div>{rod}</section>'},
         {"fala": b, "html": f'<section class="card cc" style="--c:{c}"><div class="glow"></div>{ESTILO}{topo}'
-            f'<div style="position:absolute;left:70px;right:70px;top:300px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div>'
+            f'<div style="position:absolute;left:70px;right:70px;top:480px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div>'
             f'<h1 class="k" style="font-size:{tam_titulo(t["pt"], 150, 96)}px;margin:24px 0 18px">{e(t["pt"])}</h1>'
             f'<div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">{e(t["en"])}</div>'
             f'<span class="chip">{tipo}</span>{f"<span class=chip style=color:#fb923c>{status}</span>" if status else ""}'
-            f'<div style="margin-top:70px;border-left:8px solid #f87171;padding-left:34px"><div style="font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:#f87171">O PROBLEMA</div>'
-            f'<p style="font-size:44px;line-height:1.3;font-weight:600;margin-top:14px">{e(t["problema"])}</p></div></div>{rod}</section>'},
+            f'</div>{rod}</section>'},
         {"fala": cc, "html": f'<section class="card cc" style="--c:{c}"><div class="glow"></div>{ESTILO}{topo}'
             f'<div style="position:absolute;left:70px;top:250px;font-family:Sora;font-weight:800;font-size:40px;letter-spacing:4px;color:#9a9aa6">{e(rot.upper())}</div>'
             f'<div style="position:absolute;left:60px;right:60px;top:330px;display:flex;flex-direction:column;gap:40px">'
@@ -190,7 +189,7 @@ def gerar(filtro):
         pasta.mkdir(parents=True, exist_ok=True)
         cs = cenas(t, nv)
         roteiro = {"titulo": f"{t['n']:02d} {t['pt']}", "saida": f"cc50dicas-{nome}.mp4", "estilo": "versus",
-                   "max_seg": 90, "legenda": True, "cor_legenda": "#FACC15", "legenda_margem": 430, "musica": True, "voz": {"ref": "nei"},
+                   "max_seg": 90, "legenda": True, "cor_legenda": "#FACC15", "legenda_margem": 430, "legenda_do_roteiro": True, "musica": True, "voz": {"ref": "nei"},
                    "correcoes": {"enema": "inema", "cloud": "Claude", "claud": "Claude", "antropik": "Anthropic", "antropic": "Anthropic", "entropic": "Anthropic", "anthropique": "Anthropic", "antrópico": "Anthropic", "clóvis": "Claude", "cláudio": "Claude", "nino": "deny", "dinai": "deny"},
                    "cenas": cs}
         (pasta / "roteiro.yaml").write_text("# Gerado por scripts/gerar_roteiros.py a partir da base. Não edite aqui.\n" +

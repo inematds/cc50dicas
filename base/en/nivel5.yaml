@@ -34,7 +34,7 @@ tecnicas:
 
       f=$(jq -r ''.tool_input.file_path // ""'')
 
-      case "$f" in *.env) echo "Arquivo .env é protegido" >&2; exit 2;; esac
+      case "$f" in *.env) echo ".env file is protected" >&2; exit 2;; esac
 
       exit 0'
   exemplo: 'In this production''s test, Claude tried to create config.env and received "PreToolUse:Write hook error: … Bloqueado
@@ -402,15 +402,17 @@ tecnicas:
   tipo: nativo
   status: estavel
   resumo: Sandboxing limits where Claude's commands can write and which network addresses they can reach. Reading stays open
-    across almost the whole machine, credentials included, until you block it with denyRead; and by default, a command that
+    across almost the whole machine, credentials included, until you block it with denyRead; and, by default, a command that
     fails in the sandbox may retry outside it.
   problema: An unexpected command writes outside the project, reads your credentials, or sends data to an unknown site.
-  como_funciona: The Bash sandbox uses Seatbelt on macOS and bubblewrap on Linux, based on Anthropic's open-source sandbox-runtime
+  como_funciona: The Bash sandbox uses Seatbelt on macOS and bubblewrap on Linux, built on Anthropic's open-source sandbox-runtime
     package. It ships turned off; /sandbox turns it on and configures it. To isolate everything, run Claude Code inside a
-    container, dev container, or virtual machine.
+    container, a dev container, or a virtual machine.
   passos:
   - Run /sandbox and follow the setup.
-  - Allow only the folders and domains you need, and block reading of credentials (denyRead).
+  - Allow only the folders and domains you need, and block commands from reading your credentials (denyRead).
+  - The sandbox covers shell commands only. For Claude's own Read tool, add a deny rule such as Read(~/.ssh/**) (technique
+    27).
   - For risky tasks (third-party code), use a container.
   codigo:
   - rotulo: Turn on and configure
@@ -420,16 +422,19 @@ tecnicas:
     lang: json
     texto: '{ "sandbox": { "enabled": true, "allowUnsandboxedCommands": false, "filesystem": { "denyRead": ["~/.ssh", "~/.aws"]
       } } }'
-  exemplo: With the sandbox on, a script that tries to reach a domain outside the allowed list is blocked at the network.
+  exemplo: With the sandbox on, a script that tries to reach a domain outside the allowlist is blocked at the network.
   antes: Commands with the same access you have.
-  depois: Writes and network confined to a defined boundary; reading of secrets is blocked only if you configure it.
+  depois: Writes and network held to a defined boundary; secrets protected with denyRead for commands and deny Read for Claude's
+    tools.
   beneficios:
   - A layer of defense that doesn't depend on the model.
   - Lets you grant more autonomy with less risk.
   riscos:
   - It can break tools that need broad access; adjust the boundary.
-  - Turning on enabled alone neither protects secrets from being read nor prevents the retry outside the sandbox; use denyRead
-    (or permissions.blockReadsOutsideWorkingDirectories) and allowUnsandboxedCommands false.
+  - Turning on enabled alone doesn't protect secrets from being read and doesn't stop the retry outside the sandbox; use denyRead
+    (or the blockReadsOutsideWorkingDirectories permissions option) and allowUnsandboxedCommands false.
+  - denyRead doesn't block Claude's Read, Edit, Write, and WebFetch tools; they follow the permission rules. Protect secrets
+    with a deny Read(~/.ssh/**) rule as well.
   compat: macOS and Linux/WSL2 (Linux needs bubblewrap and socat).
   teste:
     estado: documentado
@@ -441,7 +446,7 @@ tecnicas:
     u: https://code.claude.com/docs/en/sandbox-environments
   short:
     gancho: The commands Claude runs have the same access you do. Everything.
-    fala: 'The sandbox changes that. Type slash sandbox to set up a boundary: only the folders and sites you allow. If something
+    fala: 'Sandboxing changes that. Type /sandbox and it sets up a boundary: only the folders and sites you allow. If something
       slips past the other protections, it stays trapped inside. And for third-party code, run Claude Code inside a container.
       More autonomy, less risk.'
 - n: 49

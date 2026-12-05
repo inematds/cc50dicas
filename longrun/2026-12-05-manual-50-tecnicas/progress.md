@@ -3,3 +3,7 @@
 | data/hora | checkpoint | commit | critério atingido? | tokens in/cached/out | compactações |
 |---|---|---|---|---|---|
 - 2026-12-05: site publicado (inematds/cc50dicas, Pages), banners ok, piloto short #27 renderizado 30,8 s
+- 2026-12-05 04:20: revisor 1 reprovou (6,5): ganchos, prova #27, sandbox #48, ultra #22 — corrigidos e publicados
+- portal publicado (portal df14808 + f4746c6 EN/ES, inemabuscas 538bf6a, inemapro 4dac8cf)
+- Telegram INEMA.CCODE: https://t.me/c/3012468959/7651
+- piloto #27 (35,1 s) e promo (24,5 s) refeitos; revisor 2 rodando

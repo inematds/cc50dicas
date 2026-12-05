@@ -6,6 +6,7 @@ max_seg: 90
 legenda: true
 cor_legenda: '#FACC15'
 legenda_margem: 430
+legenda_do_roteiro: true
 musica: true
 voz:
   ref: nei
@@ -68,7 +69,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">07</span><h1 style="margin-top:70px;font-size:99px"><span class="y">Plantei</span> quatro erros num <span class="y">CLAUDE.md</span> e um comando do Claude Code achou os quatro.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Auditoria das instruções</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">07</span><h1 style="margin-top:70px;font-size:99px">Plantei quatro erros num <span class="y">CLAUDE.md</span> e um <span class="y">comando</span> do Claude Code achou os quatro.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Auditoria das instruções</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: O comando é barra doctor prompt audit. Ele lê suas instruções, skills e agentes e aponta o
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>
 
@@ -114,8 +115,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:300px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Auditoria das instruções</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">/doctor prompt-audit</div><span class="chip">RECURSO NATIVO</span><div style="margin-top:70px;border-left:8px solid #f87171;padding-left:34px"><div style="font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:#f87171">O PROBLEMA</div><p style="font-size:44px;line-height:1.3;font-weight:600;margin-top:14px">Você acumulou meses de instruções. Algumas foram escritas para modelos que precisavam de grito; outras apontam para arquivos apagados. Tudo isso custa contexto e piora o resultado.</p></div></div><div class="rod"><span>MANUAL
-    GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:480px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Auditoria das instruções</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">/doctor prompt-audit</div><span class="chip">RECURSO NATIVO</span></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: que foi escrito para modelo antigo, o que cita arquivo que não existe e o que se contradiz.
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>
 

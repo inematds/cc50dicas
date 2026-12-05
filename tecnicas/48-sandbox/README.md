@@ -15,8 +15,9 @@ O sandbox do Bash usa o Seatbelt no macOS e o bubblewrap no Linux, com base no p
 
 ## Como usar
 1. Rode /sandbox e siga a configuração.
-2. Libere só as pastas e domínios necessários e bloqueie a leitura das credenciais (denyRead).
-3. Para tarefas de risco (código de terceiros), use um contêiner.
+2. Libere só as pastas e domínios necessários e bloqueie a leitura das credenciais pelos comandos (denyRead).
+3. O sandbox cobre só os comandos do shell. Para a ferramenta Read do próprio Claude, some uma regra deny como Read(~/.ssh/**) (técnica 27).
+4. Para tarefas de risco (código de terceiros), use um contêiner.
 
 **Ligar e configurar**
 
@@ -35,7 +36,7 @@ Com o sandbox, um script que tenta acessar um domínio fora da lista é barrado 
 
 ## Antes e depois
 - **Antes:** Comandos com o mesmo acesso que você.
-- **Depois:** Escrita e rede presas a uma fronteira definida; leitura de segredos só bloqueada se você configurar.
+- **Depois:** Escrita e rede presas a uma fronteira definida; segredos protegidos com denyRead nos comandos e deny Read nas ferramentas do Claude.
 
 ## Benefícios
 - Camada de defesa que não depende do modelo.
@@ -43,7 +44,8 @@ Com o sandbox, um script que tenta acessar um domínio fora da lista é barrado 
 
 ## Riscos e limitações
 - Pode quebrar ferramentas que precisam de acesso amplo; ajuste a fronteira.
-- Ligar só o enabled não protege segredos contra leitura nem impede a nova tentativa fora do sandbox; use denyRead (ou permissions.blockReadsOutsideWorkingDirectories) e allowUnsandboxedCommands false.
+- Ligar só o enabled não protege segredos contra leitura nem impede a nova tentativa fora do sandbox; use denyRead (ou a opção blockReadsOutsideWorkingDirectories das permissões) e allowUnsandboxedCommands false.
+- denyRead não barra as ferramentas Read, Edit, Write e WebFetch do Claude; elas seguem as regras de permissão. Proteja segredos também com deny Read(~/.ssh/**).
 
 ## Compatibilidade
 macOS e Linux/WSL2 (Linux precisa de bubblewrap e socat).

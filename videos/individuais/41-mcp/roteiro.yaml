@@ -6,6 +6,7 @@ max_seg: 90
 legenda: true
 cor_legenda: '#FACC15'
 legenda_margem: 430
+legenda_do_roteiro: true
 musica: true
 voz:
   ref: nei
@@ -68,7 +69,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 5 · ENGENHARIA E AUTOMAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">41</span><h1 style="margin-top:70px;font-size:105px">Você ainda copia e cola dados de outros <span class="y">sistemas</span> para <span class="y">dentro</span> do Claude?</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ MCP, conectando ferramentas</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 5 · ENGENHARIA E AUTOMAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">41</span><h1 style="margin-top:70px;font-size:105px">Você ainda copia e cola dados de outros <span class="y">sistemas</span> para dentro do <span class="y">Claude?</span></h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ MCP, conectando ferramentas</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: 'O MCP liga o Claude Code direto nas suas ferramentas: banco, Notion, navegador, monitoramento.'
   html: '<section class="card cc" style="--c:#FB7185"><div class="glow"></div><style>
 
@@ -114,7 +115,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 5 · ENGENHARIA E AUTOMAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:300px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">MCP, conectando ferramentas</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">MCP</div><span class="chip">RECURSO NATIVO</span><div style="margin-top:70px;border-left:8px solid #f87171;padding-left:34px"><div style="font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:#f87171">O PROBLEMA</div><p style="font-size:44px;line-height:1.3;font-weight:600;margin-top:14px">Você copia e cola dados do Notion, do banco e do monitoramento para dentro da conversa.</p></div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 5 · ENGENHARIA E AUTOMAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:480px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">MCP, conectando ferramentas</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">MCP</div><span class="chip">RECURSO NATIVO</span></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: Um comando, claude mcp add, e as ferramentas aparecem para ele. Aí você pergunta e ele consulta direto na fonte.
   html: '<section class="card cc" style="--c:#FB7185"><div class="glow"></div><style>
 

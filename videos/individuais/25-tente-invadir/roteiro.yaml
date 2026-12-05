@@ -6,6 +6,7 @@ max_seg: 90
 legenda: true
 cor_legenda: '#FACC15'
 legenda_margem: 430
+legenda_do_roteiro: true
 musica: true
 voz:
   ref: nei
@@ -68,7 +69,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">25</span><h1 style="margin-top:70px;font-size:98px">Você <span class="y">pergunta</span> se o seu app é seguro e o <span class="y">Claude</span> diz que sim. Isso não prova nada.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Tente invadir (no seu ambiente)</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">25</span><h1 style="margin-top:70px;font-size:98px">Você <span class="y">pergunta</span> se o seu app é <span class="y">seguro</span> e o Claude diz que sim. Isso não prova nada.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Tente invadir (no seu ambiente)</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: 'A resposta vai ser parece seguro. Manda o Claude tentar invadir, no seu ambiente de teste:'
   html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>
 
@@ -114,7 +115,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:300px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Tente invadir (no seu ambiente)</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">Try to break in</div><span class="chip">PROMPT</span><div style="margin-top:70px;border-left:8px solid #f87171;padding-left:34px"><div style="font-family:Sora;font-weight:800;font-size:34px;letter-spacing:4px;color:#f87171">O PROBLEMA</div><p style="font-size:44px;line-height:1.3;font-weight:600;margin-top:14px">&quot;Está seguro?&quot; recebe um &quot;parece seguro&quot;. O app feito às pressas tem falha de acesso que ninguém testou.</p></div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:480px"><div class="r" style="font-family:Sora;font-weight:800;font-size:44px;letter-spacing:5px;color:#9a9aa6">A TÉCNICA</div><h1 class="k" style="font-size:150px;margin:24px 0 18px">Tente invadir (no seu ambiente)</h1><div style="font-family:Sora;font-size:44px;color:#9a9aa6;margin-bottom:50px">Try to break in</div><span class="chip">PROMPT</span></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: um agente logado como usuário A tentando ler os dados do usuário B, outro como admin.
   html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>
 
