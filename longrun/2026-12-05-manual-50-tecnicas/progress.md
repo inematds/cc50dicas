@@ -8,3 +8,5 @@
 - Telegram INEMA.CCODE: https://t.me/c/3012468959/7651
 - piloto #27 (35,1 s) e promo (24,5 s) refeitos; revisor 2 rodando
 - 2026-12-05 06:07 lote dos shorts: 40 ok + 9 reprovados na conferência da voz (Claude ouvido como cloud); cardshorts 855e661 aplica correcoes na conferência; refazendo os 9, depois promo e shorts 1-2 (--forcar). Revisão 3 reprovada (8), correções em 765e672.
+- 2026-12-05 06:50 revisão 4 APROVADA (8,5, sem defeitos), sugestões aplicadas (71f664f). 50 shorts refeitos/prontos; 49/50 com selo CONFERIDO. Fila x3: shorts 1–50 no lives3 (itens 4357–4406), promo 23 s em lives1/3/4/7/8 (4400–4404). Telegram INEMA.CCODE: https://t.me/c/3012468959/7666 (+ menu e VIP 306). Portal já publicado (df14808, f4746c6).
+- Falta: vídeo principal 16:9 e 5 vídeos de nível; versões EN dos vídeos — depende de decisão do Nei.
