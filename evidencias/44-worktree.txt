@@ -1,0 +1,6 @@
+Criei o `nota.txt` com a palavra `ok` e conferi que o arquivo tem esse conteúdo.
+
+Estou na pasta `/tmp/claude-1000/s/198780542024/scratchpad/testes/repo/.claude/worktrees/teste-wt`. É uma worktree do git, na branch `worktree-teste-wt`, e não a raiz do repositório principal. O arquivo ficou só nessa worktree e não fiz commit.
+exit=0
+/tmp/claude-1000/s/198780542024/scratchpad/testes/repo                             3675899 [master]
+/tmp/claude-1000/s/198780542024/scratchpad/testes/repo/.claude/worktrees/teste-wt  3675899 [worktree-teste-wt] locked

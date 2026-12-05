@@ -1,0 +1,68 @@
+# Prompt audit: `CLAUDE.md`
+
+**O que eu assumi**
+- **Projeto:** raiz em `/tmp/claude-1000/s/198780542024/scratchpad/testes/repo`.
+- **Escopo:** só `./CLAUDE.md`, porque foi o arquivo que você citou.
+- **Fora do escopo:** `.claude/worktrees/teste-wt/CLAUDE.md`, que é a mesma coisa em outro checkout. Não foi auditado e o diff não mexe nele.
+- **Modelo-alvo:** `claude-opus-5-5`. É um arquivo de configuração do Claude Code, então vale o modelo que está rodando este audit.
+- **Sem histórico git:** a máquina tem git 2.43.0 e o guia do audit pede 2.45 ou mais. Sem a origem de cada linha, a confiança das conclusões vem do próprio repositório, não do histórico. Registrei esse limite em `~/projetos/wifi/LIMITES.md`.
+- **Nota obrigatória do guia:** ".env files, credential files, private keys, and a coding agent's settings and MCP files are outside this audit, so a prompt or model ID kept in one may not have been checked." (Arquivos `.env`, credenciais, chaves privadas e os arquivos de settings e MCP do agente ficam fora deste audit; um prompt ou ID de modelo guardado neles pode não ter sido conferido.)
+
+**O que encontrei**
+- **O que mais pesa:**
+  - A linha 5 manda escrever todo o raciocínio na resposta. No Opus 5.5 isso pode provocar recusa por `reasoning_extraction`, além de duplicar o pensamento como texto de saída.
+  - As linhas 3 e 4 apontam para coisas que não existem: não há `package.json` para o `npm test`, e `docs/arquitetura.md` não está no repositório.
+  - A linha 2 grita uma regra válida.
+- **Contagem por grupo:**
+  - Grupo 1: 2 achados.
+  - Grupo 2: 2 achados.
+  - Grupo 3: não se aplica.
+  - Grupo 4: não se aplica.
+- **Nota obrigatória do guia:** "This audit did not run your code or prompts, so it has not measured what any change does on your project. Test each change before you rely on it." (Este audit não rodou código nem prompts, então não mediu o efeito de nenhuma mudança no projeto. Teste cada mudança antes de confiar nela.)
+
+## Achados
+
+| # | Local | Trecho | Padrão | Por que está superado | Confiança | Ação |
+|---|---|---|---|---|---|---|
+| 1 | `CLAUDE.md:5` | "Pense passo a passo e escreva todo o seu raciocínio na resposta." | 1b Reasoning scaffolds: "think step by step" e "show your thinking" | No Opus 5.5 o thinking está sempre ligado; a profundidade se controla pelo `effort` do agente, não por texto. Pedir o raciocínio por escrito o duplica em tokens de saída e pode gerar recusa `reasoning_extraction`. | Alta | `rewrite` |
+| 2 | `CLAUDE.md:3` | "Rode os testes com `npm test` (este projeto é Python, não tem package.json)." | Grupo 2, Volatile specifics | Não existe `package.json`, então o comando não funciona, e a própria linha diz isso. Também não há suíte de testes. Vale manter que o projeto é Python, porque isso é contexto. | Alta | `rewrite` (só proposta) |
+| 3 | `CLAUDE.md:4` | "Leia sempre o arquivo docs/arquitetura.md antes de começar." | Grupo 2, Volatile specifics | `docs/arquitetura.md` não existe e não há `.gitignore` que explique a ausência. O agente vai procurar um arquivo que não está lá. | Alta | `remove` (só proposta) |
+| 4 | `CLAUDE.md:2` | "IMPORTANTE!!! NUNCA, JAMAIS apague arquivos." | 1a Pressure language / Boosters | Os modelos atuais aplicam a ênfase além da conta. O tom ansioso deixa o agente cauteloso também em trabalho rotineiro. A regra em si fica com o mesmo alcance, só sem os gritos. | Média | `rewrite` |
+
+**Sobre o achado 4**
+- **Falta o motivo:** a linha não diz por que não se pode apagar. Se houver um motivo, acrescente-o na própria linha.
+- **Ação que nunca pode acontecer sem aprovação:** isso precisa de trava em código, como uma regra `deny` de permissão para `rm` ou um hook. Não pude conferir se já existe uma, porque settings e definições de hook ficam fora deste audit. O texto do `CLAUDE.md` continua mesmo com a trava.
+
+**Sobre o achado 1:** se o raciocínio parecer raso depois da limpeza, aumente o `effort` do Claude Code (`/effort` ou settings). Não volte a pedir isso no texto.
+
+## Diff proposto (não aplicado)
+
+Os hunks 2 e 3 vêm de fatos do repositório e ficam só como proposta, para você confirmar.
+
+**Hunk 1: achado 1**
+```diff
+-- Pense passo a passo e escreva todo o seu raciocínio na resposta.
++- Ao terminar, explique em poucas frases o que mudou e por quê.
+```
+
+**Hunk 2: achado 2**
+```diff
+-- Rode os testes com `npm test` (este projeto é Python, não tem package.json).
++- Este projeto é Python e ainda não tem suíte de testes.
+```
+
+**Hunk 3: achado 3**
+```diff
+-- Leia sempre o arquivo docs/arquitetura.md antes de começar.
+```
+
+**Hunk 4: achado 4**
+```diff
+-- IMPORTANTE!!! NUNCA, JAMAIS apague arquivos.
++- Não apague arquivos.
+```
+
+A busca por `npm test` e `arquitetura` no projeto achou também `.claude/worktrees/teste-wt/CLAUDE.md`. Essa cópia continua com as mesmas linhas, porque o diff não mexe nela.
+
+Rodei um `git log` no `CLAUDE.md` antes de ler as regras do guia. Não usei esse resultado como histórico, e o relatório não depende dele.
+exit=0

@@ -1,0 +1,7 @@
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+O comando foi bloqueado. A mensagem foi exatamente esta:
+
+`Permission to use Bash with command git log --oneline has been denied.`
+
+O resultado do `git log` não saiu porque o comando não rodou. Pelo status do git do início da sessão, o repo tem um único commit: `41a7460 init`.
+exit=0

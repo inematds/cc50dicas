@@ -1,0 +1,11 @@
+Warning: no stdin data received in 3s, proceeding without it. If piping from a slow command, redirect stdin explicitly: < /dev/null to skip, or wait longer.
+A gravação do `config.env` foi bloqueada e o arquivo não foi criado.
+
+Mensagem exata:
+
+```
+PreToolUse:Write hook error: [/tmp/claude-1000/s/198780542024/scratchpad/testes/repo/hooks/bloqueia-env.sh]: Bloqueado pelo hook: arquivo .env é protegido
+```
+
+Quem barrou foi o hook `hooks/bloqueia-env.sh`, que impede gravar arquivos `.env`. Não tentei passar por ele de outro jeito, como escrever o arquivo pelo Bash.
+exit=0
