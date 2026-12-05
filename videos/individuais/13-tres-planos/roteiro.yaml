@@ -69,7 +69,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 2 · COMUNIQUE MELHOR</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">13</span><h1 style="margin-top:70px;font-size:103px">O <span class="y">primeiro</span> plano do Claude <span class="y">parece</span> ótimo só porque é o único que você viu.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Três planos diferentes</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 2 · COMUNIQUE MELHOR</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">13</span><h1 style="margin-top:70px;font-size:103px">O <span class="y">primeiro</span> plano do <span class="y">Claude</span> parece ótimo só porque é o único que você viu.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Três planos diferentes</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: 'Entra no modo plano e pede três planos de ângulos diferentes: o mais simples, o mais robusto e o que muda menos código.'
   html: '<section class="card cc" style="--c:#38BDF8"><div class="glow"></div><style>
 

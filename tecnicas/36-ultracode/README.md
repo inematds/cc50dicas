@@ -31,7 +31,7 @@ ultracode: audite cada endpoint em src/routes/ procurando falta de checagem de a
 ```
 
 ## Exemplo prático
-Um vídeo de 20 minutos dividido em pedaços de 1 minuto, cada pedaço com seu agente, montados no final.
+Uma auditoria de autenticação em src/routes/: cada arquivo de rota vai para um agente, e um agente final confere e junta os achados num relatório só.
 
 ## Antes e depois
 - **Antes:** Uma conversa enorme e lenta.

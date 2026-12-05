@@ -68,6 +68,13 @@ def main():
     for (lang, arq, n), novo in res.items():
         p = RAIZ / "base" / lang / arq
         d = yaml.safe_load(p.read_text())
+        velho = next((x for x in d["tecnicas"] if x["n"] == n), None)
+        _, pt = localizar(n)
+        if velho:  # código que o tradutor devolveu igual ao PT mantém a tradução feita antes (correção manual)
+            for i, c in enumerate(novo.get("codigo", [])):
+                if i < len(velho["codigo"]) and i < len(pt["codigo"]) and c["texto"] == pt["codigo"][i]["texto"] \
+                        and velho["codigo"][i]["texto"] != pt["codigo"][i]["texto"]:
+                    c["texto"] = velho["codigo"][i]["texto"]
         d["tecnicas"] = [novo if x["n"] == n else x for x in d["tecnicas"]]
         p.write_text(yaml.safe_dump(d, allow_unicode=True, sort_keys=False, width=120))
 

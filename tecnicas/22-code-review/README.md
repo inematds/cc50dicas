@@ -31,7 +31,7 @@ A mesma conversa que escreveu o código acha que ele está certo.
 /code-review medium --fix
 ```
 
-**Revisão profunda na nuvem**
+**Revisão profunda na nuvem (prévia de pesquisa)**
 
 ```text
 /code-review ultra

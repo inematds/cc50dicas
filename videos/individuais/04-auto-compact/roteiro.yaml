@@ -69,7 +69,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">04</span><h1 style="margin-top:70px;font-size:88px">Muita gente ainda acha que o Claude Code só <span class="y">compacta</span> perto de um <span class="y">milhão</span> de tokens. Não é mais assim.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Janela de compactação automática</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">04</span><h1 style="margin-top:70px;font-size:88px">Muita gente ainda acha que o <span class="y">Claude</span> Code só <span class="y">compacta</span> perto de um milhão de tokens. Não é mais assim.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Janela de compactação automática</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: Nos modelos atuais o padrão auto compacta perto de quatrocentos mil, justamente para sessões longas gastarem menos.
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>
 

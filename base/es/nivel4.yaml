@@ -295,32 +295,33 @@ tecnicas:
   dificuldade: 3
   tipo: nativo
   status: estavel
-  resumo: 'Para trabajo grande y divisible, pide un workflow: Claude escribe un guion que distribuye la tarea entre muchos
+  resumo: 'Para trabajos grandes y divisibles, pide un workflow: Claude escribe un guion que distribuye la tarea entre muchos
     subagentes en paralelo. La palabra ultracode en el pedido lo activa.'
-  problema: Auditar 200 endpoints o migrar 300 archivos en una sola conversación es lento y satura el contexto.
-  como_funciona: Un workflow dinámico es un script JavaScript que orquesta muchos subagentes a la vez; corre en segundo plano
-    mientras la sesión queda libre. Incluye ultracode en el pedido para una tarea, o /effort ultracode para que Claude planifique
-    un workflow en toda tarea sustancial. /workflows muestra el progreso.
+  problema: Auditar 200 endpoints o migrar 300 archivos en una sola conversación es lento y llena el contexto.
+  como_funciona: Un workflow dinámico es un script de JavaScript que orquesta muchos subagentes a la vez; corre en segundo
+    plano mientras la sesión queda libre. Incluye ultracode en el pedido para una tarea, o /effort ultracode para que Claude
+    planifique un workflow en cada tarea sustancial. /workflows muestra el progreso.
   passos:
   - Elige una tarea que se divida en partes independientes.
-  - Pídelo con ultracode, indicando cómo dividir y cómo verificar.
+  - Pídela con ultracode, indicando cómo dividir y cómo verificar.
   - Sigue el avance en /workflows.
   codigo:
   - rotulo: Pedido
     lang: text
-    texto: 'ultracode: audita cada endpoint en src/routes/ buscando falta de verificación de autenticación. Un agente por
-      archivo, y un agente final que verifique los hallazgos.'
+    texto: 'ultracode: audite cada endpoint en src/routes/ buscando falta de verificación de autenticación. Un agente por
+      archivo, y un agente final que verifica los hallazgos.'
   - rotulo: Ver el progreso
     lang: text
     texto: /workflows
-  exemplo: Un video de 20 minutos dividido en pedazos de 1 minuto, cada pedazo con su agente, montados al final.
+  exemplo: 'Una auditoría de autenticación en src/routes/: cada archivo de ruta va a un agente, y un agente final verifica
+    y reúne los hallazgos en un solo informe.'
   antes: Una conversación enorme y lenta.
   depois: Partes en paralelo, contexto principal limpio.
   beneficios:
   - Velocidad en tareas grandes.
   - Cada agente con contexto enfocado.
   riscos:
-  - Muchos agentes = mucho uso del plan. Prueba con una parte antes de correr todo.
+  - Muchos agentes = mucho uso del plan. Prueba con una parte antes de ejecutar todo.
   compat: Planes de pago y acceso a la API; en Pro, actívalo en /config.
   teste:
     estado: documentado
@@ -334,7 +335,7 @@ tecnicas:
     gancho: Una palabra en tu pedido hace que Claude trabaje con decenas de agentes al mismo tiempo.
     fala: La palabra es ultracode. Hace que Claude escriba un workflow que divide la tarea entre varios subagentes en paralelo.
       ¿Auditar doscientos archivos? Un agente por archivo y uno que verifica al final. Rápido y con contexto limpio. Pero
-      prueba con una parte antes, porque muchos agentes gastan mucho.
+      prueba primero con una parte, porque muchos agentes gastan mucho.
 - n: 37
   slug: advisor
   en: /advisor

@@ -171,7 +171,7 @@ tecnicas:
     - rotulo: Revisar e já corrigir
       lang: text
       texto: /code-review medium --fix
-    - rotulo: Revisão profunda na nuvem
+    - rotulo: Revisão profunda na nuvem (prévia de pesquisa)
       lang: text
       texto: /code-review ultra
   exemplo: A revisão aponta que um laço trata a lista vazia de forma errada, coisa que a conversa original nunca questionou.

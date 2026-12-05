@@ -22,11 +22,10 @@ def main():
     niveis = "".join(f'<div style="display:flex;align-items:center;gap:34px;margin:26px 0"><span class="nn" style="background:{c};font-size:84px;padding:0 30px">{n}</span>'
                      f'<span style="font-family:Sora;font-weight:800;font-size:92px;color:{c}">{t}</span></div>' for n, t, c in NIVEIS)
     cenas = [
-        {"fala": "Você pede uma coisa ao Claude Code e ainda precisa vigiar cada passo?",
-         "html": card("#FACC15", '<div style="position:absolute;left:70px;right:70px;top:420px"><h1 style="font-size:132px">Ainda <span class="y">vigiando</span> cada passo do Claude Code?</h1></div>')},
-        {"fala": "Dá para ele trabalhar sozinho, e certo, em cinco níveis.",
-         "html": card("#FACC15", '<div style="position:absolute;left:70px;right:70px;top:420px"><h1 style="font-size:140px">Sozinho.<br><span class="y">E certo.</span></h1>'
-                      '<div style="font-family:Sora;font-weight:800;font-size:60px;color:#9a9aa6;margin-top:60px">O MÉTODO DOS 5 NÍVEIS</div></div>')},
+        {"fala": "Ainda vigia cada passo do Claude Code? Com o método dos cinco níveis, ele trabalha sozinho, e certo.",
+         "html": card("#FACC15", '<div style="position:absolute;left:70px;right:70px;top:330px"><h1 style="font-size:112px">Ainda <span class="y">vigiando</span> cada passo do Claude Code?</h1>'
+                      '<div style="margin-top:70px;font-family:Sora;font-weight:800;font-size:58px;color:#9a9aa6">O MÉTODO DOS 5 NÍVEIS</div>'
+                      '<div style="font-family:Sora;font-weight:800;font-size:96px;color:#FACC15;margin-top:6px">Sozinho. E certo.</div></div>')},
         {"fala": "Configure, comunique, gerencie, escale e automatize.",
          "html": card("#FACC15", f'<div style="position:absolute;left:70px;right:70px;top:300px">{niveis}</div>')},
         {"fala": "Cada técnica vem com o comando pronto, conferida na documentação da Anthropic.",

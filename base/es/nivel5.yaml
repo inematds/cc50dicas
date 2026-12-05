@@ -115,11 +115,11 @@ tecnicas:
   tipo: nativo
   status: estavel
   resumo: 'claude -p ejecuta Claude Code sin la pantalla interactiva: en un script, en un programador de tareas o en un pipeline.
-    Le mandas la tarea, la ejecuta y devuelve el resultado.'
+    Tú envías la tarea, él la ejecuta y devuelve el resultado.'
   problema: Las tareas repetitivas (revisar informes cada mañana, triaje de issues) dependen de que abras la terminal.
-  como_funciona: El modo print (-p) ejecuta una solicitud y termina. --allowedTools define lo que puede correr sin preguntar;
-    --output-format json devuelve metadatos como costo y sesión; --max-turns limita los turnos. --bare omite el descubrimiento
-    de hooks, skills, MCP y CLAUDE.md para iniciar más rápido.
+  como_funciona: El modo print (-p) ejecuta una solicitud y termina. --allowedTools define qué puede ejecutarse sin pedir
+    permiso; --output-format json devuelve metadatos como el costo y la sesión; --max-turns limita los turnos. --bare omite
+    la detección de hooks, skills, MCP y CLAUDE.md para iniciar más rápido.
   passos:
   - Prueba primero la solicitud de forma interactiva.
   - Pásala a claude -p con las herramientas permitidas.
@@ -131,16 +131,19 @@ tecnicas:
   - rotulo: Con límite de turnos y salida JSON
     lang: bash
     texto: claude -p "Revisa CHANGELOG.md" --max-turns 5 --output-format json
-  exemplo: Una programación a las 7h ejecuta claude -p sobre los logs de la noche y guarda el resumen en un archivo.
-  antes: Tarea que solo ocurre si te acuerdas.
-  depois: Rutina automática.
+  exemplo: Una programación a las 7:00 ejecuta claude -p sobre los logs de la noche y guarda el resumen en un archivo.
+  antes: Una tarea que solo ocurre si te acuerdas.
+  depois: Una rutina automática.
   beneficios:
   - Automatización de tareas recurrentes.
   riscos:
   - Sin --bare, claude -p ejecuta los hooks y conecta los MCP del proyecto incluso en una carpeta no confiable, sin preguntar.
     Cuidado con los repositorios de terceros.
   - Siempre con timeout y límite de turnos.
-  compat: Todas las versiones actuales.
+  - El modo --bare no usa el inicio de sesión de la suscripción; exige ANTHROPIC_API_KEY (cobro por API). Con la suscripción,
+    ejecútalo sin --bare y limita lo que el repositorio puede cargar.
+  compat: 'Todas las versiones actuales. --bare exige ANTHROPIC_API_KEY: no funciona solo con el inicio de sesión de Pro,
+    Max o Team.'
   teste:
     estado: testado
     nota: Todas las pruebas de esta producción se hicieron con claude -p en Claude Code 2.1.337 (carpeta evidencias/).
@@ -153,7 +156,7 @@ tecnicas:
     gancho: Claude Code puede trabajar mientras duermes, sin que nadie presione enter.
     fala: 'Es el modo sin interfaz, claude guion p. Recibe la tarea, la ejecuta y devuelve el resultado. Ponlo en un programador:
       todos los días a las siete lee los logs de la noche y guarda el resumen. Solo tres cuidados: límite de turnos, timeout,
-      y atención con proyectos de terceros, porque ejecuta sus hooks sin preguntar.'
+      y atención con proyectos de terceros, porque ejecuta los hooks de ahí sin preguntar.'
 - n: 43
   slug: saida-estruturada
   en: Structured output

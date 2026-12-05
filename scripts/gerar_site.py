@@ -434,7 +434,7 @@ def gerar_index(lang, niveis, dest):
              nav(L, pre, lang, ""),
              f"""<header class="hero" id="top"><div class="glow"></div><div class="wrap">
 <div><span class="chip">{e(ui['chip'])}</span><h1 style="margin-top:.35em">{ui['h1']}</h1><p class="lead">{e(ui['lead'])}</p>
-<div class="cta"><a class="btn" href="t/{nome_arq(todas[0])}">{e(ui['cta1'])}</a><a class="btn ghost" href="{REPO}" target="_blank" rel="noopener">{e(ui['cta2'])}</a></div></div>
+<div class="cta"><a class="btn" href="t/{nome_arq(todas[0])}">{e(ui['cta1'])}</a><a class="btn ghost" href="{pdf}">{e(ui['pdf'])}</a><a class="btn ghost" href="{REPO}" target="_blank" rel="noopener">{e(ui['cta2'])}</a></div></div>
 <figure><img src="{banner}" alt="{e(ui['title'])}" width="1400" height="788"></figure></div></header>
 <div class="resumo" id="resumo"><div class="wrap"><span class="chip">{e(ui['resumo_t'])}</span><p>{e(ui['resumo'].format(v=VERSAO_CC))}</p>
 <figure><img src="{grade}" alt="{e(ui['niveis_t'])}" loading="lazy"></figure></div></div>

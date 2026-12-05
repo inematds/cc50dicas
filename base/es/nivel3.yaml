@@ -168,7 +168,7 @@ tecnicas:
   - rotulo: Revisar y corregir de una vez
     lang: text
     texto: /code-review medium --fix
-  - rotulo: Revisión profunda en la nube
+  - rotulo: Revisión profunda en la nube (vista previa de investigación)
     lang: text
     texto: /code-review ultra
   exemplo: La revisión señala que un bucle trata de forma incorrecta la lista vacía, algo que la conversación original nunca

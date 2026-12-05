@@ -69,7 +69,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">01</span><h1 style="margin-top:70px;font-size:96px">Você sai para um café e o Claude fica parado <span class="y">esperando</span> você <span class="y">aprovar</span> um comando bobo.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Modo automático</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 1 · CONFIGURE DIREITO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">01</span><h1 style="margin-top:70px;font-size:96px">Você sai para um café e o Claude fica parado <span class="y">esperando</span> você aprovar um <span class="y">comando</span> bobo.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Modo automático</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: 'Isso acontece porque você está no modo manual. Aperta Shift Tab até aparecer auto. No modo auto, um classificador revisa cada ação antes de rodar:'
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>
 

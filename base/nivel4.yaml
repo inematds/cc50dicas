@@ -319,7 +319,7 @@ tecnicas:
     - rotulo: Ver o progresso
       lang: text
       texto: /workflows
-  exemplo: Um vídeo de 20 minutos dividido em pedaços de 1 minuto, cada pedaço com seu agente, montados no final.
+  exemplo: "Uma auditoria de autenticação em src/routes/: cada arquivo de rota vai para um agente, e um agente final confere e junta os achados num relatório só."
   antes: Uma conversa enorme e lenta.
   depois: Partes em paralelo, contexto principal limpo.
   beneficios:

@@ -317,7 +317,7 @@ ffmpeg -i video.mp4 -vf "fps=1/5,scale=480:-1,tile=4x3" grade-%02d.jpg
 /code-review medium --fix
 ```
 
-**Revisão profunda na nuvem**
+**Revisão profunda na nuvem (prévia de pesquisa)**
 
 ```text
 /code-review ultra

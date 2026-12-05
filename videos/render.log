@@ -9,3 +9,56 @@ pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/27-regras-deny/cc5
 legenda: Você proibiu no | prompt, mas o | Claude ainda consegue | rodar o comando. | A regra de | bloqueio impede de | verdade. | Você não daria | um cartão de | crédito para o | estagiário dizendo nunca | use. | Então, o que | não pode acontecer | não vai no | prompt, vai numa | regra de bloqueio | nas configurações. | Testei, bloqueei um | comando, pedi para | o Claude rodar | e ele recebeu | permissão negada. | Isso não depende | de um modelo | obedecer. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
 ok 27-regras-deny 35.100000s
 fim: 1 ok, 0 falhas
+== 04:31 27-regras-deny
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/27-regras-deny/previa.png
+narração 33.8s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 1 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/27-regras-deny/cc50dicas-27-regras-deny.mp4 (35.1s)
+legenda: Você proibiu no | prompt, mas o | Claude ainda consegue | rodar o comando. | A regra de | bloqueio impede de | verdade. | Você não daria | um cartão de | crédito para o | estagiário dizendo nunca | use. | Então o que | não pode acontecer | não vai no | prompt, vai numa | regra de bloqueio | nas configurações. | Testei: bloqueei um | comando, pedi para | o Claude rodar, | e ele recebeu | permissão negada. | Isso não depende | de o modelo | obedecer. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 27-regras-deny 35.100000s
+fim: 1 ok, 0 falhas
+== 04:33 01-auto-mode
+04:33:05 GPU em uso por: 1043548 claude-negocio-whisper desde 2026-12-05 04:32:39 — cc50dicas-01-auto-mode na fila
+voz 1/5 (tentativa 1): Você sai para um café e o Claude fica parado esperando você 
+  ouvido (94%): Você sai para um café e o Cloud fica parado esperando você aprovar um comando bobo.
+voz 2/5 (tentativa 1): Isso acontece porque você está no modo manual. Aperta Shift 
+  ouvido (92%): Isso acontece porque você está no modo manual. Aperta Shift Tab até aparecer alto. No modo alto, um classificador revisa cada ação antes de rodar.
+voz 3/5 (tentativa 1): o que é seguro passa, o que é destrutivo ou sai do seu proje
+  ouvido (94%): O que é seguro passa. O que é destrutivo ou sai do seu projeto é bloqueado. E C.
+voz 4/5 (tentativa 1): ele barrar coisa normal do seu trabalho, roda barra auto mod
+  ouvido (91%): ele barrar coisa normal do seu trabalho. Roda barra AutoMod Setup, que ele aprende o seu ambiente.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no Inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/01-auto-mode/previa.png
+narração 40.9s → velocidade 1.00x
+legenda palavra a palavra…
+legenda: 3 palavra(s) ouvidas diferente trocadas pela grafia do roteiro
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/01-auto-mode/cc50dicas-01-auto-mode.mp4 (42.1s)
+legenda: Você sai para | um café e | o Claude fica | parado esperando você | aprovar um comando | bobo. | Isso acontece porque | você está no | modo manual. | Aperta Shift Tab | até aparecer auto. | No modo auto, | um classificador revisa | cada ação antes | de rodar: o | que é seguro | passa, o que | é destrutivo ou | sai do seu | projeto é bloqueado. | E se ele | barrar coisa normal | do seu trabalho, | roda barra AutoMod | setup que ele | aprende o seu | ambiente. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 01-auto-mode 42.133333s
+== 04:36 02-effort
+voz 1/5 (tentativa 1): Deixar o Claude Code no esforço máximo pode deixar a respost
+  ouvido (92%): Deixar o Cloud Code no esforço máximo pode deixar a resposta pior.
+voz 2/5 (tentativa 1): O effort controla quanto o modelo pensa. Os modelos atuais j
+  ouvido (95%): O EFORT controla quanto o modelo pensa. Os modelos atuais já começam em médium. E a própria Anthropic diz que o Opus 5 .5 em médium iguala o modelo anterior em high.
+voz 3/5 (tentativa 1): Então: e-mail, organizar arquivo, documento, fica em medium 
+  ouvido (90%): Então, a meu e -mail, organizar arquivo, documento, fique em médium ou low. Bug difícil e decisão de arquitetura, aí sim sobe.
+voz 4/5 (tentativa 1): Barra effort e o nível. Você economiza tempo e cota.
+  ouvido (70%): Barra é forte e unível. Você economiza tempo e cota.
+voz 4/5 (tentativa 2): Barra effort e o nível. Você economiza tempo e cota.
+  ouvido (86%): Barra é forte e o nível. Você economiza tempo e cota.
+voz 5/5 (tentativa 1): Você já usa isso? O manual completo é grátis no inema ponto 
+  ouvido (97%): Você já usa isso? O manual completo é grátis no inema .club, direto na internet.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/02-effort/previa.png
+narração 40.1s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/02-effort/cc50dicas-02-effort.mp4 (41.4s)
+legenda: Deixar o Claude | Code no esforço | máximo pode deixar | a resposta pior. | O effort controla | quanto o modelo | pensa. | Os modelos atuais | já começam em | medium, e a | própria Anthropic diz | que o Opus | 5.5 em medium | iguala o modelo | anterior em high. | Então: I'm A | Way, organizar arquivo, | documento, fica em | medium ou low. | Bug difícil e | decisão de arquitetura, | aí sim sobe. | Barra é forte | e o nível. | Você economiza tempo | e cota. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 02-effort 41.400000s
+== 04:38 03-clear-rewind
+voz 1/5 (tentativa 1): Corrigiu o Claude duas vezes e ele continua errando? Pare de
+  ouvido (92%): Corrigiu o Cloud duas vezes e ele continua errando? Pare de corrigir.
+voz 2/5 (tentativa 1): Cada tentativa errada fica na conversa e o modelo relê isso 
+  ouvido (100%): Cada tentativa errada fica na conversa, e o modelo relê isso a cada mensagem. A própria Anthropic recomenda.
+voz 3/5 (tentativa 1): depois de duas correções que não funcionaram, barra clear e 

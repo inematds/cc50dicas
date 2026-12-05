@@ -69,7 +69,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">21</span><h1 style="margin-top:70px;font-size:112px">Você fica <span class="y">descrevendo</span> para o Claude o que está <span class="y">errado</span> na tela.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Dê olhos a ele</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 3 · GERENCIE COMO UM FUNCIONÁRIO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">21</span><h1 style="margin-top:70px;font-size:112px">Você fica <span class="y">descrevendo</span> para o <span class="y">Claude</span> o que está errado na tela.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Dê olhos a ele</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: 'Ele enxerga imagem. Então dá olhos para ele: captura de tela antes e depois, o navegador'
   html: '<section class="card cc" style="--c:#A78BFA"><div class="glow"></div><style>
 

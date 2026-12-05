@@ -112,15 +112,15 @@ tecnicas:
   dificuldade: 2
   tipo: nativo
   status: estavel
-  resumo: 'claude -p runs Claude Code without the interactive screen: in a script, a scheduler or a pipeline. You send the
-    task, it executes and returns the result.'
-  problema: Repetitive tasks (reviewing reports every morning, issue triage) depend on you opening the terminal.
-  como_funciona: Print mode (-p) executes one request and exits. --allowedTools defines what can run without asking; --output-format
-    json returns metadata such as cost and session; --max-turns limits turns. --bare skips the discovery of hooks, skills,
-    MCP and CLAUDE.md to start faster.
+  resumo: 'claude -p runs Claude Code without the interactive screen: in a script, a scheduler, or a pipeline. You send the
+    task, it runs it and returns the result.'
+  problema: Repetitive tasks (reviewing reports every morning, triaging issues) depend on you opening the terminal.
+  como_funciona: Print mode (-p) runs one request and exits. --allowedTools defines what can run without asking; --output-format
+    json returns metadata such as cost and session; --max-turns limits the number of turns. --bare skips discovery of hooks,
+    skills, MCP, and CLAUDE.md to start faster.
   passos:
   - Test the request interactively first.
-  - Move it to claude -p with the allowed tools.
+  - Pass it to claude -p with the allowed tools.
   - Schedule it (cron, systemd, CI) with a timeout.
   codigo:
   - rotulo: Simple run
@@ -128,20 +128,22 @@ tecnicas:
     texto: claude -p "Summarize today's log errors in 5 lines" --allowedTools "Read,Bash(grep *)"
   - rotulo: With turn limit and JSON output
     lang: bash
-    texto: claude -p "Revise CHANGELOG.md" --max-turns 5 --output-format json
-  exemplo: A 7 a.m. schedule runs claude -p over last night's logs and writes the summary to a file.
-  antes: A task that only happens if you remember.
+    texto: claude -p "Review CHANGELOG.md" --max-turns 5 --output-format json
+  exemplo: A schedule at 7 a.m. runs claude -p over last night's logs and saves the summary to a file.
+  antes: A task that only happens if you remember it.
   depois: An automatic routine.
   beneficios:
   - Automation of recurring tasks.
   riscos:
-  - Without --bare, claude -p runs the hooks and connects the project's MCP servers even in an untrusted folder, without asking.
+  - Without --bare, claude -p runs the project's hooks and connects its MCP servers even in an untrusted folder, without asking.
     Be careful with third-party repositories.
   - Always use a timeout and a turn limit.
-  compat: All current versions.
+  - --bare mode does not use the subscription login; it requires ANTHROPIC_API_KEY (API billing). On a subscription, run without
+    --bare and limit what the repository can load.
+  compat: 'All current versions. --bare requires ANTHROPIC_API_KEY: it does not work with just a Pro, Max, or Team login.'
   teste:
     estado: testado
-    nota: All tests in this production were done with claude -p on Claude Code 2.1.337 (evidencias/ folder).
+    nota: All tests in this production were run with claude -p on Claude Code 2.1.337 (evidencias/ folder).
   refs:
   - t: Run Claude Code programmatically
     u: https://code.claude.com/docs/en/headless
@@ -149,9 +151,9 @@ tecnicas:
     u: https://code.claude.com/docs/en/cli-reference
   short:
     gancho: Claude Code can work while you sleep, with nobody pressing enter.
-    fala: 'It''s headless mode, claude dash p. It receives the task, executes it and returns. Put it in a scheduler: every
-      day at seven it reads last night''s logs and writes the summary. Just three cautions: a turn limit, a timeout, and care
-      with third-party projects, because it runs their hooks without asking.'
+    fala: 'It''s headless mode, claude dash p. It takes the task, runs it, and hands back the result. Put it in a scheduler:
+      every day at seven it reads last night''s logs and saves the summary. Just three precautions: a turn limit, a timeout,
+      and watch out for third-party projects, because it runs their hooks without asking.'
 - n: 43
   slug: saida-estruturada
   en: Structured output

@@ -43,9 +43,10 @@ Um agendamento às 7h roda claude -p sobre os logs da noite e grava o resumo num
 ## Riscos e limitações
 - Sem --bare, claude -p roda os hooks e conecta os MCP do projeto mesmo em pasta não confiável, sem perguntar. Cuidado com repositórios de terceiros.
 - Sempre com timeout e limite de turnos.
+- O modo --bare não usa o login da assinatura; ele exige ANTHROPIC_API_KEY (cobrança por API). Na assinatura, rode sem --bare e limite o que o repositório pode carregar.
 
 ## Compatibilidade
-Todas as versões atuais.
+Todas as versões atuais. --bare exige ANTHROPIC_API_KEY: não funciona só com o login do Pro, Max ou Team.
 
 ## Resultado do teste
 **testado** — Todos os testes desta produção foram feitos com claude -p em Claude Code 2.1.337 (pasta evidencias/).

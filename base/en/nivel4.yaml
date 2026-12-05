@@ -294,34 +294,35 @@ tecnicas:
 - n: 36
   slug: ultracode
   en: Ultracode and workflows
-  pt: Split and run in parallel
+  pt: Split it up and run in parallel
   dificuldade: 3
   tipo: nativo
   status: estavel
-  resumo: 'For large, divisible work, ask for a workflow: Claude writes a script that distributes the task among many subagents
-    in parallel. The word ultracode in the request activates this.'
-  problema: Auditing 200 endpoints or migrating 300 files in a single conversation is slow and fills the context.
+  resumo: 'For big work that can be split up, ask for a workflow: Claude writes a script that spreads the task across many
+    subagents in parallel. The word ultracode in your request turns this on.'
+  problema: Auditing 200 endpoints or migrating 300 files in a single conversation is slow and fills up the context.
   como_funciona: A dynamic workflow is a JavaScript script that orchestrates many subagents at once; it runs in the background
-    while the session stays free. Include ultracode in the request for one task, or /effort ultracode for Claude to plan a
-    workflow on every substantive task. /workflows shows progress.
+    while the session stays free. Include ultracode in your request for a single task, or /effort ultracode for Claude to
+    plan a workflow on every substantive task. /workflows shows the progress.
   passos:
-  - Choose a task that splits into independent parts.
-  - Ask with ultracode, saying how to split and how to check.
+  - Pick a task that splits into independent parts.
+  - Ask with ultracode, saying how to split it and how to check it.
   - Follow along in /workflows.
   codigo:
   - rotulo: Request
     lang: text
     texto: 'ultracode: audit every endpoint in src/routes/ looking for missing authentication checks. One agent per file,
       and a final agent that verifies the findings.'
-  - rotulo: See progress
+  - rotulo: View progress
     lang: text
     texto: /workflows
-  exemplo: A 20-minute video split into 1-minute pieces, each piece with its own agent, assembled at the end.
+  exemplo: 'An authentication audit in src/routes/: each route file goes to one agent, and a final agent checks and merges
+    the findings into a single report.'
   antes: One huge, slow conversation.
-  depois: Parts in parallel, main context clean.
+  depois: Parts running in parallel, main context kept clean.
   beneficios:
   - Speed on large tasks.
-  - Each agent with focused context.
+  - Each agent with a focused context.
   riscos:
   - Many agents = heavy plan usage. Test with one part before running everything.
   compat: Paid plans and API access; on Pro, enable it in /config.
@@ -335,9 +336,9 @@ tecnicas:
     u: https://code.claude.com/docs/en/agents
   short:
     gancho: One word in your request makes Claude work with dozens of agents at the same time.
-    fala: The word is ultracode. It makes Claude write a workflow that splits the task among several subagents in parallel.
-      Auditing two hundred files? One agent per file and one that verifies at the end. Fast and with clean context. But test
-      with one part first, because many agents use a lot.
+    fala: The word is ultracode. It makes Claude write a workflow that splits the task across several subagents in parallel.
+      Auditing two hundred files? One agent per file and one that checks everything at the end. Fast, with a clean context.
+      But test with one part first, because lots of agents use a lot.
 - n: 37
   slug: advisor
   en: /advisor

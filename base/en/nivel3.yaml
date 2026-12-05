@@ -166,7 +166,7 @@ tecnicas:
   - rotulo: Review and fix right away
     lang: text
     texto: /code-review medium --fix
-  - rotulo: Deep review in the cloud
+  - rotulo: Deep review in the cloud (research preview)
     lang: text
     texto: /code-review ultra
   exemplo: The review points out that a loop handles the empty list incorrectly, something the original conversation never
