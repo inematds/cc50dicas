@@ -16,6 +16,8 @@ correcoes:
   antropik: Anthropic
   antropic: Anthropic
   entropic: Anthropic
+  anthropique: Anthropic
+  antrópico: Anthropic
 cenas:
 - fala: Você pede uma coisa ao Claude Code e ainda precisa vigiar cada passo?
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>
@@ -207,7 +209,7 @@ cenas:
 
     <span class="p">›</span> /code-review
 
-    <span class="p">›</span> claude -p --output-format json</pre></div><div class="selo" style="top:1080px;color:#4ade80;border-color:#4ade80">CONFERIDO NA DOCUMENTAÇÃO DA ANTHROPIC</div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    <span class="p">›</span> claude -p --output-format json</pre></div><div class="selo" style="top:1080px;font-size:30px;color:#4ade80;border-color:#4ade80">CONFERIDO NA DOCUMENTAÇÃO DA ANTHROPIC</div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: O manual completo é grátis no inema ponto club, direto na internet.
   html: '<section class="card cc" style="--c:#FACC15"><div class="glow"></div><style>
 

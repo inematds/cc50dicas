@@ -16,6 +16,8 @@ correcoes:
   antropik: Anthropic
   antropic: Anthropic
   entropic: Anthropic
+  anthropique: Anthropic
+  antrópico: Anthropic
   clóvis: Claude
   cláudio: Claude
   nino: deny
@@ -66,7 +68,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 5 · ENGENHARIA E AUTOMAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">44</span><h1 style="margin-top:70px;font-size:102px">Duas sessões do Claude no mesmo <span class="y">projeto,</span> e uma apagou o <span class="y">trabalho</span> da outra.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Worktrees, isolamento entre agentes</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 5 · ENGENHARIA E AUTOMAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">44</span><h1 style="margin-top:70px;font-size:102px">Duas <span class="y">sessões</span> do Claude no mesmo projeto, e uma apagou o <span class="y">trabalho</span> da outra.</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ Worktrees, isolamento entre agentes</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: 'Resolve com worktree. Claude traço traço worktree e um nome: ele cria uma cópia do repositório num branch próprio e trabalha lá dentro.'
   html: '<section class="card cc" style="--c:#FB7185"><div class="glow"></div><style>
 

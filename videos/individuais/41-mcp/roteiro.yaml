@@ -16,6 +16,8 @@ correcoes:
   antropik: Anthropic
   antropic: Anthropic
   entropic: Anthropic
+  anthropique: Anthropic
+  antrópico: Anthropic
   clóvis: Claude
   cláudio: Claude
   nino: deny
@@ -66,7 +68,7 @@ cenas:
 
     .cc .box p{font-size:58px;line-height:1.25;font-weight:600}
 
-    </style><div class="topo"><span>NÍVEL 5 · ENGENHARIA E AUTOMAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">41</span><h1 style="margin-top:70px;font-size:105px">Você ainda copia e cola dados de <span class="y">outros</span> <span class="y">sistemas</span> para dentro do Claude?</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ MCP, conectando ferramentas</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
+    </style><div class="topo"><span>NÍVEL 5 · ENGENHARIA E AUTOMAÇÃO</span><span class="m">CLAUDE CODE</span></div><div style="position:absolute;left:70px;right:70px;top:330px"><span class="nn">41</span><h1 style="margin-top:70px;font-size:105px">Você ainda copia e cola dados de outros <span class="y">sistemas</span> para <span class="y">dentro</span> do Claude?</h1><div style="margin-top:56px;font-family:Sora;font-weight:800;font-size:52px" class="k">→ MCP, conectando ferramentas</div></div><div class="rod"><span>MANUAL GRÁTIS</span><b>INEMA.CLUB</b></div></section>'
 - fala: 'O MCP liga o Claude Code direto nas suas ferramentas: banco, Notion, navegador, monitoramento.'
   html: '<section class="card cc" style="--c:#FB7185"><div class="glow"></div><style>
 

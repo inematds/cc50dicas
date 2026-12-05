@@ -1,2 +1,11 @@
 == 04:12 27-regras-deny
 04:12:25 GPU em uso por: 893561 claude-negocio-whisper desde 2026-12-05 04:11:02 847326 eventosextremospub-sismo-tts desde 2026-12-05 04:02:51 — cc50dicas-27-regras-deny na fila
+voz 1/5 (tentativa 1): Você proibiu no prompt, mas o Claude ainda consegue rodar o 
+  ouvido (95%): Você proibiu no prompt, mas o Cloud ainda consegue rodar o comando. A regra de bloqueio impede de verdade.
+prévia: /home/nmaldaner/projetos/cc50dicas/videos/individuais/27-regras-deny/previa.png
+narração 33.8s → velocidade 1.00x
+legenda palavra a palavra…
+pronto: /home/nmaldaner/projetos/cc50dicas/videos/individuais/27-regras-deny/cc50dicas-27-regras-deny.mp4 (35.1s)
+legenda: Você proibiu no | prompt, mas o | Claude ainda consegue | rodar o comando. | A regra de | bloqueio impede de | verdade. | Você não daria | um cartão de | crédito para o | estagiário dizendo nunca | use. | Então, o que | não pode acontecer | não vai no | prompt, vai numa | regra de bloqueio | nas configurações. | Testei, bloqueei um | comando, pedi para | o Claude rodar | e ele recebeu | permissão negada. | Isso não depende | de um modelo | obedecer. | Você já usa | isso? | O manual completo | é grátis no | Inema.club, direto na | internet.
+ok 27-regras-deny 35.100000s
+fim: 1 ok, 0 falhas

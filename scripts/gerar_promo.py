@@ -32,7 +32,7 @@ def main():
         {"fala": "Cada técnica vem com o comando pronto e conferida na documentação da Anthropic.",
          "html": card("#4ade80", '<div class="term" style="top:380px"><div class="bar"><i></i><i></i><i></i><span>claude code</span></div>'
                       '<pre><span class="p">›</span> /effort\n<span class="p">›</span> /rewind\n<span class="p">›</span> /code-review\n<span class="p">›</span> claude -p --output-format json</pre></div>'
-                      '<div class="selo" style="top:1080px;color:#4ade80;border-color:#4ade80">CONFERIDO NA DOCUMENTAÇÃO DA ANTHROPIC</div>')},
+                      '<div class="selo" style="top:1080px;font-size:30px;color:#4ade80;border-color:#4ade80">CONFERIDO NA DOCUMENTAÇÃO DA ANTHROPIC</div>')},
         {"fala": "O manual completo é grátis no inema ponto club, direto na internet.",
          "html": card("#FACC15", '<div style="position:absolute;left:70px;right:70px;top:460px"><div style="font-family:Sora;font-weight:800;font-size:64px;color:#9a9aa6">MANUAL COMPLETO, GRÁTIS</div>'
                       '<div style="font-family:Sora;font-weight:800;font-size:128px;color:#FACC15;margin-top:20px">INEMA.CLUB</div>'
@@ -40,7 +40,7 @@ def main():
     ]
     r = {"titulo": "Promo cc50dicas", "saida": "cc50dicas-promo.mp4", "estilo": "versus", "max_seg": 29, "legenda": True,
          "cor_legenda": "#FACC15", "legenda_margem": 430, "musica": True, "voz": {"ref": "nei"},
-         "correcoes": {"enema": "inema", "cloud": "Claude", "claud": "Claude", "antropik": "Anthropic", "antropic": "Anthropic", "entropic": "Anthropic"}, "cenas": cenas}
+         "correcoes": {"enema": "inema", "cloud": "Claude", "claud": "Claude", "antropik": "Anthropic", "antropic": "Anthropic", "entropic": "Anthropic", "anthropique": "Anthropic", "antrópico": "Anthropic"}, "cenas": cenas}
     pasta = RAIZ / "videos" / "promo"
     pasta.mkdir(parents=True, exist_ok=True)
     (pasta / "roteiro.yaml").write_text("# Gerado por scripts/gerar_promo.py. Não edite aqui.\n" +
