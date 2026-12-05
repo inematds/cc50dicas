@@ -53,3 +53,4 @@ lives7:promo
 lives8:promo
 lives3:49-testes-de-regressao
 lives3:50-humano-no-circuito
+lives3:completo
