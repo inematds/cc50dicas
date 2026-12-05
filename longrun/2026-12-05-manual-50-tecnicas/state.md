@@ -1,20 +1,12 @@
-# Estado — atualizado 2026-12-05 (após compactação)
+# Estado — 2026-12-05 09:45
 
-## Funciona
-- base/nivel1-5.yaml (PT) + en/ + es/; validar_base.py --links: 50 OK, 0 erros
-- site guia/ PT/EN/ES (153 páginas + imprimir), PDFs pt/en/es, tecnicas/, prompts/, banners (6, conferidos)
-- repo público inematds/cc50dicas (main), GitHub Pages ligado
-- gerar_roteiros.py → videos/individuais/NN-slug/{roteiro.yaml,post.json}; piloto #27 renderizado (30,8 s, voz Nei)
+## Feito
+- Manual PT/EN/ES + PDF no ar; revisão 4 aprovada (8,5). Portal e INEMA.CCODE (https://t.me/c/3012468959/7666) publicados.
+- 50 shorts na fila do x3 lives3 (4352–4399, 4405–4406); promo 23 s em lives1/3/4/7/8 (4400–4404).
+
+## Em curso
+- Vídeo completo 16:9 com avatar (lives3): cadeia em ~/projetos/output/explica-cc50dicas-completo (envio HeyGen → v1); o vigia continua (cc50dicas-completo) confere e põe na fila do x3.
 
 ## Falta
-- piloto #27: corrigir fala "deny no settings" (Whisper ouviu "de Nino Settings") e cor da legenda (vermelho → amarelo #FACC15)
-- render dos 50 shorts (scripts/render_shorts.sh) após revisor 2; promo pronta 24,5 s
-- fila x3: scripts/enfileirar.sh shorts | promo (portal e Telegram FEITOS)
-- perguntas ao Nei: vídeos EN para onde; avatar ou só voz; 112 vídeos agora ou PT primeiro
-
-## Como retomar
-```
-cd ~/projetos/cc50dicas
-python3 scripts/validar_base.py && python3 scripts/gerar_roteiros.py 27
-cd ~/projetos/cardshorts && ~/projetos/wifi/scripts/fila-vaga gpu cc50 -- python3 cardshorts.py montar ~/projetos/cc50dicas/videos/individuais/27-regras-deny/roteiro.yaml
-```
+- Depois que o x3 publicar o completo: VIDEO_PRINCIPAL em scripts/gerar_site.py + gerar_site + push.
+- EN/ES dos vídeos: só se o Nei pedir.

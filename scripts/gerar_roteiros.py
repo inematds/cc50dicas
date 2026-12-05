@@ -61,6 +61,8 @@ ESTILO = """<style>
 </style>"""
 
 
+CORRECOES = {"enema": "inema", "cloud": "Claude", "claud": "Claude", "antropik": "Anthropic", "antropic": "Anthropic", "entropic": "Anthropic", "anthropique": "Anthropic", "antrópico": "Anthropic", "clóvis": "Claude", "cláudio": "Claude", "nino": "deny", "dinai": "deny", "cloudmd": "CLAUDE.md", "claudemd": "CLAUDE.md", "comit": "commit", "chip": "ship"}  # palavra ouvida errada pelo Whisper → grafia certa
+
 def e(s):
     return html.escape(str(s))
 
@@ -190,7 +192,7 @@ def gerar(filtro):
         cs = cenas(t, nv)
         roteiro = {"titulo": f"{t['n']:02d} {t['pt']}", "saida": f"cc50dicas-{nome}.mp4", "estilo": "versus",
                    "max_seg": 90, "legenda": True, "cor_legenda": "#FACC15", "legenda_margem": 430, "legenda_do_roteiro": True, "musica": True, "voz": {"ref": "nei"},
-                   "correcoes": {"enema": "inema", "cloud": "Claude", "claud": "Claude", "antropik": "Anthropic", "antropic": "Anthropic", "entropic": "Anthropic", "anthropique": "Anthropic", "antrópico": "Anthropic", "clóvis": "Claude", "cláudio": "Claude", "nino": "deny", "dinai": "deny", "cloudmd": "CLAUDE.md", "claudemd": "CLAUDE.md", "comit": "commit", "chip": "ship"},
+                   "correcoes": CORRECOES,
                    "cenas": cs}
         (pasta / "roteiro.yaml").write_text("# Gerado por scripts/gerar_roteiros.py a partir da base. Não edite aqui.\n" +
                                             yaml.safe_dump(roteiro, allow_unicode=True, sort_keys=False, width=1000), encoding="utf-8")
