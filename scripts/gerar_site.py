@@ -22,7 +22,7 @@ SITE = "https://inematds.github.io/cc50dicas/guia/"
 ATUALIZADO = "05/12/2026"
 ATUALIZADO_ISO = "2026-12-05"
 VERSAO_CC = "2.1.337"
-VIDEO_PRINCIPAL = {"pt": "", "en": "", "es": ""}  # id do YouTube quando publicado
+VIDEO_PRINCIPAL = {"pt": "cjLU4JhC0ms", "en": "", "es": ""}  # id do YouTube quando publicado
 
 UI = {
  "pt": {

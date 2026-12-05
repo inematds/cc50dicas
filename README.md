@@ -11,6 +11,7 @@ Um manual gratuito para quem usa o Claude Code e quer que ele trabalhe mais sozi
 ## 📖 Manual
 
 - **Web (PT/EN/ES):** https://inematds.github.io/cc50dicas/guia/
+- 🎬 Vídeo completo: https://www.youtube.com/watch?v=cjLU4JhC0ms
 - **PDF:** [português](pdf/cc50dicas-pt.pdf) · [english](pdf/cc50dicas-en.pdf) · [español](pdf/cc50dicas-es.pdf)
 - **Capítulos em markdown:** [`tecnicas/`](tecnicas/) · **Biblioteca de prompts e comandos:** [`prompts/PROMPTS.md`](prompts/PROMPTS.md)
 
