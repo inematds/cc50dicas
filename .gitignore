@@ -4,3 +4,6 @@ __pycache__/
 videos/render/
 videos/**/*.wav
 pesquisa/docs/
+videos/**/*.mp4
+videos/**/previa.png
+videos/render.log
